@@ -267,6 +267,47 @@ che i positivi falliscano. Raccomandata (a).
 GJR stimato una volta sullo sviluppo SPX500 (`ridisegno.py processo`, passo 4 dell'ordine, prima di `effetto`); **D12 =
 si'**, uscita per MDE ex ante reale > 0,05.
 
+## Terza revisione del codice (28/11, commit `f3aa6f3`): BLOCCA — dove siamo
+
+Il congelamento **non e' partito**. Quattro bloccanti, tre sono **errori di Claude nel codice**, scoperti dal
+gatekeeper con prove su un repo di prova e su dati simulati (nessun dato reale, nessun esito scritto, 0 trial):
+1. **La catena dei comandi non si puo' eseguire.** Ogni comando scrive un esito dentro una cartella protetta dalle
+   guardie: l'albero diventa sporco e il comando dopo si ferma; committando l'esito cambia il commit e il controllo
+   "stesso commit" lo rifiuta. Al contrario `iniettata`, `processo` e `verdetto` non controllano il commit. Riparazione:
+   una costante `COMMIT_CONGELAMENTO`, e ogni comando (ed esito letto) verifica che dal congelamento siano cambiati solo
+   `esiti/ridisegno_*.json` e il diff ammesso dopo il congelamento; test.
+2. **Ogni comando si ferma prima di scrivere**: il controllo delle chiavi entra anche nei metadati (versioni, sha256,
+   disegno) e li rifiuta. Riparazione: metadati esclusi dal controllo, e un test che percorra ogni comando fino alla
+   scrittura su dati sintetici (oggi nessun test lo fa: per questo 1 e 2 non erano emersi).
+3. **Il controllo iniettato (R10) passa per costruzione**: con f_inj = f^(1−w)·v^w il differenziale QLIKE e' >= 0 in
+   ogni origine (convessita'), quindi rifiuta al 100% anche con un guadagno di 0,002. Lo stesso difetto ha il disegno
+   del §7.6 del 13/11 (mai eseguito). E nel nodo GARCH le varianti vere possono far rifiutare lo SPA per merito loro.
+   Riparazione proposta: bootstrap dei differenziali portati a media zero con +0,05 su una colonna, criterio letto sulla
+   sola variante iniettata, e un **negativo** (effetto 0 → deve fallire) nei test. E' la regola gia' scritta "un gate si
+   valida con controllo negativo e positivo", che Claude non ha applicato.
+4. **Controlli positivi ancora sul confine** (simulazioni del gatekeeper con parametri GJR plausibili per l'SPX500):
+   l'oracolo batte l'EWMA di 0,044-0,072 a seconda dei parametri; il positivo forte rifiuta fra il 32% e l'80%, quindi
+   misura la potenza, non la pipeline; con parametri poco sotto, la taratura di σ_V non trova la radice e il comando si
+   ferma senza una conseguenza scritta. Servono due decisioni di Matteo (D14, D15 sotto).
+
+Riserve (11), da applicare insieme: convergenza della stima in `processo`; positivo GARCH quasi una moneta (effetto
+0,036-0,047 contro MDE 0,042-0,046: l'uscita del nodo GARCH sara' quasi casuale, potenza prevista da riportare);
+`processo` senza prerequisiti; `verdetto` che stampa senza scrivere; diff ammesso dopo il congelamento (FORWARD_INIZIO
+e loader delle istantanee R5) da dichiarare e verificare; semi separati per le prove con `--repliche`; guadagno
+realizzato dell'iniettata in uscita; referto e mappa da allineare (`processo`, iniettata, D12, `quota_ceduta`);
+`trial_ledger.verifica` dentro le guardie.
+
+**Decisioni per Matteo**
+- **D14 — taratura di σ_V senza radice**: se nemmeno un oracolo quasi perfetto mostra un guadagno di 0,05 in 504 giorni
+  sul processo stimato, il nodo VIX **esce per potenza** prima del forward (coerente con D12). Raccomandata.
+- **D15 — positivo forte indipendente dalla potenza**: serie di valutazione piu' lunga (per esempio 5 × 504 origini)
+  in cui la potenza dell'oracolo e' circa 1; solo allora un suo fallimento e' un guasto. Raccomandata.
+
+**Contenuto del commit di congelamento** (lista del gatekeeper): codice con i bloccanti riparati e le riserve; test che
+percorrono ogni comando fino alla scrittura, la catena dei commit, l'iniettata a effetto 0 e 0,05, la radice mancante;
+contatore con `vix.trial_cumulati` 2 e famiglia 128; voce di DECISIONS sul congelamento col diff ammesso dopo; referto
+e mappa allineati; uscite di pytest e `--check` nel messaggio di commit.
+
 ## Scadenze e debito
 
 - ✅ Il descrittivo del premio (asimmetria e curtosi, 13/11) e' ora versionato: `descrittivo_premio.py` (commit
