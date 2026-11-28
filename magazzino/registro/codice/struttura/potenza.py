@@ -19,6 +19,7 @@ import numpy as np
 
 QUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(QUI))
+sys.path.insert(0, str(QUI.parents[3]))  # radice del repo, per motore.core
 import dati as D  # noqa: E402
 import guardie as G  # noqa: E402
 import misura as M  # noqa: E402

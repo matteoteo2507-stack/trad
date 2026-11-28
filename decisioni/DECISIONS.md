@@ -11,6 +11,18 @@
 
 ---
 
+## 2026-11-28 (3) — I3: struttura, generatore, N2 e potenza eseguiti; universo 16, N2 PASSA; 0 trial
+
+Passi (3)-(4) del §10 sui dati, in ordine e ognuno committato prima del successivo (dettagli e numeri nel
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione "Dai dati alla potenza"; file in
+`magazzino/registro/codice/struttura/esiti/`). Inizio comune 2019-01-22; **USTBOND fuori** per la regola del 10%;
+universo di 16. Generatore: c0 GUASTO su una cella, **c1 PASSA**. **N2 unica (c1) PASSA**. Potenza: deviazioni HAC e
+MDE riportati senza media ne' segno. Da leggere al verdetto: il BUND nel blocco esclude il 46% delle sedute (regola del
+10% sul solo sviluppo, invariata). Bug di avvio di `potenza.py` (path) corretto dopo l'esito, nessun numero cambiato.
+Stop prima del passo 3.
+
+---
+
 ## 2026-11-28 (2) — Ridisegno di `volatilita`: **VIX del giorno prima** (D9) e **GEX fuori** dal round 1; restano due nodi su SPX500 a h = 1; 0 trial
 
 Dopo la consultazione del gatekeeper su ORATS ([referto del passo 2](../magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md)),

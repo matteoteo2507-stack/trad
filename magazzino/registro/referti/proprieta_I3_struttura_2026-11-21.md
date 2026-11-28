@@ -1005,3 +1005,32 @@ resta/entra sono corretti. Riserve, applicate lo stesso giorno:
 5. la voce DECISIONS di I3 del 27/11 diventa (3) (l'etichetta (2) era gia' della volatilita');
 6. la correzione R12 (universo dall'N2) oggi non cambia nessun numero: l'universo di N2 e' quello dei conteggi.
 Test: 77 verdi.
+
+## Dai dati alla potenza (28/11): struttura, generatore, N2, potenza; 0 trial
+
+Esiti in [`esiti/`](../codice/struttura/esiti/), ognuno committato prima del passo successivo.
+- **Controllo di struttura** (`controllo_struttura.json`, commit `9379269`): inizio comune **2019-01-22** (USTBOND),
+  sviluppo fino al 2024-11-08, blocco 2024-11-11 / 2026-11-10. **USTBOND esce** per la regola del 10% (10,06% di
+  sedute escluse nello sviluppo); DAX entra (copertura minima 99,72%); **universo di 16**. Origini: h1 **703**, h5
+  **589**; nessun orizzonte decaduto; nessun orario di pausa; mai DAX e BUND mancanti insieme.
+  **Da leggere al verdetto:** il BUND esclude il 7,2% delle sedute nello sviluppo ma **227 su 488 (46%) nel blocco**.
+  La regola del 10% si calcola sul solo sviluppo, come fissato: non si cambia dopo aver visto un conteggio; nel blocco
+  il BUND entra in circa meta' delle sedute.
+- **Verifica del generatore**: c0 **GUASTO** (1 cella su 102: RUSSELL 2024, 1 seduta esclusa su 216 osservata, mai
+  simulata; commit `a3361fc`); con la correzione (1), come da catena, **PASSA** (0 celle, p minimo 0,0046 contro soglia
+  0,00049; seme 20261141; commit `8c00636`). Configurazione dell'unica N2: **c1**.
+- **N2 unica** (`n2_c1.json`, seme 20261145, commit `ca61973`): **PASSA**. 500 repliche, 0 non valide, nessun campione
+  insufficiente. Mediana di δ contro la costante **−0,14** (h1) e **−0,18** (h5), quantili 5%-95% [−0,37; +0,11] e
+  [−0,49; +0,16], soglia −0,5; guardia sul gemello 0 rifiuti su 500 a entrambi gli orizzonti (soglia 35). Persistenza
+  (sola lettura): mediane +0,06 e +0,09. δ mediano negativo: la R5 (MDE corretto) non si applica.
+- **Potenza** (`potenza.json`, commit `c74dd96`): deviazione HAC centrata del differenziale Stein EWMA − costante
+  **3,64** (h1) e **3,33** (h5), 4 ritardi. MDE per seduta (potenza 80%), α 5% / 2,5% / 1,25% / 0,625%:
+  h1 un anno (247) 0,58 / 0,65 / 0,71 / 0,77, due anni (496) 0,41 / 0,46 / 0,50 / 0,55;
+  h5 un anno 0,53 / 0,59 / 0,65 / 0,71, due anni 0,37 / 0,42 / 0,46 / 0,50. Ordine di grandezza: la prova resta il
+  rapporto effetto/MDE del positivo (§9), da scrivere prima di contare trial.
+- **Bug di avvio** (correzione, non trial): `potenza.py` non metteva la radice del repo nel path e il primo lancio si e'
+  fermato all'import di `motore.core.verifiche`, prima di leggere dati; rilanciato con `PYTHONPATH` alla radice, codice
+  invariato; la riga che aggiunge la radice e' entrata dopo l'esito.
+
+Prossimo: passo 3 (candidati, DCC e scelta fra le due approssimazioni di Engle-Sheppard, rapporto effetto/MDE del
+positivo), solo col via di Matteo.
