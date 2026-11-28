@@ -320,7 +320,8 @@ BINARI = ("strategie", "hub", "strumenti")
 def _verifica_strumenti(f: dict) -> list:
     """Una famiglia di strumenti divide il suo errore fra le sottofamiglie PRIMA di ogni test (LIFECYCLE §8ter, S2).
 
-    Controlla: errore di famiglia dichiarato; ogni sottofamiglia con id, quota di errore e benchmark; somma delle
+    Controlla: errore di famiglia dichiarato; ogni sottofamiglia con id, quota di errore e benchmark (quota 0 solo con
+    `quota_ceduta`, la rinuncia scritta di un nodo uscito, dal 2026-11-28); somma delle
     quote <= errore di famiglia; trial della famiglia = somma dei trial confermativi ed esplorativi delle sottofamiglie
     (le varianti nate dopo un esito si contano anche se non danno verdetto, P2); data d'inizio dell'holdout fissata
     prima di aprirlo (H1)."""
@@ -336,7 +337,12 @@ def _verifica_strumenti(f: dict) -> list:
     somma_alfa, somma_trial = 0.0, 0
     for s in sotto:
         sid = s.get("id", "?")
-        if not isinstance(s.get("alfa"), (int, float)) or s["alfa"] <= 0:
+        ceduta = s.get("quota_ceduta")
+        if ceduta and s.get("alfa") != 0:
+            out.append("%s sottofamiglia %s: quota_ceduta con alfa diverso da 0" % (eti, sid))
+        elif ceduta:
+            pass                                   # rinuncia scritta: la quota e' passata a un'altra (DECISIONS 2026-11-27 (2))
+        elif not isinstance(s.get("alfa"), (int, float)) or s["alfa"] <= 0:
             out.append("%s sottofamiglia %s senza quota di errore (alfa)" % (eti, sid))
         else:
             somma_alfa += s["alfa"]

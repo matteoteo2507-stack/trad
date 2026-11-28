@@ -355,7 +355,13 @@
       "id": "volatilita",
       "nome": "Previsione della volatilita' (strumento): GARCH, HMM a regimi, premio di volatilita' su 9 strumenti Dukascopy M5",
       "grandezze": ["volatilita"],
-      "parentela": [{"famiglia": "trend_momentum", "tipo": "parente", "fonte": "magazzino/registro/documenti/VOLATILITA_PREREGISTRATION.md sez.1 (il gradiente di volatilita' di trend_momentum misura rendimenti: altro bersaglio); DECISIONS 2026-11-21 (3)"}],
+      "parentela": [
+        {
+          "famiglia": "trend_momentum",
+          "tipo": "parente",
+          "fonte": "magazzino/registro/documenti/VOLATILITA_PREREGISTRATION.md sez.1 (il gradiente di volatilita' di trend_momentum misura rendimenti: altro bersaglio); DECISIONS 2026-11-21 (3)"
+        }
+      ],
       "binario": "strumenti",
       "stato": "APPROVATA",
       "alfa_famiglia": 0.05,
@@ -366,23 +372,43 @@
           "benchmark": "EWMA lambda 0,94",
           "trial_cumulati": 54,
           "varianti_esplorative": 0,
-          "uscita_prima_dell_apertura": "2026-11-20: il controllo positivo simulato fallisce (rifiuto medio per coppia 18,9% contro >= 80%, potenza attesa dell'oracolo 64,6%), uscita per la scelta dei parametri, pre-registrazione §11; quota 2,5% riservata a un test forward (§7.7)"
+          "uscita_prima_dell_apertura": "2026-11-20: il controllo positivo simulato fallisce (rifiuto medio per coppia 18,9% contro >= 80%, potenza attesa dell'oracolo 64,6%), uscita per la scelta dei parametri, pre-registrazione §11; quota 2,5% riservata a un test forward (§7.7)",
+          "ridisegno": "round 1: solo SPX500, h = 1 (DECISIONS 2026-11-28), serie gia' fra le 54"
         },
         {
           "id": "hmm",
-          "alfa": 0.0125,
+          "alfa": 0,
           "benchmark": "GJR-GARCH(1,1,1)",
           "trial_cumulati": 72,
           "varianti_esplorative": 0,
-          "uscita_prima_dell_apertura": "2026-11-20: il controllo positivo simulato fallisce (rifiuto medio per coppia 2,0% contro >= 80%, potenza attesa 2,1%), uscita per la scelta dei parametri, pre-registrazione §11; quota 1,25% riservata a un test forward (§7.7)"
+          "uscita_prima_dell_apertura": "2026-11-20: il controllo positivo simulato fallisce (rifiuto medio per coppia 2,0% contro >= 80%, potenza attesa 2,1%), uscita per la scelta dei parametri, pre-registrazione §11; quota 1,25% riservata a un test forward (§7.7)",
+          "quota_ceduta": "gex (1,25%), DECISIONS 2026-11-27 (2): rinuncia al test forward"
         },
         {
           "id": "premio_vol",
-          "alfa": 0.0125,
+          "alfa": 0,
           "benchmark": "premio nullo (VIX2 30g = RV 30g)",
           "trial_cumulati": 0,
           "varianti_esplorative": 0,
-          "uscita_prima_dell_apertura": "2026-11-13: la dimensione della t mensile fallisce (14,6% e 16,0% contro <= 2,5%, pre-registrazione §11); quota 1,25% riservata a un test forward (§7.7)"
+          "uscita_prima_dell_apertura": "2026-11-13: la dimensione della t mensile fallisce (14,6% e 16,0% contro <= 2,5%, pre-registrazione §11); quota 1,25% riservata a un test forward (§7.7)",
+          "quota_ceduta": "vix (1,25%), DECISIONS 2026-11-27 (2): rinuncia al test forward"
+        },
+        {
+          "id": "vix",
+          "alfa": 0.0125,
+          "benchmark": "EWMA lambda 0,94 con c_t",
+          "trial_cumulati": 0,
+          "varianti_esplorative": 0,
+          "nota": "ridisegno round 1: V1 = VIX Cboe del giorno prima ^2/252, V2 ricalibrato (kappa su 1.000 giorni); SPX500, h = 1; provenienza: idea di Matteo da un'intervista, candidato raccomandato da Claude, letteratura famosa (DECISIONS 2026-11-24 (3) e (7), 2026-11-27 (2), 2026-11-28 (2)); 2 trial al primo calcolo (dispersione)"
+        },
+        {
+          "id": "gex",
+          "alfa": 0.0125,
+          "benchmark": "EWMA lambda 0,94 con c_t",
+          "trial_cumulati": 0,
+          "varianti_esplorative": 0,
+          "riservata": "fuori dal round 1 (DECISIONS 2026-11-28 (2)): quota riservata al round 2, non passa al VIX",
+          "parentela": "momentum_ultima_mezzora e opening_range (meccanismo delle coperture di gamma), senza valore di evidenza per riaprirle (DECISIONS 2026-11-24 (7))"
         }
       ],
       "trial_cumulati": 126,
@@ -405,7 +431,13 @@
         "DECISIONS.md#2026-11-19 (2)",
         "DECISIONS.md#2026-11-20",
         "DECISIONS.md#2026-11-20 (2)",
-        "uscita/volatilita_ewma/v1/report.md"
+        "uscita/volatilita_ewma/v1/report.md",
+        "magazzino/registro/referti/grandezze_volatilita_ridisegno_2026-11-24.md",
+        "magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md",
+        "DECISIONS.md#2026-11-24 (7)",
+        "DECISIONS.md#2026-11-27 (2)",
+        "DECISIONS.md#2026-11-28",
+        "DECISIONS.md#2026-11-28 (2)"
       ],
       "note": "Pre-registrazione APPROVATA da Matteo il 13/11 dopo cinque passate G1 (la quinta PASSA CON RISERVE, 0 bloccanti); in corso i passi del §7 prima dell'apertura. Trial contati alla corsa di sviluppo (Matteo, 19/11; commit delle previsioni 86fcdae): 54 GARCH + 72 HMM (con le combinazioni fisse 0,5 GJR + 0,5 HMM) = 126 serie (modello x strumento x orizzonte). Il premio (1 serie) non e' calcolato: il suo nodo e' uscito il 13/11 e conta solo se un test forward lo calcola. Affermazioni per strumento: grafo su 37 ipotesi elementari. Nessuna quota trimestrale (binario strumenti). Passo 5 (20/11): escono anche i nodi GARCH e HMM; con il premio escono tutti i nodi e l'holdout resta sigillato; decisioni di Matteo del 20/11 (DECISIONS 2026-11-20 (2)): stato APPROVATA invariato, famiglia IN RIDISEGNO; questa pre-registrazione non prevede piu' nessuna apertura (passo 8 non eseguibile, holdout sigillato senza uso); il ridisegno con meno ipotesi e' una pre-registrazione nuova della stessa famiglia, conta ogni serie nuova (C1), consuma un round (0 -> 1 di 3), si testa su dati forward successivi alla sua data (o su una fonte nuova, anche acquistata, di dati mai visti, come deviazione dichiarata da P3) con quote prese solo dalle riserve dei nodi usciti, famiglia al 5%. Selezione post-esito (S6, P1-P2): 'GJR sugli indici' scelta dopo le perdite di sviluppo, offerta ai soci come opzione esplorativa nel pacchetto uscita/volatilita_ewma/v1; 10 serie gia' contate fra le 54 GARCH, nessun trial in piu', confermabile solo su dati non visti (P3). Consegna del pacchetto: 0 trial."
     }

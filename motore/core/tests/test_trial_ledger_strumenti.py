@@ -83,3 +83,24 @@ def test_alfa_famiglia_mancante():
 def test_tabella_mostra_le_sottofamiglie():
     t = tabella(_dati([_vol()]))
     assert "garch" in t and "nessuna quota trimestrale" in t
+
+
+def test_quota_ceduta_con_alfa_zero_ammessa():
+    """Rinuncia scritta di un nodo uscito (ridisegno di volatilita', DECISIONS 2026-11-27 (2)): quota 0 ammessa solo
+    con `quota_ceduta`; la somma delle quote resta <= errore di famiglia."""
+    f = _vol()
+    f["sottofamiglie"][1].update(alfa=0, quota_ceduta="gex, DECISIONS 2026-11-27 (2)")
+    f["sottofamiglie"].append({"id": "gex", "alfa": 0.0125, "benchmark": "EWMA 0,94", "trial_cumulati": 0})
+    assert verifica(_dati([f]), registro={}) == []
+
+
+def test_alfa_zero_senza_quota_ceduta_rifiutata():
+    f = _vol()
+    f["sottofamiglie"][1]["alfa"] = 0
+    assert any("senza quota di errore" in p for p in verifica(_dati([f]), registro={}))
+
+
+def test_quota_ceduta_con_alfa_positivo_rifiutata():
+    f = _vol()
+    f["sottofamiglie"][1]["quota_ceduta"] = "gex"
+    assert any("quota_ceduta con alfa" in p for p in verifica(_dati([f]), registro={}))
