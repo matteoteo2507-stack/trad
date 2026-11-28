@@ -8,7 +8,7 @@ stato: quarantena
 # Ridisegno di `volatilita` — passo 2, punto di partenza
 
 Passo 2 della procedura del [LIFECYCLE §8ter](../../../motore/metodo/STRATEGY_LIFECYCLE.md), dopo il
-[passo 1](grandezze_volatilita_ridisegno_2026-11-24.md) (DECISIONS 2026-11-24 (7)). **Stato: aperto. Le sette decisioni della tabella sotto sono prese il 27/11, tutte
+[passo 1](grandezze_volatilita_ridisegno_2026-11-24.md) (DECISIONS 2026-11-24 (7)). **Stato: codice congelato il 28/11 (DECISIONS 2026-11-28 (9)); prossimi i comandi sui dati, in ordine. In origine: le sette decisioni della tabella sotto sono prese il 27/11, tutte
 sull'opzione piu' sicura ([DECISIONS 2026-11-27 (2)](../../../decisioni/DECISIONS.md)), con GEX a scadenza
 2027-01-31; restano le scelte tecniche.** Qui c'e' l'esito della consultazione di metodo chiesta da Matteo al gatekeeper il 27/11 (sola lettura, 0
 trial), per non perderlo fra una sessione e l'altra; il referto vero del passo 2 si scrive sopra questo, con le
@@ -151,7 +151,7 @@ riservata al round 2.
   simulazioni). Codice: `magazzino/registro/codice/volatilita/ridisegno.py` (bozza del 28/11, commit `8a490b3`).
 - κ_t: almeno **900 coppie valide** su 1.000, altrimenti l'origine esce dal nodo VIX e si conta.
 
-**Controllo positivo sui dati reali** (R10, QUANT_REVIEW_PROTOCOL): l'analogo del §7.6 del 13/11, variante iniettata
+**Controllo positivo sui dati reali** (⚠️ superato il 28/11: passava per costruzione, bloccante 3 della terza revisione; disegno nuovo nella sezione "Congelamento" in fondo) (R10, QUANT_REVIEW_PROTOCOL): l'analogo del §7.6 del 13/11, variante iniettata
 tarata sullo sviluppo SPX500 (`tara_w` di `potenza.py`) con guadagno pari all'MDE ex ante: deve rifiutare nel forward
 simulato; criterio 80%, conseguenza come il G9.
 
@@ -226,10 +226,11 @@ nessun look-ahead in V1 e V2, κ solo passato, origini comuni dentro il nodo, di
 nella seconda versione di `ridisegno.py`:
 - **B1, legame al codice congelato**: ogni comando passa da `guardie.verifica()` (albero pulito, versioni, sha256),
   scrive commit e versioni nell'esito, scrive **una sola volta** e solo con le repliche pre-registrate (altrimenti stampa
-  e basta); ordine obbligato `iniettata → dispersione → dimensione → effetto → g9 → verdetto`, ogni passo richiede
+  e basta); ordine obbligato ~~`iniettata → dispersione → dimensione → effetto → g9 → verdetto`~~ (⚠️ superato:
+  ordine nuovo nel "Congelamento" in fondo), ogni passo richiede
   l'esito del precedente; il VIX si legge solo se la sottofamiglia `vix` ha gia' **trial_cumulati >= 2 nel contatore
   committato** ("contato prima").
-- **B2, controllo iniettato (R10) prima del forward**: sulle origini di sviluppo SPX500 si tara w (guadagno 0,05)
+- **B2, controllo iniettato (R10) prima del forward** (⚠️ superato: passava per costruzione, vedi la terza revisione e il "Congelamento"): sulle origini di sviluppo SPX500 si tara w (guadagno 0,05)
   su tutte tranne le ultime 504, e si prova sulle **ultime 504**, disgiunte, con 200 ricampionamenti a blocchi (21) e
   lo SPA della variante iniettata **insieme a varianti di diluizione** (nodo GARCH: le tre varianti vere, gia' contate;
   nodo VIX: due copie EWMA × rumore lognormale 0,5, **senza leggere il VIX**); passa se rifiuta in >= 80%; un nodo che
@@ -308,6 +309,80 @@ realizzato dell'iniettata in uscita; referto e mappa da allineare (`processo`, i
 percorrono ogni comando fino alla scrittura, la catena dei commit, l'iniettata a effetto 0 e 0,05, la radice mancante;
 contatore con `vix.trial_cumulati` 2 e famiglia 128; voce di DECISIONS sul congelamento col diff ammesso dopo; referto
 e mappa allineati; uscite di pytest e `--check` nel messaggio di commit.
+
+## Congelamento (28/11): bloccanti riparati, D14 e D15 applicate
+
+Sessione nuova del 28/11, solo codice e test sintetici (nessun dato reale, 0 trial in piu' dei 2 registrati).
+`magazzino/registro/codice/volatilita/ridisegno.py` e `test_ridisegno.py`:
+
+- **Catena legata al congelamento (bloccante 1).** `COMMIT_CONGELAMENTO` e' `None` nel commit di congelamento (l'hash
+  di un commit non puo' stare dentro il commit stesso) e si scrive nel commit successivo, come unica riga cambiata;
+  finche' e' `None` **nessun comando parte**. Ogni comando verifica HEAD e l'albero, ogni esito letto verifica il commit
+  che l'ha scritto (`verifica_catena`): dal congelamento, nei percorsi protetti di `guardie.py`, sono ammessi solo
+  **(a)** esiti `esiti/ridisegno_*.json` aggiunti (mai riscritti: controllo anche commit per commit, perche' il diff
+  netto vede "aggiunto e poi riscritto" come aggiunto; nell'albero solo come file nuovi); **(b)** in `ridisegno.py` le
+  righe `COMMIT_CONGELAMENTO` e `FORWARD_INIZIO`; **(c)** il loader delle istantanee R5 come file **nuovi**
+  (`istantanee.py`, `test_istantanee.py`, `istantanee.json`; `giorni.py` non cambia), con l'interfaccia fissata ora in
+  `_carica_forward`; **(d)** il contatore (`decisioni/trial_ledger.json`, `motore/core/trial_ledger.py` e i test), che
+  cambia anche per le altre famiglie: allora ogni comando richiede `trial_ledger.verifica()` senza problemi, `vix` a 2
+  trial e la famiglia a 128. Tutto il resto e' fermo: un cambio e' una deviazione P5 e un congelamento nuovo.
+- **Metadati fuori dal controllo delle chiavi (bloccante 2).** L'esito e' `{"meta": ..., risultati}`; il controllo delle
+  chiavi vale per i risultati (ora anche dentro le liste), i metadati hanno chiavi fisse. Un test percorre **ogni
+  comando fino alla scrittura** su dati sintetici, nell'ordine, col ramo del VIX con la radice; un altro col ramo D14.
+- **Controllo iniettato nuovo (bloccante 3).** Differenziali di sviluppo veri (dopo la dispersione, quindi col VIX gia'
+  contato) portati a media zero; **+0,05** sulla colonna con la sd HAC massima (la meno favorevole, scelta su una
+  deviazione); bootstrap stazionario di 504 righe, blocco 21, 200 repliche, SPA studentizzato su tutte le colonne come nel
+  forward; una replica conta solo se lo SPA rifiuta alla quota **e** la colonna iniettata ha la statistica studentizzata
+  piu' alta (le altre, a media zero, non possono far rifiutare per merito loro). Passa con >= 80%. Esce il **guadagno
+  realizzato** della colonna iniettata (media e sd fra le repliche). Test: effetto 0 → FALLISCE, 0,05 → PASSA.
+  Un nodo che fallisce esce prima del forward.
+- **Ordine nuovo**: dispersione → dimensione → iniettata → processo → effetto → g9 → verdetto (l'iniettata legge i
+  differenziali del VIX, quindi viene dopo la dispersione che li conta).
+- **D14**: senza radice di σ_V (a σ_V 0,05 il guadagno dell'oracolo non supera 0,05) `effetto` scrive "uscita per
+  potenza" per il VIX, il G9 non lo prova, il verdetto lo toglie; la catena prosegue col GARCH. Guadagno sopra 0,05
+  anche a σ_V 3 = guasto (errore).
+- **D15**: positivo forte su 5 × 504 = **2520** origini (serie e riscalatura su 2520); il tarato resta su 504.
+- **Riserve**: stima del processo da tre partenze con convergenza e scarto di verosimiglianza <= 1e-3; potenza attesa
+  del positivo VIX tarato, del forte e del GARCH in `effetto` (approssimazione a una coda, ignora la diluizione dello
+  SPA: limite superiore); `processo` richiede l'iniettata; `verdetto` scrive `ridisegno_verdetto.json` una volta; semi
+  delle prove con `--repliche` spostati di 1e9 (una prova non anticipa le repliche ufficiali); `trial_ledger.verifica`
+  nelle guardie.
+- **Contatore**: `vix.trial_cumulati` 2 e famiglia 128 (`--check` senza problemi), prima del primo calcolo.
+
+**Quarta revisione del gatekeeper (28/11): BLOCCA** (2 bloccanti, 12 riserve; il resto regge), entrambi sulla catena,
+riprodotti in repo di prova: (1) `FORWARD_INIZIO` si poteva cambiare due volte (il diff netto vede solo l'ultimo valore)
+e retrodatare; (2) il parser saltava le righe di codice che cominciano con `++`/`--`, e una fusione poteva riscrivere un
+esito senza che il controllo lo vedesse. Applicato:
+- `ridisegno.py` controllato **commit per commit** (fusioni contro il primo genitore): una riga tolta solo se valeva
+  None, quindi ogni valore si scrive una volta; una sola definizione per nome; nel congelamento le due righe a None
+  (niente ri-congelamento su un commit gia' cambiato); FORWARD_INIZIO non precede il giorno del commit che lo scrive.
+- Parser per blocchi; esiti con **un solo contenuto** in tutti i commit della catena (fusioni e rami compresi); un esito
+  si legge solo se **committato e identico a HEAD**: procedura, ogni esito si committa prima del comando successivo.
+- Riserve: catena ristretta alla **chiusura degli import** (cartella, pre-registrazione del 13/11,
+  `motore/core/verifiche.py`, contatore): il resto di `motore/core` puo' cambiare senza fermare i comandi; file
+  ignorati visti (`--ignored`, salvo le cache di Python); errore standard accanto all'effetto dell'oracolo (D14 vicino a
+  0,05 dipende dal seme: si legge con l'errore); interfaccia R5 con `r` e `v` finiti.
+- **Dichiarati** (vanno anche in DECISIONS): i CSV M5 e `VIX_D1.csv` restano invariati fino al verdetto (le guardie ne
+  controllano lo sha256 a ogni comando; i dati del forward arrivano come istantanee nuove, non riscrivendo quei file); al
+  confine (MDE vicino a 0,05) l'esito dell'iniettata e' quasi casuale, come il positivo GARCH (potenza ~0,8 contro il
+  criterio 0,80, errore ~0,028 su 200 repliche).
+
+**Decisioni di Matteo (28/11)**, sulle due regole di uscita chieste dal gatekeeper:
+- **D16**: se la potenza attesa del positivo forte (2520 origini) e' sotto **0,95**, il nodo VIX esce per potenza
+  prima del forward, come in D14: un fallimento del forte non distinguerebbe un guasto. Sopra 0,95 un fallimento resta
+  un guasto da riparare.
+- **D17**: se il processo dei positivi (D13) non si stima (non converge, partenze instabili o non stazionario), i
+  positivi non si costruiscono e **escono entrambi i nodi** prima del forward, quote riservate al round 2. Nessun
+  ripiego scelto dopo il fallimento.
+
+Test: 53 in `test_ridisegno.py`, 161 con `motore/core/tests`; `test_volatilita.py` 22.
+
+**Quinta revisione (28/11): PASSA CON RISERVE** (0 bloccanti): le manipolazioni della quarta ora sono rilevate;
+D16 e D17 nel codice. Riserve scritte in [DECISIONS 2026-11-28 (9)](../../../decisioni/DECISIONS.md), non nel codice:
+hash del congelamento anche in DECISIONS (un ri-congelamento su un commit cambiato e' una P5), data del forward scritta
+in DECISIONS il giorno stesso (la data del commit si puo' falsificare), esiti committati prima del comando dopo; un
+`ridisegno.py` cancellato ferma la verifica con un errore di git invece che con la guardia (direzione sicura).
+**Codice congelato il 28/11** (DECISIONS 2026-11-28 (9)).
 
 ## Scadenze e debito
 

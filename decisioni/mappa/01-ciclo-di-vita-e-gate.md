@@ -158,6 +158,22 @@ righe 3-8). Il documento nasce il **04/08/2026**, dopo mesi in cui il loop girav
     volta dopo un'uscita, salvo quelle rinviate in modo esplicito dal referto del passo 2. Regole di protezione (anche
     le guardie che nascondono un risultato) e verdetti non sono scelte. *Come si rompe*: se un cambio dopo le perdite viene scritto come "deviazione", il verdetto resta
     confermativo senza esserlo; il gatekeeper lo controlla con la tabella delle deviazioni.
+  - *Codice congelato di un ridisegno* (primo caso: `volatilita`, round 1, 28/11;
+    `magazzino/registro/codice/volatilita/ridisegno.py`). Cosa fa: porta un test forward dai dati di sviluppo al
+    verdetto in sette comandi a ordine obbligato (dispersione → dimensione → iniettata → processo → effetto → g9 →
+    verdetto), ognuno scrive il suo esito una volta sola in `esiti/ridisegno_*.json`. Perche': ogni numero deve venire
+    dal codice approvato, e un controllo non si rifa' finche' non piace. Come: la costante `COMMIT_CONGELAMENTO` (scritta
+    nel commit dopo il congelamento; finche' e' vuota nessun comando parte) e `verifica_catena`, che confronta con git il
+    commit di ogni comando e di ogni esito letto col congelamento, commit per commit e fusioni comprese: ammessi solo
+    esiti nuovi scritti una volta (e committati prima del comando dopo), la data d'inizio del forward scritta una
+    volta e non retrodatata, i file nuovi del loader del forward e il contatore (con `trial_ledger.verifica`); il
+    controllo guarda solo i file che il calcolo importa (cartella, `motore/core/verifiche.py`, contatore). Prima di ogni comando:
+    versioni delle librerie, sha256 dei dati, contatore coi trial gia' registrati. Fuori escono solo deviazioni,
+    frequenze, MDE e conteggi (chiavi ammesse), mai medie o segni dei differenziali veri. Un nodo esce prima del forward
+    se fallisce dimensione, controllo iniettato (+0,05 sui differenziali veri a media zero), G9, oppure se l'MDE reale o la
+    potenza simulata dicono che due anni non bastano (D12, D14, D16), o se il processo dei positivi non si stima (D17). *Come si rompe*: un cambio al codice dopo il congelamento
+    ferma ogni comando (e' voluto: serve un congelamento nuovo); un esito cancellato a mano si puo' riscrivere, ma la
+    storia di git lo mostra.
   *Come si rompe*: se una grandezza viene assegnata male nel contatore, la tabella mostra un quadro falso: il campo
   aiuta, ma il controllo si fa anche nei documenti, dove una grandezza puo' comparire come uso senza essere una famiglia.
 
@@ -192,6 +208,7 @@ con file e riga per ogni rilievo.
 | Ogni famiglia con una pre-registrazione ha la sua riga nel contatore | sì | confronto tra `magazzino/registro/documenti/*_PREREGISTRATION.md` e le voci del ledger | Claude |
 | Ogni famiglia di strumenti ha errore di famiglia, quote e benchmark per sottofamiglia | sì | `--check` (`_verifica_strumenti`); test in `motore/core/tests/test_trial_ledger_strumenti.py` (l'11/11: 8 passano, nessuna famiglia ancora nel contatore) | Claude |
 | Un nodo uscito puo' cedere la sua quota solo con una rinuncia scritta (`quota_ceduta`, alfa 0; dal 28/11, ridisegno di `volatilita`) | si' | `--check` (`_verifica_strumenti`), test in `motore/core/tests/test_trial_ledger_strumenti.py` | Claude |
+| Il codice del ridisegno di `volatilita` e' fermo dal congelamento | si': ogni comando di `ridisegno.py` passa `verifica_catena` | i comandi stessi si fermano; test in `magazzino/registro/codice/volatilita/test_ridisegno.py` (il 28/11: 53 passano) | Claude |
 | Ogni famiglia dichiara le sue grandezze | sì | `--check` (campo `grandezze`); test in `motore/core/tests/test_trial_ledger_grandezze.py` (il 21/11: 15 famiglie su 15; passano i 41 test dei quattro file del contatore e i 14 di prop-lab `test_core.py`) | Claude |
 | Ogni ipotesi arrivata dall'hub ha la scheda d'ingresso | sì | la nota di intake in `magazzino/registro/referti/` riporta P1-P6 o il punto in cui si e' fermata (il 25/10: prima prova, insider + geopolitica, fermata a P5 e alla domanda 6) | Claude |
 

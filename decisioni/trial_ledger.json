@@ -397,9 +397,9 @@
           "id": "vix",
           "alfa": 0.0125,
           "benchmark": "EWMA lambda 0,94 con c_t",
-          "trial_cumulati": 0,
+          "trial_cumulati": 2,
           "varianti_esplorative": 0,
-          "nota": "ridisegno round 1: V1 = VIX Cboe del giorno prima ^2/252, V2 ricalibrato (kappa su 1.000 giorni); SPX500, h = 1; provenienza: idea di Matteo da un'intervista, candidato raccomandato da Claude, letteratura famosa (DECISIONS 2026-11-24 (3) e (7), 2026-11-27 (2), 2026-11-28 (2)); 2 trial al primo calcolo (dispersione)"
+          "nota": "ridisegno round 1: V1 = VIX Cboe del giorno prima ^2/252, V2 ricalibrato (kappa su 1.000 giorni); SPX500, h = 1; provenienza: idea di Matteo da un'intervista, candidato raccomandato da Claude, letteratura famosa (DECISIONS 2026-11-24 (3) e (7), 2026-11-27 (2), 2026-11-28 (2)); 2 trial (V1, V2 su SPX500 a h = 1) registrati al commit di congelamento di ridisegno.py, PRIMA del primo calcolo (la dispersione si rifiuta senza): DECISIONS 2026-11-28 (7) e (9)"
         },
         {
           "id": "gex",
@@ -411,7 +411,7 @@
           "parentela": "momentum_ultima_mezzora e opening_range (meccanismo delle coperture di gamma), senza valore di evidenza per riaprirle (DECISIONS 2026-11-24 (7))"
         }
       ],
-      "trial_cumulati": 126,
+      "trial_cumulati": 128,
       "round_rifinitura": 0,
       "holdout_inizio": "2024-11-11",
       "holdout_aperto": null,
@@ -437,9 +437,12 @@
         "DECISIONS.md#2026-11-24 (7)",
         "DECISIONS.md#2026-11-27 (2)",
         "DECISIONS.md#2026-11-28",
-        "DECISIONS.md#2026-11-28 (2)"
+        "DECISIONS.md#2026-11-28 (2)",
+        "DECISIONS.md#2026-11-28 (5)",
+        "DECISIONS.md#2026-11-28 (7)",
+        "DECISIONS.md#2026-11-28 (9)"
       ],
-      "note": "Pre-registrazione APPROVATA da Matteo il 13/11 dopo cinque passate G1 (la quinta PASSA CON RISERVE, 0 bloccanti); in corso i passi del §7 prima dell'apertura. Trial contati alla corsa di sviluppo (Matteo, 19/11; commit delle previsioni 86fcdae): 54 GARCH + 72 HMM (con le combinazioni fisse 0,5 GJR + 0,5 HMM) = 126 serie (modello x strumento x orizzonte). Il premio (1 serie) non e' calcolato: il suo nodo e' uscito il 13/11 e conta solo se un test forward lo calcola. Affermazioni per strumento: grafo su 37 ipotesi elementari. Nessuna quota trimestrale (binario strumenti). Passo 5 (20/11): escono anche i nodi GARCH e HMM; con il premio escono tutti i nodi e l'holdout resta sigillato; decisioni di Matteo del 20/11 (DECISIONS 2026-11-20 (2)): stato APPROVATA invariato, famiglia IN RIDISEGNO; questa pre-registrazione non prevede piu' nessuna apertura (passo 8 non eseguibile, holdout sigillato senza uso); il ridisegno con meno ipotesi e' una pre-registrazione nuova della stessa famiglia, conta ogni serie nuova (C1), consuma un round (0 -> 1 di 3), si testa su dati forward successivi alla sua data (o su una fonte nuova, anche acquistata, di dati mai visti, come deviazione dichiarata da P3) con quote prese solo dalle riserve dei nodi usciti, famiglia al 5%. Selezione post-esito (S6, P1-P2): 'GJR sugli indici' scelta dopo le perdite di sviluppo, offerta ai soci come opzione esplorativa nel pacchetto uscita/volatilita_ewma/v1; 10 serie gia' contate fra le 54 GARCH, nessun trial in piu', confermabile solo su dati non visti (P3). Consegna del pacchetto: 0 trial."
+      "note": "Pre-registrazione APPROVATA da Matteo il 13/11 dopo cinque passate G1 (la quinta PASSA CON RISERVE, 0 bloccanti); in corso i passi del §7 prima dell'apertura. Trial contati alla corsa di sviluppo (Matteo, 19/11; commit delle previsioni 86fcdae): 54 GARCH + 72 HMM (con le combinazioni fisse 0,5 GJR + 0,5 HMM) = 126 serie (modello x strumento x orizzonte). Il premio (1 serie) non e' calcolato: il suo nodo e' uscito il 13/11 e conta solo se un test forward lo calcola. Affermazioni per strumento: grafo su 37 ipotesi elementari. Nessuna quota trimestrale (binario strumenti). Passo 5 (20/11): escono anche i nodi GARCH e HMM; con il premio escono tutti i nodi e l'holdout resta sigillato; decisioni di Matteo del 20/11 (DECISIONS 2026-11-20 (2)): stato APPROVATA invariato, famiglia IN RIDISEGNO; questa pre-registrazione non prevede piu' nessuna apertura (passo 8 non eseguibile, holdout sigillato senza uso); il ridisegno con meno ipotesi e' una pre-registrazione nuova della stessa famiglia, conta ogni serie nuova (C1), consuma un round (0 -> 1 di 3), si testa su dati forward successivi alla sua data (o su una fonte nuova, anche acquistata, di dati mai visti, come deviazione dichiarata da P3) con quote prese solo dalle riserve dei nodi usciti, famiglia al 5%. Selezione post-esito (S6, P1-P2): 'GJR sugli indici' scelta dopo le perdite di sviluppo, offerta ai soci come opzione esplorativa nel pacchetto uscita/volatilita_ewma/v1; 10 serie gia' contate fra le 54 GARCH, nessun trial in piu', confermabile solo su dati non visti (P3). Consegna del pacchetto: 0 trial. Ridisegno, round 1 (commit di congelamento di ridisegno.py, 28/11): +2 trial della sottofamiglia vix (V1, V2) registrati prima del primo calcolo, famiglia 128; GARCH 0 (serie gia' fra le 54); round 0 -> 1 all'approvazione della pre-registrazione del ridisegno."
     },
     {
       "id": "struttura",

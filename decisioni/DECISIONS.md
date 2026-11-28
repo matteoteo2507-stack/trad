@@ -11,6 +11,44 @@
 
 ---
 
+## 2026-11-28 (9) — Ridisegno di `volatilita`: **commit di congelamento** di `ridisegno.py`; D16 e D17; diff ammesso dopo; 2 trial (VIX) registrati prima del primo calcolo
+
+Il codice del round 1 (VIX e GARCH su SPX500 a h = 1) e' congelato dopo la quarta revisione del gatekeeper (BLOCCA: due
+buchi nella verifica della catena, riparati) e la quinta (**PASSA CON RISERVE**, 0 bloccanti). Dettagli nel
+[referto del passo 2](../magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md), sezione
+"Congelamento". Contatore: `vix.trial_cumulati` 2, famiglia `volatilita` 128 (`--check` senza problemi), prima di ogni
+calcolo sul VIX. Nessun comando di `ridisegno.py` e' stato eseguito su dati reali.
+
+**Decisioni di Matteo** (raccomandazioni di Claude, regole di uscita chieste dal gatekeeper):
+- **D16**: se la potenza attesa del positivo forte (σ_V 0,1, 2520 origini) e' sotto **0,95**, il nodo VIX esce per
+  potenza prima del forward (come D14); sopra, un fallimento del forte resta un guasto da riparare.
+- **D17**: se il processo dei positivi (GJR dello sviluppo, D13) non si stima (non converge, partenze instabili o non
+  stazionario), **escono entrambi i nodi** prima del forward, quote riservate al round 2; nessun ripiego.
+
+**Ordine dei comandi**: dispersione → dimensione → iniettata → processo → effetto → g9 → verdetto. **Ogni esito si
+committa prima del comando successivo** (un esito si legge solo se committato e identico a HEAD).
+
+**Diff ammesso dopo il congelamento** (fuori da questo elenco ogni cambio ai file importati dal calcolo e' una
+deviazione P5 e un congelamento nuovo; anche un ri-congelamento e' una deviazione P5):
+- (a) commit successivo: solo la riga `COMMIT_CONGELAMENTO = "<hash>"`; l'hash si scrive anche qui sotto. Un hash nel
+  codice diverso da quello scritto qui = congelamento nuovo, P5;
+- (b) `FORWARD_INIZIO` scritto **una volta**, da None, nel commit d'approvazione della pre-registrazione, con data >=
+  quel giorno; data d'approvazione e FORWARD_INIZIO si scrivono in DECISIONS lo stesso giorno (la data del commit si puo'
+  falsificare: la guardia vale per chi agisce onestamente);
+- (c) esiti `esiti/ridisegno_*.json` aggiunti una volta e committati prima del comando dopo;
+- (d) i file **nuovi** del loader delle istantanee R5 (`istantanee.py`, `test_istantanee.py`, `istantanee.json`), da
+  rivedere col gatekeeper prima dell'approvazione; `giorni.py` non cambia;
+- (e) il contatore (`decisioni/trial_ledger.json`, `motore/core/trial_ledger.py`), con vix >= 2 e famiglia >= 128.
+
+**Dichiarati**: i CSV M5 della famiglia e `motore/data/cache/free/VIX_D1.csv` restano **invariati fino al verdetto**
+(le guardie ne controllano lo sha256 a ogni comando; `scarica_serie_libere.py` non si rilancia su `VIX_D1.csv`; i dati
+del forward arrivano come istantanee nuove). Al confine (MDE vicino a 0,05) l'esito dell'iniettata e' quasi casuale, come
+quello del positivo GARCH. Debito: la verifica della catena dei commit vive solo in `ridisegno.py`.
+
+**Commit di congelamento**: questo commit (hash nella voce, scritto col commit successivo).
+
+---
+
 ## 2026-11-28 (8) — I3: passi sui 15 eseguiti (struttura, generatore c1, N2 PASSA, potenza); MDE 0,55 / 0,50 su 450 origini; 0 trial
 
 Edizione `esiti/u15/` dopo la quindicesima passata del gatekeeper: il controllo di struttura riproduce la base e fissa
