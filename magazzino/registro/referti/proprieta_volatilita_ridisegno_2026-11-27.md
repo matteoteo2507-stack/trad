@@ -172,6 +172,29 @@ soglia) e l'uscita dei nodi che falliscono. Tutto il resto e' fissato qui.
 **28/11** ([DECISIONS 2026-11-28](../../../decisioni/DECISIONS.md)): **D8 = (a)** solo SPX500, **D10 = (a)** V1 senza
 c_t. D9 e D11 aperte, in valutazione del gatekeeper con ORATS (catalogo del 27/11).
 
+**Consultazione del gatekeeper su ORATS (28/11, sola lettura, 0 trial).** Verificato sul web il 28/11: istantanea ORATS
+alle **15:46 ET** (dichiarata dal fornitore, nessun campo orario nel file; sedute ridotte non verificate), open interest
+della notte prima, storico 2007 → oggi **599 $ una tantum**, file giornalieri **99 $/mese** (il forward di due anni costa
+circa 2.975 $ con licenza **individuale**: §5.1 dei termini vieta la condivisione anche con colleghi, i soci vanno a
+preventivo; §5.5 e §7.1 rendono incerta la pubblicazione di aggregati); SqueezeMetrics **720 $/mese, iscrizione su
+invito** (loro pagina). Esiti:
+- **D9**: (a) VIX Cboe del giorno prima PASSA CON RISERVE ed e' la piu' sicura (0 $, stessa variabile in sviluppo, κ,
+  dimensione e forward, dato consegnabile ai soci; costo di potenza, non di protocollo: un mancato rifiuto si scrive
+  "VIX del giorno prima: non dimostrato, MDE = ..."). Il VIX ricostruito da ORATS alle 15:46 con la formula Cboe e'
+  ammissibile solo come **sostituzione** prima del congelamento (2 serie; 4 se sommato), ma apre circa dieci convenzioni,
+  un orario sulla parola, la licenza, e viola la regola d'acquisto del backlog §G (esiste la versione gratuita dello
+  stesso dato). IV ATM, `smoothSmvVol`, `extVol` esclusi (altra grandezza, modello o previsione del fornitore).
+- **GEX**: (S) SqueezeMetrics, improbabile (su invito, circa 17.280 $ per 24 mesi); (O) GEX nostro dalle catene ORATS,
+  ammissibile ma sostituisce la decisione 6 e l'ingresso del 24/11 (due voci di Matteo), con nove convenzioni da
+  fissare, licenza scritta, MDE prima di pagare (proxy: +1 trial), non consegnabile ai soci; il segno nel disegno R5 e'
+  invariante all'inversione globale dell'ipotesi sui dealer (da provare con un test sintetico); (X) il GEX esce ora,
+  quota 1,25% riservata al round 2. **Piu' sicura: (X).**
+- **2007-2014 come periodo mai visto: escluso** (bersaglio M5 assente prima del 2012, 2012-2014 scartato per qualita',
+  riscaldamento di 4 anni, seconda apertura H4, letteratura). Il test resta solo forward; per N3 il blocco sigillato
+  **non** conta come mai toccato.
+- Debito: regole mancanti su convenzioni di costruzione di un ingresso, orari dichiarati dal fornitore, consegnabilita'
+  ai soci di strumenti su licenza individuale.
+
 - **D8 — strumenti del nodo GARCH.** (a) **solo SPX500** (3 serie gia' contate); (b) gli indici come domanda unica; (c)
   il nodo GARCH rinuncia e la quota resta riservata. *Raccomandata (a).*
 - **D9 — orario del VIX.** Il VIX di chiusura e' fissato alle **16:15 New York** (13:15 nelle sedute ridotte), il giorno
