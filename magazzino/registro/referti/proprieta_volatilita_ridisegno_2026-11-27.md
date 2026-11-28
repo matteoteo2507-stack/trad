@@ -170,7 +170,10 @@ soglia) e l'uscita dei nodi che falliscono. Tutto il resto e' fissato qui.
 ### Decisioni per Matteo
 
 **28/11** ([DECISIONS 2026-11-28](../../../decisioni/DECISIONS.md)): **D8 = (a)** solo SPX500, **D10 = (a)** V1 senza
-c_t. D9 e D11 aperte, in valutazione del gatekeeper con ORATS (catalogo del 27/11).
+c_t. **Poi** ([DECISIONS 2026-11-28 (2)](../../../decisioni/DECISIONS.md)): **D9 = (a)**, VIX Cboe del giorno prima;
+**GEX fuori dal round 1** (supera la decisione 6; D11 superflua; quota 1,25% riservata al round 2). ⚠️ Le parti su GEX
+qui sopra (nodo GEX, istantanee del GEX, G9 del GEX, dispersione del GEX) **non valgono per il round 1**: restano come
+disegno di partenza se il GEX torna al round 2. **Round 1: nodi VIX (1,25%) e GARCH (2,5%), SPX500, h = 1.**
 
 **Consultazione del gatekeeper su ORATS (28/11, sola lettura, 0 trial).** Verificato sul web il 28/11: istantanea ORATS
 alle **15:46 ET** (dichiarata dal fornitore, nessun campo orario nel file; sedute ridotte non verificate), open interest

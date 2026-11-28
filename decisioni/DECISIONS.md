@@ -11,6 +11,27 @@
 
 ---
 
+## 2026-11-28 (2) — Ridisegno di `volatilita`: **VIX del giorno prima** (D9) e **GEX fuori** dal round 1; restano due nodi su SPX500 a h = 1; 0 trial
+
+Dopo la consultazione del gatekeeper su ORATS ([referto del passo 2](../magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md)),
+Matteo sceglie le due opzioni piu' sicure:
+- **D9 = (a)**: il nodo VIX usa il **VIX Cboe di chiusura del giorno prima** (s = t−1) per v_{t+1}. Il VIX delle 16:15
+  di t e' un look-ahead sul giorno XNYS che chiude alle 16:00. κ_t sulle coppie (VIX_{u−1}, v_{u+1}). Un mancato rifiuto
+  si legge come "VIX del giorno prima: non dimostrato, MDE = ...". ORATS non si compra per il VIX (regola d'acquisto del
+  backlog §G: esiste la versione gratuita dello stesso dato).
+- **GEX fuori dal round 1**: **supera la decisione 6 del 27/11** (GEX condizionato al permesso di SqueezeMetrics, su
+  invito, 720 $/mese) e rende superflua D11. La quota dell'**1,25%** resta **riservata** al round 2, non passa al VIX
+  (decisione 3). Il GEX torna candidato solo con una fonte del forward assicurata per iscritto (per esempio un GEX
+  calcolato da noi dalle catene ORATS, con licenza confermata, acquisto coi payout e le due voci che il gatekeeper chiede
+  di scrivere: ingresso e fonte). Restano la classificazione del 24/11 (sottofamiglia, parentela con H1 e ORB) e il
+  divieto di usarlo come evidenza per riaprirle. Nessuna lettera a SqueezeMetrics.
+
+**Il round 1 del ridisegno**: SPX500, h = 1, benchmark EWMA 0,94; nodi **VIX** (1,25%, V1 grezzo e V2 ricalibrato) e
+**GARCH** (2,5%, GARCH, GJR, EGARCH). Riservate: GEX 1,25%; HMM e premio hanno rinunciato (27/11). Trial attesi: VIX 2
+alla dispersione, GARCH 0. Prossimo: codice, test sintetici e guardie, gatekeeper sul codice, commit di congelamento.
+
+---
+
 ## 2026-11-28 — Ridisegno di `volatilita`, passo 2: D8 (GARCH solo SPX500) e D10 (VIX grezzo senza c_t); D9 e GEX al gatekeeper con ORATS; 0 trial
 
 Seconda bozza del passo 2 ([referto](../magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md)),

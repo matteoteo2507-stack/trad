@@ -271,7 +271,7 @@ concorrenti dell'EWMA da dichiarare nella pre-registrazione del ridisegno, prima
 
 **Passo 1 chiuso il 24/11** ([referto](../magazzino/registro/referti/grandezze_volatilita_ridisegno_2026-11-24.md)):
 entrambi sottofamiglie di `volatilita`; il GEX ha parentela con H1 e con l'ORB e non vale come evidenza per riaprirli.
-Prossimo: passo 2 (proprieta' e potenza).
+Passo 2 (27-28/11): VIX del giorno prima (il VIX delle 16:15 e' un look-ahead), GEX **fuori dal round 1** con la quota riservata (SqueezeMetrics su invito; un GEX nostro da ORATS solo con licenza scritta e payout), DECISIONS 2026-11-28 (2). Round 1: VIX e GARCH su SPX500, h = 1. Prossimo: codice e commit di congelamento.
 
 Esclusi: i livelli delle opzioni come segnali di trade (stesso schema di I5, storico a pagamento, H1 CLOSED). La
 teoria di Black-Scholes e simili si distilla **mirata** a queste due domande, non per intero.
