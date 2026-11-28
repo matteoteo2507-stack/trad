@@ -288,7 +288,7 @@ gatekeeper con prove su un repo di prova e su dati simulati (nessun dato reale, 
 4. **Controlli positivi ancora sul confine** (simulazioni del gatekeeper con parametri GJR plausibili per l'SPX500):
    l'oracolo batte l'EWMA di 0,044-0,072 a seconda dei parametri; il positivo forte rifiuta fra il 32% e l'80%, quindi
    misura la potenza, non la pipeline; con parametri poco sotto, la taratura di σ_V non trova la radice e il comando si
-   ferma senza una conseguenza scritta. Servono due decisioni di Matteo (D14, D15 sotto).
+   ferma senza una conseguenza scritta. Decise da Matteo il 28/11 (D14, D15 sotto).
 
 Riserve (11), da applicare insieme: convergenza della stima in `processo`; positivo GARCH quasi una moneta (effetto
 0,036-0,047 contro MDE 0,042-0,046: l'uscita del nodo GARCH sara' quasi casuale, potenza prevista da riportare);
@@ -297,11 +297,12 @@ e loader delle istantanee R5) da dichiarare e verificare; semi separati per le p
 realizzato dell'iniettata in uscita; referto e mappa da allineare (`processo`, iniettata, D12, `quota_ceduta`);
 `trial_ledger.verifica` dentro le guardie.
 
-**Decisioni per Matteo**
+**Decisioni (Matteo, 28/11: DECISIONS 2026-11-28 (7))**
 - **D14 — taratura di σ_V senza radice**: se nemmeno un oracolo quasi perfetto mostra un guadagno di 0,05 in 504 giorni
-  sul processo stimato, il nodo VIX **esce per potenza** prima del forward (coerente con D12). Raccomandata.
+  sul processo stimato, il nodo VIX **esce per potenza** prima del forward (coerente con D12). **Presa.**
 - **D15 — positivo forte indipendente dalla potenza**: serie di valutazione piu' lunga (per esempio 5 × 504 origini)
-  in cui la potenza dell'oracolo e' circa 1; solo allora un suo fallimento e' un guasto. Raccomandata.
+  in cui la potenza dell'oracolo e' circa 1; solo allora un suo fallimento e' un guasto. **Presa**, con 5 × 504 = 2520
+  origini.
 
 **Contenuto del commit di congelamento** (lista del gatekeeper): codice con i bloccanti riparati e le riserve; test che
 percorrono ogni comando fino alla scrittura, la catena dei commit, l'iniettata a effetto 0 e 0,05, la radice mancante;

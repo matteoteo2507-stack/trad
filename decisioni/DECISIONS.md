@@ -11,6 +11,26 @@
 
 ---
 
+## 2026-11-28 (7) — Ridisegno di `volatilita`: radice mancante = **uscita per potenza** (D14) e positivo forte su una **serie lunga** (D15); congelamento rinviato; 0 trial
+
+Dopo la terza revisione del codice (commit `f3aa6f3`, BLOCCA: quattro bloccanti, tre errori di Claude nel codice; dettagli
+e lista del commit di congelamento nel [referto del passo 2](../magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md),
+sezione "Terza revisione del codice"). Nota: la "(5)" del ridisegno (D12, D13) e la "(5)" di I3 hanno lo stesso numero
+perche' scritte da due sessioni parallele; si distinguono dal titolo. Matteo sceglie le raccomandazioni di Claude:
+- **D14 = si'**: se la taratura di σ_V non trova la radice, cioe' nemmeno un oracolo quasi perfetto mostra un guadagno di
+  0,05 di QLIKE in 504 origini sul processo stimato (D13), il nodo VIX **esce per potenza** prima del forward, con la
+  stessa conseguenza di D12; non e' un guasto e non ferma la catena.
+- **D15 = si'**: il positivo forte gira su una serie di valutazione **piu' lunga** (5 × 504 = 2520 origini, proposta
+  del gatekeeper), dove la potenza dell'oracolo e' circa 1: solo li' un suo fallimento indica un guasto della pipeline.
+  Il positivo tarato a 0,05 resta su 504 origini e misura la potenza, non il funzionamento.
+
+Il congelamento e' rinviato a una sessione nuova: riparare i bloccanti 1-3 (catena legata a `COMMIT_CONGELAMENTO`,
+metadati fuori dal controllo delle chiavi, iniettata con un negativo a effetto 0), applicare D14, D15 e le 11 riserve,
+test che percorrano ogni comando fino alla scrittura, poi una nuova revisione del gatekeeper. Nessun comando di
+`ridisegno.py` su dati reali prima del congelamento.
+
+---
+
 ## 2026-11-28 (6) — I3: holdout aperto una volta dopo il round 1; regimi solo su dati forward; quattordicesima passata applicata; 0 trial
 
 Scelta di Matteo (bloccante Bb1 della quattordicesima passata, fra i due disegni coerenti con H4 proposti dal
@@ -44,7 +64,7 @@ primo calcolo, poi i comandi nell'ordine fissato.
 
 ---
 
-## 2026-11-28 (5) — I3: BUND fuori (regola del 10% estesa al blocco), StepM studentizzato; lettura di P6 punto 2; 0 trial
+## 2026-11-28 (5bis) — I3: BUND fuori (regola del 10% estesa al blocco), StepM studentizzato; lettura di P6 punto 2; 0 trial
 
 Proposte del gatekeeper (tredicesima passata, B1 e B3), confermate da Matteo il 28/11. Con l'esclusione per unione il
 BUND toglieva 230 sedute su 496 al blocco (origini h1 195, h5 106; senza BUND 479 e 450:
