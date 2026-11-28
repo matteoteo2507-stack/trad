@@ -1055,3 +1055,23 @@ il bordo di Marchenko-Pastur (1 + √(16/500))², diagonale riportata a 1; blocc
 ogni coppia di classi, con la regolarizzazione 0,9·R + 0,1·I se non definita positiva; alfa di famiglia 5%, 4 candidati
 × 2 orizzonti = 8 ipotesi contro l'EWMA (Diebold-Mariano HLN a una coda), Holm: prima soglia 0,625%, fattore MDE 3,339
 (dalla potenza: 0,55 a una seduta e 0,50 a cinque, con due anni).
+
+## Tredicesima passata del gatekeeper (28/11, scelte del passo 3, commit `f808b68`): BLOCCA
+
+Le scelte del passo 3 restano confermative (statuto, P6 punto 3). Bloccanti:
+- **B1 holdout**: con l'esclusione per unione del §3 il BUND non "entra in meta' delle sedute": toglie la seduta intera.
+  Nel blocco le sedute escluse per unione sono 5 + 129 + 96 = **230 su 496** (`controllo_struttura.json`, chiave
+  `anni.blocco`, verificato da Claude), ne restano circa **266**; l'MDE scritto nella sezione precedente (0,55/0,50 su
+  n = 496) e' sbagliato: a h1 alla prima soglia di Holm circa 0,75; h5 ignoto e puo' decadere. Rimedio: contare le
+  origini valide del blocco per orizzonte (solo maschere), regola dei 50 origini anche sul blocco, MDE su n effettivo,
+  scelta di Matteo fra tenere il BUND e toglierlo (deviazione P5 dopo i conteggi).
+- **B2 PCA**: la ricostruzione di rango k normalizzata e' singolare; serve H = L + diag(1 − diag(L)) con pavimento sul
+  residuo, limiti su k, frequenza di ricalcolo; il bordo di Marchenko-Pastur e' un'euristica.
+- **B3 test**: con piu' candidati il G4 vuole StepM/SPA studentizzati e le quote nel grafo; Holm solo come deviazione
+  dichiarata; I3 non e' ancora nel contatore (famiglia, alfa 5%, sottofamiglie, `holdout_inizio`, 4 trial del round 1).
+Riserve: R1 G9 (ripetizione di N2, N1, positivo) sui conteggi e sull'n del blocco; R2 positivo (procedura e soglia del
+verdetto, 80%, conseguenza scritta: sotto l'80% ci si ferma a 0 trial); R3 N1 e uscite combinate; R4 formula R in
+avanti scritta (E_t[R_{t+k}] = (1 − (a+b)^{k−1})·R̄ + (a+b)^{k−1}·R_{t+1}, h5 = media k = 1..5) e quarantena del §6
+tolta; R5 contrazione e combinazione contengono la costante (lettura scritta prima, contaminazione); R6 mappa delle
+classi esplicita, blocchi PD per costruzione (regolarizzazione che scatta = GUASTO, con test); R7 regimi elencati ora
+(P4); R8 chiudere le voci rinviate (sovrapposizione col ridisegno della volatilita': nessuna; frase del §2).
