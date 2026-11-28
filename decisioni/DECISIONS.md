@@ -31,6 +31,21 @@ primo calcolo, poi i comandi nell'ordine fissato.
 
 ---
 
+## 2026-11-28 (5) — I3: BUND fuori (regola del 10% estesa al blocco), StepM studentizzato; lettura di P6 punto 2; 0 trial
+
+Proposte del gatekeeper (tredicesima passata, B1 e B3), confermate da Matteo il 28/11. Con l'esclusione per unione il
+BUND toglieva 230 sedute su 496 al blocco (origini h1 195, h5 106; senza BUND 479 e 450:
+`magazzino/registro/codice/struttura/esiti/origini_blocco.json`). La regola del 10% vale ora nello sviluppo **o** nel
+blocco, sui soli conteggi: esce il BUND, universo di 15 senza obbligazioni. Deviazione P5 a 0 trial ("l'avrei fatta con
+qualunque esito": si', copertura). **Lettura di metodo di Matteo**: una deviazione causata da un conteggio, dopo una
+dispersione senza segno che non dice nulla sullo strumento toccato, ricade in P6 punto 2, non nel 3. Test: StepM
+studentizzato su 8 colonne modello × orizzonte (G4), 5.000 ripetizioni, blocco 21; positivo col DCC, soglia 80%;
+contatore con una sottofamiglia e 4 trial al congelamento. Si rifanno sui 15 struttura (unione e origini), generatore,
+N2 e potenza, con semi nuovi. Dettagli nel
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione "Decisioni B1 e B3".
+
+---
+
 ## 2026-11-28 (4) — I3, passo 3: candidati, holdout di due anni, DCC R in avanti, universo unico; 0 trial
 
 Scelte prese insieme (Claude propone, Matteo sceglie), dopo la sola dispersione HAC come prevede lo statuto del

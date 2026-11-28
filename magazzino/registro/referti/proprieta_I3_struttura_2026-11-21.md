@@ -1043,8 +1043,8 @@ insieme a Matteo:
    dell'EWMA verso la costante, peso fisso; (b) **PCA a k fattori**, con k da una regola fissata prima; (c)
    **correlazione a blocchi per classe** (una correlazione per coppia di classi del §7). I **regimi** vanno ai round
    2-3 come rifinitura P4 (troppe scelte da fissare ora).
-2. **Holdout**: **due anni**, l'intero blocco 2024-11-11 / 2026-11-10 (496 sedute; H1 come la volatilita'). Il BUND
-   vi entra in circa meta' delle sedute (sezione precedente).
+2. **Holdout**: **due anni**, l'intero blocco 2024-11-11 / 2026-11-10 (496 sedute; H1 come la volatilita'). *Superato il 28/11: con l'esclusione per unione del §3 la seduta esce per intero (230 su 496
+   escluse con il BUND); il BUND esce, sezione "Decisioni B1 e B3".*
 3. **DCC a piu' passi**: approssimazione **(2) di Engle-Sheppard, R in avanti** (quella che il testo preferisce, §6 e
    verifica delle fonti (e)); la formula Q in avanti del §6 e' superata.
 4. **Unita' di conto** (C1, G8): **universo unico**, una serie per modello × orizzonte sull'intera matrice dei 16.
@@ -1075,3 +1075,36 @@ avanti scritta (E_t[R_{t+k}] = (1 − (a+b)^{k−1})·R̄ + (a+b)^{k−1}·R_{t+
 tolta; R5 contrazione e combinazione contengono la costante (lettura scritta prima, contaminazione); R6 mappa delle
 classi esplicita, blocchi PD per costruzione (regolarizzazione che scatta = GUASTO, con test); R7 regimi elencati ora
 (P4); R8 chiudere le voci rinviate (sovrapposizione col ridisegno della volatilita': nessuna; frase del §2).
+
+## Decisioni B1 e B3 della tredicesima passata (28/11): BUND fuori, StepM; 0 trial
+
+Proposte del gatekeeper (seguito della tredicesima passata, sul conteggio `esiti/origini_blocco.json`, commit
+`25b93a1`), **confermate da Matteo il 28/11** in sessione.
+
+**D1 (B1), BUND fuori.** Origini nel blocco con BUND (16): h1 195, h5 106 (230 sedute escluse per unione su 496);
+senza BUND (15): h1 479, h5 450 (8 escluse). Regola: la **regola del 10% del §3 si estende al blocco**, sui soli
+conteggi e per tutti gli strumenti: uno strumento esce se le sue sedute escluse superano il 10% nello sviluppo **o** nel
+blocco. Oggi tocca solo il BUND (227 su 496 nel blocco). Universo di **15**, 6 classi, **senza obbligazioni**: il feed
+Dukascopy dei future obbligazionari intraday non copre il periodo (USTBOND fuori nello sviluppo, BUND nel blocco); il
+pacchetto non dira' nulla sulla correlazione azioni-obbligazioni e lo scrivera'; riaprire la classe richiede dati di
+borsa sincroni (backlog §G), come trial della famiglia. Esce anche il fatto famoso "azioni-obbligazioni positive nel
+2022" (§8, Checklist 5). **Tabella P5**: deviazione dopo i soli conteggi; test del §4 ("l'avrei fatta con qualunque
+esito?"): **si'**, il motivo e' solo la copertura del periodo del test. **Lettura di P6 (Matteo, 28/11)**: la
+deviazione arriva dopo la dispersione HAC, ma vale il **punto 2**, non il 3: la dispersione e' senza segno e aggregata e
+non dice nulla sul contributo del BUND, e la causa e' un conteggio. Si rifanno sui 15, solo conteggi e simulazioni, ogni
+passo committato prima del successivo: (1) esclusioni per unione per anno e origini dello sviluppo (R7); (2) verifica del
+generatore c1, seme nuovo; (3) N2, seme nuovo, R̄ senza la riga del BUND (definita positiva riverificata); la N2 sui 16
+resta nel registro ma non vale per i 15; (4) potenza (deviazione HAC sui 15, stesse guardie). La ripetizione del G9 coi
+candidati usa il profilo di difetti del blocco sui 15 (R1).
+
+**D2 (B3), StepM studentizzato** (G4; `stepm_studentizzato` di `motore/core/verifiche.py`). 8 colonne = 4 modelli
+(contrazione, PCA, blocchi, combinazione) × 2 orizzonti, ognuna contro l'EWMA dello stesso orizzonte; ingresso
+`perdite_benchmark = 0`, `perdite_modelli = d_k` (Stein da' solo differenziali), con un test sintetico di equivalenza;
+date allineate sulle origini h5 (450 nel blocco); alfa 5% a una coda; bootstrap stazionario, **5.000 ripetizioni**,
+blocco medio **21** (sensibilita' 10 e 42, non decisive), seme nuovo. Verdetto: colonna nell'insieme superiore; p-value
+dello SPA studentizzato sulle 8 colonne; DM-HLN e Frobenius solo descrittivi. MDE riportato col fattore di Holm 3,339
+come limite prudente. **Positivo**: stesso StepM a 8 colonne col DCC al posto della combinazione, profilo del blocco sui
+15, 450 origini, 500 repliche, seme nuovo; "trova" = colonna DCC nell'insieme superiore in almeno un orizzonte; soglia
+80%. **Contatore**: famiglia `struttura`, binario `strumenti`, alfa 5%, `holdout_inizio` 2024-11-11, una sottofamiglia
+(`correlazione_dinamica`, benchmark EWMA 0,94, 4 trial al congelamento), regimi come rifiniture P4 della stessa
+sottofamiglia. La proposta Holm della sezione "Passo 3" e' superata.
