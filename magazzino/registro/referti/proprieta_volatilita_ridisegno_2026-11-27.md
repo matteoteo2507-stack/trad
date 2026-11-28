@@ -263,6 +263,10 @@ stessa trappola del 20/11. **Decisione D13 prima del congelamento**: (a) process
 a quella reale; (b) effetto di riferimento piu' basso (per esempio 0,02); (c) tenere il processo del 13/11 e accettare
 che i positivi falliscano. Raccomandata (a).
 
+**Decise il 28/11** ([DECISIONS 2026-11-28 (5)](../../../decisioni/DECISIONS.md)): **D13 = (a)**, processo dei positivi
+GJR stimato una volta sullo sviluppo SPX500 (`ridisegno.py processo`, passo 4 dell'ordine, prima di `effetto`); **D12 =
+si'**, uscita per MDE ex ante reale > 0,05.
+
 ## Scadenze e debito
 
 - ✅ Il descrittivo del premio (asimmetria e curtosi, 13/11) e' ora versionato: `descrittivo_premio.py` (commit

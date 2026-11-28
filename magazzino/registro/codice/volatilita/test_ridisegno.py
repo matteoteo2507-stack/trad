@@ -214,6 +214,13 @@ def test_loader_rifiuta_oltre_il_taglio_senza_flag():
         G.carica_vix(fino_a=pd.Timestamp("2025-01-01"))
 
 
+def test_serie_simulata_coi_parametri_dati():
+    rng = np.random.default_rng(10)
+    r, s2 = R.serie_simulata(rng, 1600, parametri=(0.03, 0.0, 0.15, 0.88))
+    assert len(r) == 1600 and np.all(s2 > 0)
+    assert s2[-504:].mean() == pytest.approx(1.0)          # riscalata sulla valutazione
+
+
 def test_vix_simulato_positivo_e_negativo():
     rng = np.random.default_rng(6)
     s2 = np.linspace(1, 2, 10)

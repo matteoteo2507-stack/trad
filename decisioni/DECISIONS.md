@@ -11,6 +11,26 @@
 
 ---
 
+## 2026-11-28 (5) — Ridisegno di `volatilita`: processo dei positivi **tarato sull'SPX500** (D13) e uscita per **MDE reale > 0,05** (D12); 0 trial
+
+Dopo la revisione del codice (BLOCCA, correzioni applicate nel commit `56bdf41`, [referto del passo 2](../magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md)).
+Su dati solo simulati, col processo GJR (0,02; 0,03; 0,10; 0,90) dei controlli del 13/11 un oracolo che conosce la
+varianza vera batteva l'EWMA di appena 0,039 di QLIKE: il positivo tarato a 0,05 non era costruibile e il positivo
+forte avrebbe scambiato un processo poco prevedibile per un guasto, la trappola del 20/11. Matteo sceglie le
+raccomandazioni di Claude:
+- **D13 = (a)**: i positivi simulati (VIX e GARCH) usano un **GJR stimato una volta su tutto lo sviluppo SPX500**
+  (`ridisegno.py processo`, rendimenti gia' usati dalle 54 serie GARCH, 0 trial, nessun VIX), al posto dei parametri
+  del 13/11. Il negativo GARCH resta l'IGARCH. Prova su parametri simulati tipici di un indice: il positivo forte
+  rifiuta in 6 repliche su 6.
+- **D12 = si'**: un nodo esce prima del forward anche se il suo **MDE ex ante reale** (dalla dispersione, a una coda
+  alla quota del nodo su 504 origini) supera l'effetto di riferimento **0,05**: due anni non bastano a vedere l'effetto
+  che conta. Regola di uscita, scritta prima della dispersione (`nodi_attivi`).
+
+Prossimo: revisione del gatekeeper sul codice, poi il commit di congelamento con i 2 trial del VIX registrati prima del
+primo calcolo, poi i comandi nell'ordine fissato.
+
+---
+
 ## 2026-11-28 (4) — I3, passo 3: candidati, holdout di due anni, DCC R in avanti, universo unico; 0 trial
 
 Scelte prese insieme (Claude propone, Matteo sceglie), dopo la sola dispersione HAC come prevede lo statuto del

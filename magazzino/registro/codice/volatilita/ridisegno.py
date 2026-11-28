@@ -15,9 +15,10 @@ sha256 dei dati) e ciascuno scrive il suo esito UNA volta, solo con le repliche 
   1. ridisegno.py iniettata [--processi 8]   # controllo positivo sui dati veri (R10), senza leggere il VIX: 0 trial
   2. ridisegno.py dispersione                # sd HAC massima + MDE ex ante; richiede vix con trial_cumulati >= 2
   3. ridisegno.py dimensione [--processi 8]  # richiede la dispersione dello stesso commit
-  4. ridisegno.py effetto                    # rapporto effetto/MDE dei positivi simulati, PRIMA del G9
-  5. ridisegno.py g9 [--processi 8]
-  6. ridisegno.py verdetto                   # solo dopo il forward (FORWARD_INIZIO)
+  4. ridisegno.py processo                   # GJR stimato UNA volta sullo sviluppo SPX500 (D13): processo dei positivi
+  5. ridisegno.py effetto                    # rapporto effetto/MDE dei positivi simulati, PRIMA del G9
+  6. ridisegno.py g9 [--processi 8]
+  7. ridisegno.py verdetto                   # solo dopo il forward (FORWARD_INIZIO)
 `--repliche N` diverso dal pre-registrato stampa a schermo e non scrive nulla (prova).
 
 GUARDIE. (1) Sullo sviluppo escono solo deviazioni, MDE, frequenze e conteggi (CHIAVI_AMMESSE): mai medie o segni dei
@@ -82,7 +83,7 @@ CHIAVI_AMMESSE = {"controllo", "commit", "versioni", "sha256", "nodo", "sd_hac_m
                   "ritardi", "trial", "frequenza_rifiuto", "frequenza_rifiuto_5pct", "esito", "disegno", "repliche",
                   "sigma_v", "sigma_rumore", "effetto_atteso", "errore_standard", "mde_atteso", "rapporto", "nota",
                   "per_nodo", "origini_escluse", "kappa_nan", "vix_mancante", "bersaglio_mancante", "sotto_soglia",
-                  "peso_iniettato", "origini_taratura", "origini_prova"}
+                  "peso_iniettato", "origini_taratura", "origini_prova", "parametri", "persistenza"}
 NOMI_CONTENITORI = set(VARIANTI) | {"blocco_21", "blocco_63"} | set(TIPI_G9["vix"]) | set(VARIANTI["vix"]) \
     | set(VARIANTI["garch"]) | {BENCHMARK}
 
@@ -395,9 +396,34 @@ def _sigma_rumore_spx() -> float:
     return float(json.loads((ESITI / "sviluppo.json").read_text(encoding="utf-8"))["sigma_rumore"][STRUMENTO])
 
 
-def serie_simulata(rng, n: int):
-    r, s2 = C.simula("gjr", n, rng)
+def parametri_processo() -> tuple:
+    """Parametri GJR (omega, alpha, gamma, beta) dei positivi, stimati una volta sullo sviluppo SPX500 (D13)."""
+    return tuple(_leggi_esito("ridisegno_processo.json")["parametri"])
+
+
+def serie_simulata(rng, n: int, parametri: tuple | None = None):
+    """Processo dei positivi: GJR coi parametri dell'SPX500 (D13, 28/11), al posto di (0,02; 0,03; 0,10; 0,90) del
+    13/11, che rendeva la varianza troppo poco prevedibile (un oracolo batteva l'EWMA di 0,039 di QLIKE)."""
+    r, s2 = C.simula("gjr", n, rng, parametri=parametri or parametri_processo())
     return C.riscala_valutazione(r, s2, N_FORWARD)
+
+
+def processo() -> dict:
+    """D13: GJR(1,1,1), media zero, gaussiana, stimato UNA volta su tutti i rendimenti di sviluppo SPX500 (serie gia'
+    contate fra le 54, 0 trial). Nessun VIX. Si scrive prima di `effetto`."""
+    from arch import arch_model
+    g = _guardie()
+    d = G.carica(STRUMENTO)
+    res = arch_model(d["r"].to_numpy(), mean="Zero", vol="GARCH", p=1, o=1, q=1, dist="normal",
+                     rescale=False).fit(disp="off")
+    om, al, ga, be = (float(res.params[k]) for k in ("omega", "alpha[1]", "gamma[1]", "beta[1]"))
+    pers = al + ga / 2 + be
+    if not 0 < pers < 1:
+        raise RuntimeError("GJR non stazionario sullo sviluppo: persistenza %.4f" % pers)
+    esito = {"controllo": "processo_ridisegno", **g, "parametri": [om, al, ga, be], "persistenza": pers,
+             "origini": int(len(d)), "nota": "processo dei positivi simulati (D13); stima unica, nessuna ristima"}
+    _scrivi("ridisegno_processo.json", esito, ufficiale=True)
+    return esito
 
 
 def vix_simulato(tipo: str, s2, f_ewma, sigma_v: float, rng) -> np.ndarray:
@@ -453,6 +479,7 @@ def effetto() -> dict:
     dell'SPX500 gia' visto (sviluppo.json)."""
     from motore.core.verifiche import mde
     g = _guardie()
+    _leggi_esito("ridisegno_processo.json", commit=g["commit"])
     sr = _sigma_rumore_spx()
     sv = tara_sigma_v(sr)
     per_nodo = {}
@@ -462,22 +489,21 @@ def effetto() -> dict:
         per_nodo[nodo] = {"effetto_atteso": e["effetto_atteso"], "errore_standard": e["errore_standard"],
                           "mde_atteso": m, "rapporto": e["effetto_atteso"] / m}
     esito = {"controllo": "effetto_ridisegno", **g, "sigma_rumore": sr, "sigma_v": sv, "per_nodo": per_nodo,
-             "nota": "solo simulazioni; processo GJR del 13/11; il positivo VIX misura la potenza a 0,05 (tarato), "
-                     "il positivo_forte (sigma_v 0,1) controlla la pipeline; il positivo GARCH usa il processo fisso"}
+             "nota": "solo simulazioni; processo GJR stimato sull'SPX500 (D13); il positivo VIX misura la potenza a 0,05 (tarato), "
+                     "il positivo_forte (sigma_v 0,1) controlla la pipeline; il positivo GARCH usa lo stesso processo"}
     _scrivi("ridisegno_effetto.json", esito, ufficiale=True)
     return esito
 
 
 def _replica_g9(args):
     from motore.core.verifiche import pvalue_spa, spa_studentizzato
-    nodo, tipo, k, sigma_v, sigma_rumore = args
+    nodo, tipo, k, sigma_v, sigma_rumore, parametri = args
     rng = np.random.default_rng([G9["seme"], CODICI_G9[(nodo, tipo)], k])
     n = G9["n_serie"][nodo]                                 # vix: kappa del negativo aspetta 1.000 giorni di EWMA
-    if nodo == "garch":
-        r, s2 = C.simula("igarch" if tipo == "negativo" else "gjr", n, rng)
-        r, s2 = C.riscala_valutazione(r, s2, N_FORWARD)
+    if nodo == "garch" and tipo == "negativo":
+        r, s2 = C.riscala_valutazione(*C.simula("igarch", n, rng), N_FORWARD)
     else:
-        r, s2 = serie_simulata(rng, n)
+        r, s2 = serie_simulata(rng, n, parametri)
     v = C.bersaglio_simulato(s2, sigma_rumore, rng)
     voluti = [BENCHMARK] + (list(VARIANTI["garch"]) if nodo == "garch" else [])
     out = P.previsioni(r, v, modelli=voluti, passo=G9["passo_stima"])["previsioni"]
@@ -502,13 +528,13 @@ def g9(processi: int = 1, repliche: int | None = None) -> dict:
     il positivo (tarato a 0,05) FALLISCE con il forte che passa = due anni non bastano a vedere 0,05: il nodo esce."""
     g = _guardie()
     eff = _leggi_esito("ridisegno_effetto.json", commit=g["commit"])
-    sr, sv = _sigma_rumore_spx(), eff["sigma_v"]
+    sr, sv, par = _sigma_rumore_spx(), eff["sigma_v"], parametri_processo()
     rep = repliche or G9["repliche"]
     per_nodo = {}
     for nodo, tipi in TIPI_G9.items():
         per_nodo[nodo] = {}
         for tipo in tipi:
-            f = float(np.mean(_mappa(_replica_g9, [(nodo, tipo, k, sv, sr) for k in range(rep)], processi)))
+            f = float(np.mean(_mappa(_replica_g9, [(nodo, tipo, k, sv, sr, par) for k in range(rep)], processi)))
             ok = (f >= G9["criterio_positivo"]) if tipo.startswith("positivo") else \
                 (f <= G9["criterio_negativo_volte_quota"] * QUOTE[nodo])
             per_nodo[nodo][tipo] = {"frequenza_rifiuto": f, "esito": "PASSA" if ok else "FALLISCE"}
@@ -521,8 +547,8 @@ def g9(processi: int = 1, repliche: int | None = None) -> dict:
 # ------------------------------------------------------------------------------------------------ uscite dei nodi
 def nodi_attivi(esiti: dict) -> dict:
     """Nodi che entrano nel forward, dalle uscite scritte prima: iniettata, dimensione, G9 (positivo e negativo; un
-    positivo_forte che fallisce e' un guasto da riparare, non un'uscita), e MDE ex ante reale > 0,05 (D12, da
-    confermare). Restituisce {nodo: quota}."""
+    positivo_forte che fallisce e' un guasto da riparare, non un'uscita), e MDE ex ante reale > 0,05 (D12, Matteo
+    28/11). Restituisce {nodo: quota}."""
     attivi = {}
     for nodo, quota in QUOTE.items():
         fuori = esiti["iniettata"]["per_nodo"][nodo]["esito"] == "FALLISCE" \
@@ -590,7 +616,8 @@ def pd_data(date, i):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("comando", choices=("iniettata", "dispersione", "dimensione", "effetto", "g9", "verdetto"))
+    ap.add_argument("comando", choices=("iniettata", "dispersione", "dimensione", "processo", "effetto", "g9",
+                                        "verdetto"))
     ap.add_argument("--processi", type=int, default=1)
     ap.add_argument("--repliche", type=int, default=None)
     a = ap.parse_args()
@@ -600,6 +627,8 @@ def main():
         dispersione()
     elif a.comando == "dimensione":
         dimensione(a.processi, a.repliche)
+    elif a.comando == "processo":
+        processo()
     elif a.comando == "effetto":
         effetto()
     elif a.comando == "g9":
