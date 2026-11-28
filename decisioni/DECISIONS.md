@@ -45,7 +45,7 @@ deviazione P5 e un congelamento nuovo; anche un ri-congelamento e' una deviazion
 del forward arrivano come istantanee nuove). Al confine (MDE vicino a 0,05) l'esito dell'iniettata e' quasi casuale, come
 quello del positivo GARCH. Debito: la verifica della catena dei commit vive solo in `ridisegno.py`.
 
-**Commit di congelamento**: questo commit (hash nella voce, scritto col commit successivo).
+**Commit di congelamento**: `39924ef7be7e418bd7e06140948e0ccd4b71fad7` (`39924ef`); la riga `COMMIT_CONGELAMENTO` e' scritta nel commit successivo, unica riga cambiata in `ridisegno.py`.
 
 ---
 

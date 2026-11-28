@@ -69,7 +69,7 @@ import modelli as M  # noqa: E402
 import pipeline as P  # noqa: E402
 from potenza import sd_newey_west  # noqa: E402
 
-COMMIT_CONGELAMENTO = None                # hash del commit di congelamento: si scrive nel commit successivo
+COMMIT_CONGELAMENTO = "39924ef7be7e418bd7e06140948e0ccd4b71fad7"               # hash del commit di congelamento: si scrive nel commit successivo
 FORWARD_INIZIO = None                     # data d'approvazione della pre-registrazione: si scrive li', non prima
 
 ESITI = QUI / "esiti"
