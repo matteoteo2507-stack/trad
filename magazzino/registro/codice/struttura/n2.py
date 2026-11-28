@@ -31,6 +31,8 @@ import verifica_generatore as VG  # noqa: E402
 CHIAVI_RIASSUNTO = ({"repliche", "non_valide", "campione_insufficiente_h1", "campione_insufficiente_h5",
                      "orizzonti_decaduti", "esito", "guardia_rifiuti_h1", "guardia_rifiuti_h5"}
                     | {"delta_%s_h%d" % (n, h) for n in ("costante", "persistenza") for h in (1, 5)})
+SEMI_N2_EDIZIONE = {"": S.SEMI_N2,              # prima edizione (16 strumenti)
+                    "u15": {(): 20261155, (1,): 20261156, (1, 2): 20261157, (1, 2, 3): 20261158, (1, 2, 3, 4): 20261159}}
 CHIAVI = {"commit", "versioni", "seme", "correzioni", "sedute", "n_h", "tau", "soglia_guardia", "universo",
           "orizzonti_decaduti_conteggi", "risultato", "esito"}
 
@@ -49,7 +51,7 @@ def esegui(conteggi: dict, correzioni=(), repliche: int = S.REPLICHE, processi: 
     anni = np.asarray(giorni.year).astype(str)
     d = DF.da_conteggi(conteggi, universo, anni, correzioni)
     gia = list(conteggi["orizzonti_decaduti"])
-    seme = S.SEMI_N2[tuple(correzioni)]
+    seme = SEMI_N2_EDIZIONE[G.EDIZIONE][tuple(correzioni)]
     r = S.esegui(len(giorni), d, seme, repliche, universo=universo, processi=processi, esclusi=gia)
     G.controlla_chiavi(r, CHIAVI_RIASSUNTO, " (riassunto)")
     esito = r["esito"]

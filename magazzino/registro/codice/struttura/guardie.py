@@ -26,7 +26,12 @@ QUI = Path(__file__).resolve().parent
 ROOT = next(p for p in QUI.parents if (p / "pyproject.toml").exists())
 HASH_VOL = ROOT / "magazzino/registro/codice/volatilita/hash_dati.json"
 HASH_I3 = QUI / "hash_dati.json"
-ESITI = QUI / "esiti"
+ESITI_BASE = QUI / "esiti"
+# Edizione degli esiti (DECISIONS 2026-11-28 (5)): universo di 15 senza BUND, passi rifatti in esiti/u15/. Gli esiti
+# della prima edizione (16 strumenti) restano in esiti/ e non valgono per i 15; la catena delle correzioni del
+# generatore si eredita (c0 GUASTO sui 16: celle per strumento indipendenti dal BUND).
+EDIZIONE = "u15"
+ESITI = ESITI_BASE / EDIZIONE
 
 VECCHI = ("SPX500", "NAS100", "DOW", "RUSSELL", "DAX", "XAUUSD", "XAGUSD", "WTI", "EURUSD")
 NUOVI = ("BUND", "USTBOND", "USDJPY", "GBPUSD", "AUDUSD", "COPPER", "NATGAS", "BTCUSD")
@@ -144,12 +149,14 @@ def controlla_contatore() -> None:
         raise GuardiaFallita("trial_ledger --check non e' a zero")
 
 
-def richiedi(*esiti: str) -> None:
-    """Ordine dei passi: ogni file in `esiti` (relativo a `esiti/`) deve esistere ed essere committato."""
-    mancanti = [e for e in esiti if not (ESITI / e).exists()]
+def richiedi(*esiti: str, cartella: Path | None = None) -> None:
+    """Ordine dei passi: ogni file in `esiti` (relativo a `cartella`, di default l'edizione corrente) deve esistere
+    ed essere committato."""
+    cartella = ESITI if cartella is None else cartella
+    mancanti = [e for e in esiti if not (cartella / e).exists()]
     if mancanti:
         raise GuardiaFallita("passi precedenti mancanti: %s" % mancanti)
-    sporchi = _sporchi([str(ESITI / e) for e in esiti])
+    sporchi = _sporchi([str(cartella / e) for e in esiti])
     if sporchi:
         raise GuardiaFallita("esiti precedenti non committati: %s" % sporchi)
 
@@ -191,8 +198,9 @@ def leggi_esito(nome: str) -> dict:
 def storia_pulita(*esiti: str) -> None:
     """Riserva R2 della dodicesima: nessun file di `esiti/` e' mai stato cancellato in git, e ogni esito richiesto e'
     stato aggiunto una volta sola (un esito committato non si toglie e non si riscrive)."""
+    cancellati = _git("log", "--diff-filter=D", "--name-only", "--format=", "--",
+                      ESITI_BASE.relative_to(ROOT).as_posix()).strip()
     rel = ESITI.relative_to(ROOT).as_posix()
-    cancellati = _git("log", "--diff-filter=D", "--name-only", "--format=", "--", rel).strip()
     if cancellati:
         raise GuardiaFallita("esiti cancellati nella storia git: %s" % cancellati.split())
     for e in esiti:
@@ -215,8 +223,9 @@ def catena_guasta(prefissi, nome_esito) -> None:
     precedente della catena ha una verifica committata con esito GUASTO."""
     for p in prefissi:
         nome = nome_esito(p)
-        richiedi(nome)
-        if leggi_esito(nome).get("esito") != "GUASTO":
+        cartella = ESITI if (ESITI / nome).exists() else ESITI_BASE      # catena ereditata dalla prima edizione
+        richiedi(nome, cartella=cartella)
+        if json.loads((cartella / nome).read_text(encoding="utf-8")).get("esito") != "GUASTO":
             raise GuardiaFallita("%s non e' GUASTO: la correzione successiva non si applica" % nome)
 
 

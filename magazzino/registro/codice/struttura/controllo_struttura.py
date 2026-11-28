@@ -5,14 +5,16 @@ riporta per strumento e per anno, con **sviluppo** (fino al 2024-11-08) e **bloc
 sedute, sedute senza prezzi, prezzi mancanti per orario, rendimenti osservati e nulli (a 15 minuti), durata media delle
 serie di nulli e di prezzi mancanti, istogramma dei nulli per seduta, sedute escluse, orari di pausa; per anno le
 sedute escluse per unione, senza prezzi per tutti, con DAX e BUND mancanti insieme; le chiusure anticipate; la
-copertura del DAX e la regola del 10% (universo); il controllo di selezione (**solo sviluppo, letto con la data limite
+copertura del DAX e la regola del 10% (universo; dal 28/11 nello sviluppo **o** nel blocco, DECISIONS
+2026-11-28 (5)); il controllo di selezione (**solo sviluppo, letto con la data limite
 2024-11-08**: quante sedute escluse hanno un rendimento assoluto sopra la mediana delle incluse); le origini per
-orizzonte dalle sole maschere (decadenza, riserva R7). Nessuna RV, nessuna media di rendimenti, nessun livello di prezzo.
+orizzonte dalle sole maschere, nello sviluppo e nel blocco (decadenza, riserva R7, estesa al blocco dalla tredicesima
+passata, B1). Nessuna RV, nessuna media di rendimenti, nessun livello di prezzo.
 
 Inizio comune: la piu' tarda fra le prime sedute con almeno un prezzo dei 17 strumenti (§7, "il piu' tardi fra gli
 inizi"), calcolata una volta: se poi uno strumento esce non si ricalcola.
 
-python magazzino/registro/codice/struttura/controllo_struttura.py   -> esiti/controllo_struttura.json
+python magazzino/registro/codice/struttura/controllo_struttura.py   -> esiti/<edizione>/controllo_struttura.json
 """
 from __future__ import annotations
 
@@ -37,7 +39,7 @@ MIN_ORIGINI = S.MIN_ORIGINI
 
 INIZIO_SEDUTE = "2012-01-01"
 CHIAVI = {"commit", "versioni", "sha256", "inizio_comune", "fine_sviluppo", "inizio_blocco", "fine",
-          "chiusure_anticipate", "strumenti", "anni", "dax", "regola_10", "universo", "selezione", "origini",
+          "chiusure_anticipate", "strumenti", "anni", "dax", "regola_10", "universo", "selezione", "origini", "origini_blocco",
           "orizzonti_decaduti"}
 CELLA = {"sedute", "sedute_senza_prezzi", "sedute_presenti", "prezzi_mancanti_per_orario", "rendimenti_osservati",
          "rendimenti_nulli", "durata_media_nulli", "durata_media_mancanti", "istogramma_nulli", "sedute_escluse",
@@ -45,7 +47,7 @@ CELLA = {"sedute", "sedute_senza_prezzi", "sedute_presenti", "prezzi_mancanti_pe
          "barre_assenti_per_orario"}
 SELEZIONE = {"escluse_con_rendimento", "sopra_mediana"}
 DAX = {"copertura_minima", "entra"}
-REGOLA = {"quota_escluse", "esce"}
+REGOLA = {"quota_escluse", "quota_escluse_blocco", "esce"}
 ANNO = {"sedute", "escluse_unione", "senza_prezzi_tutti", "dax_bund_insieme"}
 
 
@@ -150,7 +152,7 @@ def main() -> None:
     primi = [np.flatnonzero(np.isfinite(st[n]["P"]).any(axis=1))[0] for n in nomi]
     t0 = max(primi)
     sv = (np.arange(len(giorni)) >= t0) & (giorni <= D.FINE_SVILUPPO)
-    bl = giorni >= D.INIZIO_BLOCCO
+    bl = np.asarray(giorni >= D.INIZIO_BLOCCO)
     periodi = {"sviluppo": sv, "blocco": bl}
 
     _, anticipate = None, {}
@@ -180,7 +182,9 @@ def main() -> None:
     regola = {}
     for n in candidati:
         q = float((~st[n]["valido"][sv]).mean())
-        regola[n] = {"quota_escluse": round(q, 4), "esce": bool(q > SOGLIA_STRUMENTO)}
+        qb = float((~st[n]["valido"][bl]).mean())     # estesa al blocco (DECISIONS 2026-11-28 (5)): sviluppo O blocco
+        regola[n] = {"quota_escluse": round(q, 4), "quota_escluse_blocco": round(qb, 4),
+                     "esce": bool(q > SOGLIA_STRUMENTO or qb > SOGLIA_STRUMENTO)}
     universo = [n for n in S.UNIVERSO if n in candidati and not regola[n]["esce"]]     # ordine del §7 (R5)
     G.controlla_chiavi({"copertura_minima": cop, "entra": dax_entra}, DAX, " (dax)")
     for n in regola:
@@ -203,7 +207,14 @@ def main() -> None:
 
     v_sv = np.column_stack([st[n]["valido"][sv] for n in universo])
     origini = {"h%d" % h: int(len(o)) for h, o in V.origini_da_maschere(v_sv).items()}
-    decaduti = [h for h in V.ORIZZONTI if origini["h%d" % h] < MIN_ORIGINI]
+    # origini nel blocco (B1 della tredicesima): finestre avviate nello sviluppo, origini con data nel blocco
+    tutto = sv | bl
+    v_tutto = np.column_stack([st[n]["valido"][tutto] for n in universo])
+    nel_blocco = np.flatnonzero(bl[tutto])
+    origini_blocco = {"h%d" % h: int(np.isin(o, nel_blocco).sum())
+                      for h, o in V.origini_da_maschere(v_tutto).items()}
+    decaduti = [h for h in V.ORIZZONTI
+                if origini["h%d" % h] < MIN_ORIGINI or origini_blocco["h%d" % h] < MIN_ORIGINI]
     pause_sv = {n: st[n]["pausa"][sv] for n in universo}
     del c, st
 
@@ -214,7 +225,7 @@ def main() -> None:
            "dax": {"copertura_minima": round(cop, 4), "entra": bool(dax_entra)},
            "regola_10": regola, "universo": universo,
            "selezione": selezione(universo, giorni[sv], pause_sv),
-           "origini": origini, "orizzonti_decaduti": decaduti}
+           "origini": origini, "origini_blocco": origini_blocco, "orizzonti_decaduti": decaduti}
     G.controlla_chiavi(out, CHIAVI)
     dest = G.scrivi_esito(ESITO, out)
     print("scritto", dest.name, "| universo", len(universo), "| decaduti", decaduti)

@@ -29,6 +29,8 @@ from test_dati import _barre_utc, _conteggi_sintetici, _scrivi_csv  # noqa: E402
 
 def _esiti(tmp_path, monkeypatch, **file):
     monkeypatch.setattr(G, "ESITI", tmp_path)
+    (tmp_path / "base").mkdir(exist_ok=True)
+    monkeypatch.setattr(G, "ESITI_BASE", tmp_path / "base")     # isolata: niente catena ereditata dal repo
     monkeypatch.setattr(G, "_sporchi", lambda p: [])
     monkeypatch.setattr(G, "verifica", lambda **k: {"commit": "x", "versioni": {}, "sha256": {}})
     for nome, esito in file.items():
@@ -46,6 +48,31 @@ def test_correzione_solo_dopo_guasto(tmp_path, monkeypatch):
     G.catena_guasta([()], VG.nome_esito)
     with pytest.raises(G.GuardiaFallita):                              # (1, 2) senza (1) GUASTO
         G.catena_guasta([(), (1,)], VG.nome_esito)
+
+
+
+def test_catena_ereditata_dalla_prima_edizione(tmp_path, monkeypatch):
+    """Edizione u15 (DECISIONS 2026-11-28 (5)): c0 GUASTO della prima edizione apre la (1); c0 PASSA no."""
+    _esiti(tmp_path, monkeypatch)
+    base = tmp_path / "base"
+    with pytest.raises(G.GuardiaFallita):
+        G.catena_guasta([()], VG.nome_esito)
+    (base / "verifica_generatore_c0.json").write_text(json.dumps({"esito": "PASSA"}), encoding="utf-8")
+    with pytest.raises(G.GuardiaFallita):
+        G.catena_guasta([()], VG.nome_esito)
+    (base / "verifica_generatore_c0.json").write_text(json.dumps({"esito": "GUASTO"}), encoding="utf-8")
+    G.catena_guasta([()], VG.nome_esito)
+    (tmp_path / "verifica_generatore_c0.json").write_text(json.dumps({"esito": "PASSA"}), encoding="utf-8")
+    with pytest.raises(G.GuardiaFallita):                              # l'edizione corrente prevale sulla base
+        G.catena_guasta([()], VG.nome_esito)
+
+
+def test_semi_nuovi_per_edizione():
+    import n2 as N2b
+    vecchi = set(VG.SEMI_EDIZIONE[""].values()) | set(N2b.SEMI_N2_EDIZIONE[""].values())
+    nuovi = set(VG.SEMI_EDIZIONE["u15"].values()) | set(N2b.SEMI_N2_EDIZIONE["u15"].values())
+    assert len(nuovi) == 10 and not (vecchi & nuovi)
+    assert VG.SEMI == VG.SEMI_EDIZIONE[G.EDIZIONE]
 
 
 def test_verifica_con_correzione_rifiuta_senza_base(tmp_path, monkeypatch):

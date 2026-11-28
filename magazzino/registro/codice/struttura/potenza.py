@@ -117,7 +117,8 @@ def calcola(conteggi: dict, orizzonti, universo=None) -> dict:
 def main() -> None:
     g = G.verifica()
     nome_n2 = unico_n2()
-    G.richiedi("verifica_fonti.md", "controllo_struttura.json", nome_n2)
+    G.richiedi("verifica_fonti.md", cartella=G.ESITI_BASE)
+    G.richiedi("controllo_struttura.json", nome_n2)
     if G._sporchi([str(G.HASH_I3)]):
         raise G.GuardiaFallita("hash degli 8 nuovi non committati")
     n2 = json.loads((G.ESITI / nome_n2).read_text(encoding="utf-8"))
@@ -131,7 +132,7 @@ def main() -> None:
     ver = G.leggi_esito(VG.nome_esito(corr))
     if ver.get("esito") != "PASSA":
         raise G.GuardiaFallita("la verifica delle correzioni di N2 non e' PASSA")
-    G.storia_pulita("verifica_fonti.md", "controllo_struttura.json", VG.nome_esito(corr), nome_n2)
+    G.storia_pulita("controllo_struttura.json", VG.nome_esito(corr), nome_n2)
     G.codice_invariato_da(ver["commit"])
     out = {"commit": g["commit"], "versioni": g["versioni"], "sha256": g["sha256"],
            **calcola(conteggi, orizzonti, universo=n2["universo"])}

@@ -31,7 +31,11 @@ import simula_n2 as S  # noqa: E402
 ANNI_SIMULATI = 200
 MIN_SEDUTE_ANNO = 60
 ALFA = 0.05
-SEMI = {(): 20261140, (1,): 20261141, (1, 2): 20261142, (1, 2, 3): 20261143, (1, 2, 3, 4): 20261144}
+SEMI_EDIZIONE = {
+    "": {(): 20261140, (1,): 20261141, (1, 2): 20261142, (1, 2, 3): 20261143, (1, 2, 3, 4): 20261144},
+    "u15": {(): 20261150, (1,): 20261151, (1, 2): 20261152, (1, 2, 3): 20261153, (1, 2, 3, 4): 20261154},
+}
+SEMI = SEMI_EDIZIONE[G.EDIZIONE]          # un seme per configurazione e per edizione, mai riusato
 CHIAVI = {"commit", "versioni", "seme", "correzioni", "anni_simulati", "celle", "soglia_p", "fallite", "esito"}
 
 
