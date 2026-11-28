@@ -1,0 +1,51 @@
+{
+ "commit": "9b53980f1ea6e477d56a542d9c59475a2a9363ff",
+ "versioni": {
+  "python": "3.12.10",
+  "numpy": "2.4.4",
+  "pandas": "3.0.2",
+  "scipy": "1.17.1",
+  "exchange_calendars": "4.13.2"
+ },
+ "sha256": {
+  "SPX500": "341c1020262da3778487578bfac221d1d2bb6e7dc8f6d34d74f1918e7c35a429",
+  "NAS100": "36c624781a9d1fcb5405456c97b8e04ffa5587d5d33af483e676c63646e2bd5a",
+  "DOW": "8e4b9299f7624ec19fe528066ba5857fd678459dd50494846cf741596c211988",
+  "RUSSELL": "ebf0d973637e9175ca583c93f7a0b8a7056d9dbaf4ed6cd802a737b5ebae066d",
+  "DAX": "489767b755e962d3b5b12b9679f1eabab30782d465930615b06cd1563d478def",
+  "XAUUSD": "0a6a31798552d151dd9948b0698e787352b0fe3053fa722a0d650dca93e676fd",
+  "XAGUSD": "ecaaf20c70fbbc8df1f79252bd39b3f7e84f5acf52786ce8df67fab43339a07f",
+  "WTI": "9790420694214b04fa1bd2926ca83fac538f013e99484141bb05ba4932f56ce9",
+  "EURUSD": "86b2f67821aab3d2af3b8f35c181a6117845be441e501c973152fca261143112",
+  "BUND": "1e53212d804a7ded083c1fc9a5d55c9e637d3d1109f563c76dad9e1476f6257b",
+  "USTBOND": "d2d42023e2ded44d8376398bf1b028d3bef5d060766fb87297ae0adfc9fcd0b2",
+  "USDJPY": "3932169e18d4a83ca4fa3153298c15ba1cafb975577ead071cc1cebfe82f6782",
+  "GBPUSD": "d4d152a52636fd34cee039c31c4c1f76c4c0fda0bcf0e596fdac15bf537828a8",
+  "AUDUSD": "b31483cca29b5bfffc39d1db2ab9df395e11acc5b1b9d48acce8da14a1be0a8e",
+  "COPPER": "e6a9e2304c4bc0d5d2a46980750c3995bff981f9cfb87c663c3306cdff4a8735",
+  "NATGAS": "250a2004a41f6ca02a4f09a501e6de717a4366080644e274a9d290e74f803441",
+  "BTCUSD": "cb03037f30eea93d10be544a2e470c29535ff429c71568f948eeb5da67816401"
+ },
+ "universi": {
+  "con_bund": {
+   "strumenti": 16,
+   "sedute_blocco": 496,
+   "escluse_unione_blocco": 230,
+   "origini_blocco": {
+    "h1": 195,
+    "h5": 106
+   },
+   "decaduti_blocco": []
+  },
+  "senza_bund": {
+   "strumenti": 15,
+   "sedute_blocco": 496,
+   "escluse_unione_blocco": 8,
+   "origini_blocco": {
+    "h1": 479,
+    "h5": 450
+   },
+   "decaduti_blocco": []
+  }
+ }
+}
