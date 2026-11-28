@@ -64,7 +64,7 @@ primo calcolo, poi i comandi nell'ordine fissato.
 
 ---
 
-## 2026-11-28 (5bis) — I3: BUND fuori (regola del 10% estesa al blocco), StepM studentizzato; lettura di P6 punto 2; 0 trial
+## 2026-11-28 (5) — I3: BUND fuori (regola del 10% estesa al blocco), StepM studentizzato; lettura di P6 punto 2; 0 trial
 
 Proposte del gatekeeper (tredicesima passata, B1 e B3), confermate da Matteo il 28/11. Con l'esclusione per unione il
 BUND toglieva 230 sedute su 496 al blocco (origini h1 195, h5 106; senza BUND 479 e 450:
