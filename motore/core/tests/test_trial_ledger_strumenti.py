@@ -89,7 +89,7 @@ def test_quota_ceduta_con_alfa_zero_ammessa():
     """Rinuncia scritta di un nodo uscito (ridisegno di volatilita', DECISIONS 2026-11-27 (2)): quota 0 ammessa solo
     con `quota_ceduta`; la somma delle quote resta <= errore di famiglia."""
     f = _vol()
-    f["sottofamiglie"][1].update(alfa=0, quota_ceduta="gex, DECISIONS 2026-11-27 (2)")
+    f["sottofamiglie"][1].update(alfa=0, quota_ceduta="gex, DECISIONS 2026-11-27 (2)", uscita_prima_dell_apertura="x")
     f["sottofamiglie"].append({"id": "gex", "alfa": 0.0125, "benchmark": "EWMA 0,94", "trial_cumulati": 0})
     assert verifica(_dati([f]), registro={}) == []
 
@@ -104,3 +104,16 @@ def test_quota_ceduta_con_alfa_positivo_rifiutata():
     f = _vol()
     f["sottofamiglie"][1]["quota_ceduta"] = "gex"
     assert any("quota_ceduta con alfa" in p for p in verifica(_dati([f]), registro={}))
+
+
+def test_quota_ceduta_senza_uscita_prima_rifiutata():
+    f = _vol()
+    f["sottofamiglie"][1].update(alfa=0, quota_ceduta="gex")
+    f["sottofamiglie"].append({"id": "gex", "alfa": 0.0125, "benchmark": "EWMA", "trial_cumulati": 0})
+    assert any("senza uscita_prima" in p for p in verifica(_dati([f]), registro={}))
+
+
+def test_quota_ceduta_a_sottofamiglia_inesistente_rifiutata():
+    f = _vol()
+    f["sottofamiglie"][1].update(alfa=0, quota_ceduta="gex", uscita_prima_dell_apertura="x")
+    assert any("che non esiste" in p for p in verifica(_dati([f]), registro={}))

@@ -340,8 +340,12 @@ def _verifica_strumenti(f: dict) -> list:
         ceduta = s.get("quota_ceduta")
         if ceduta and s.get("alfa") != 0:
             out.append("%s sottofamiglia %s: quota_ceduta con alfa diverso da 0" % (eti, sid))
-        elif ceduta:
-            pass                                   # rinuncia scritta: la quota e' passata a un'altra (DECISIONS 2026-11-27 (2))
+        elif ceduta:                               # rinuncia scritta (DECISIONS 2026-11-27 (2)): solo un nodo uscito
+            if not s.get("uscita_prima_dell_apertura"):       # prima dell'apertura, verso una sottofamiglia esistente
+                out.append("%s sottofamiglia %s: quota_ceduta senza uscita_prima_dell_apertura" % (eti, sid))
+            ricevente = str(ceduta).split()[0].strip(",;:")
+            if ricevente not in {x.get("id") for x in sotto}:
+                out.append("%s sottofamiglia %s: quota_ceduta a %s, che non esiste" % (eti, sid, ricevente))
         elif not isinstance(s.get("alfa"), (int, float)) or s["alfa"] <= 0:
             out.append("%s sottofamiglia %s senza quota di errore (alfa)" % (eti, sid))
         else:

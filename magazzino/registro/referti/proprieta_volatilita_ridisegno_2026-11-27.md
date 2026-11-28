@@ -219,6 +219,50 @@ invito** (loro pagina). Esiti:
 - **D11 — quando si calcola la dispersione del GEX** (R6). (a) Subito, con lo scaricamento unico; (b) **solo se arriva
   il permesso**: senza permesso il nodo esce e il trial sarebbe speso a vuoto. *Raccomandata (b).*
 
+## Revisione del codice (28/11): BLOCCA, correzioni applicate; un problema di disegno aperto
+
+Revisione del gatekeeper sul codice `8a490b3`: **BLOCCA** il congelamento (3 bloccanti, 9 riserve; la direzione regge:
+nessun look-ahead in V1 e V2, κ solo passato, origini comuni dentro il nodo, dimensione e G9 come scritti). Applicato
+nella seconda versione di `ridisegno.py`:
+- **B1, legame al codice congelato**: ogni comando passa da `guardie.verifica()` (albero pulito, versioni, sha256),
+  scrive commit e versioni nell'esito, scrive **una sola volta** e solo con le repliche pre-registrate (altrimenti stampa
+  e basta); ordine obbligato `iniettata → dispersione → dimensione → effetto → g9 → verdetto`, ogni passo richiede
+  l'esito del precedente; il VIX si legge solo se la sottofamiglia `vix` ha gia' **trial_cumulati >= 2 nel contatore
+  committato** ("contato prima").
+- **B2, controllo iniettato (R10) prima del forward**: sulle origini di sviluppo SPX500 si tara w (guadagno 0,05)
+  su tutte tranne le ultime 504, e si prova sulle **ultime 504**, disgiunte, con 200 ricampionamenti a blocchi (21) e
+  lo SPA della variante iniettata **insieme a varianti di diluizione** (nodo GARCH: le tre varianti vere, gia' contate;
+  nodo VIX: due copie EWMA × rumore lognormale 0,5, **senza leggere il VIX**); passa se rifiuta in >= 80%; un nodo che
+  fallisce esce prima del forward. 0 trial. La parte "iniettata" dentro il verdetto e' tolta.
+- **B3**: `FORWARD_INIZIO` deve essere >= **2026-12-01** (dopo il blocco sigillato e dopo il congelamento), con test.
+- R1: il forward di un nodo sono le **prime 504 origini valide** dal FORWARD_INIZIO (coerente con G9 e MDE). R2: semi del
+  verdetto 20261113-20261116 come il 13/11. R3: la dispersione riporta le origini escluse dal nodo VIX per motivo
+  (bersaglio, VIX mancante, κ NaN) e le previsioni sotto soglia. R4: il verdetto toglie da solo i nodi usciti
+  (iniettata, dimensione, G9, D12). R6: `quota_ceduta` solo per un nodo con `uscita_prima_dell_apertura` e verso una
+  sottofamiglia esistente (2 test). R7: positivo **forte** (σ_V 0,1) per la pipeline, oltre al positivo tarato;
+  lettura scritta: forte che fallisce = guasto da riparare, tarato che fallisce col forte che passa = due anni non
+  bastano, il nodo esce; errore standard dell'effetto riportato; controllo che la radice di σ_V stia in [0,05; 3].
+  R8: κ usa anche il v dei giorni esclusi, come c_t. R9: test di B3, del verdetto su dati sintetici, della scrittura
+  unica, del contatore. Test: 21 in `test_ridisegno.py`, 129 con `motore/core/tests`.
+- **R5 resta aperto, prima dell'approvazione** (non del congelamento): istantanee datate dei dati del forward (SPX500
+  M5, VIX) con sha256, "vale la prima istantanea", confronto sui giorni in comune; `giorni.carica` che esclude e conta
+  una seduta senza barre invece di fermarsi; `hash_dati.json` per i file nuovi.
+
+**D12 — regola nuova da confermare** (riserva R7 (f)): un nodo esce prima del forward anche se il suo **MDE ex ante
+reale** (dalla dispersione) supera l'effetto di riferimento 0,05: due anni non bastano a vedere l'effetto che conta.
+Implementata in `nodi_attivi`, da confermare (regola di uscita, quindi di Matteo).
+
+**Problema di disegno trovato il 28/11 (solo simulazioni, 0 trial).** Col processo GJR (0,02; 0,03; 0,10; 0,90) dei
+controlli del 13/11 e il rumore del bersaglio dell'SPX500, **un oracolo che conosce la varianza vera del giorno dopo
+(σ_V = 0,1) batte l'EWMA di 0,039 di QLIKE** su 504 origini (una replica, p dello SPA 0,011 con 2.000 ripetizioni). Il
+processo simulato e' meno prevedibile dell'SPX500 reale (dove il GARCH batte l'EWMA di 0,054-0,081 sugli indici nello
+sviluppo, gia' visto). Conseguenze: il positivo tarato a 0,05 non e' costruibile (la taratura si ferma, la radice non
+sta nell'intervallo) e il positivo forte fallirebbe spesso, scambiando un processo poco prevedibile per un guasto: la
+stessa trappola del 20/11. **Decisione D13 prima del congelamento**: (a) processo dei positivi **tarato sull'SPX500**
+(parametri GJR stimati una volta sullo sviluppo, serie gia' contate, 0 trial), cosi' la prevedibilita' simulata somiglia
+a quella reale; (b) effetto di riferimento piu' basso (per esempio 0,02); (c) tenere il processo del 13/11 e accettare
+che i positivi falliscano. Raccomandata (a).
+
 ## Scadenze e debito
 
 - ✅ Il descrittivo del premio (asimmetria e curtosi, 13/11) e' ora versionato: `descrittivo_premio.py` (commit
