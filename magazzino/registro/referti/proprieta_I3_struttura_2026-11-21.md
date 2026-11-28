@@ -185,8 +185,9 @@ preferiscono la seconda (R in avanti): scelta al passo 3.
   media delle Σ della finestra e H = Q normalizzata; (a, b) stimati per **quasi-verosimiglianza gaussiana dei
   rendimenti a 30 minuti standardizzati** (covarianza di una mezz'ora = H_t / 13, ritardo 0), sulla finestra mobile
   di **500 sedute**, ristima settimanale (H3). Previsione a 5 passi: E_t[Q_{t+k}] = Q̄ + (a + b)^{k−1}·(Q_{t+1} − Q̄),
-  poi normalizzata (approssimazione di Engle e Sheppard 2001, dalla memoria: **in quarantena**, da verificare prima del
-  passo 3).
+  poi normalizzata (approssimazione (1) di Engle e Sheppard 2001). *Superata il 28/11 (DECISIONS 2026-11-28 (4), riserva
+  R4 della tredicesima): si usa l'approssimazione (2), R in avanti, scritta nella sezione "Bozza del passo 3"; verificata
+  sul testo, `esiti/verifica_fonti.md` (e).*
 - **Come si legge "batte l'EWMA ma non la costante"** (R3, scritto prima): un candidato che batte l'EWMA ma non la
   costante dice che la contrazione verso la media batte un filtro rumoroso, un risultato noto (Checklist 5), non che il
   candidato prevede la dinamica. Il pacchetto lo riporterebbe cosi'.
@@ -1108,3 +1109,93 @@ come limite prudente. **Positivo**: stesso StepM a 8 colonne col DCC al posto de
 80%. **Contatore**: famiglia `struttura`, binario `strumenti`, alfa 5%, `holdout_inizio` 2024-11-11, una sottofamiglia
 (`correlazione_dinamica`, benchmark EWMA 0,94, 4 trial al congelamento), regimi come rifiniture P4 della stessa
 sottofamiglia. La proposta Holm della sezione "Passo 3" e' superata.
+
+## Bozza del passo 3 (28/11): B2 e riserve R1-R8 della tredicesima passata; 0 trial
+
+Sull'universo di **15** (sezione "Decisioni B1 e B3"). Proposte di Claude, da rivedere col gatekeeper; nessun numero
+nuovo sulle perdite.
+
+**Mappa delle classi** (R6), quella del §7 scritta prima dei dati: azioni USA (SPX500, NAS100, DOW, RUSSELL), azioni
+Europa (DAX), metalli preziosi (XAUUSD, XAGUSD), energia (WTI, NATGAS), cambi (EURUSD, USDJPY, GBPUSD, AUDUSD), metalli
+industriali (COPPER), crypto (BTCUSD): **7 classi**, tre con un solo strumento. Il DAX resta classe a se' come nel §7
+(in R̄ di N2 stava con le azioni: e' il processo simulato, non la mappa dei candidati).
+
+**Candidati** (le H hanno diagonale 1; E_t = matrice EWMA normalizzata, C_t = costante del §6, entrambe note a t):
+- **contrazione**: H = 0,5·E_t + 0,5·C_t. Peso fisso, non stimato.
+- **PCA** (B2): autovettori V_k e autovalori Λ_k dei primi k di E_t; L = V_k Λ_k V_kᵀ; residuo u_i = max(1 − L_ii; 0,01);
+  H = D^(−1/2)·(L + diag(u))·D^(−1/2), con D la diagonale di L + diag(u). E' definita positiva per costruzione (L
+  semidefinita, residuo ≥ 0,01) e ha diagonale 1; il pavimento 0,01 scatta solo se i fattori spiegano quasi tutta la
+  varianza di uno strumento, e si conta per seduta (riportato). **k**: numero di autovalori di C_t sopra
+  (1 + √(15/500))² ≈ 1,36, **troncato a 1 ≤ k ≤ 14**; si ricalcola **alla ristima settimanale** (primo giorno di borsa
+  della settimana, H3) e resta fisso fino alla successiva. E' un'**euristica dichiarata**, non una soglia di rumore:
+  C_t e' la media di 500 matrici da 13 rendimenti, il suo T efficace e' maggiore di 500 e la regola da' meno fattori.
+- **blocchi**: per ogni coppia di classi (e dentro ogni classe con almeno due strumenti) la media degli elementi fuori
+  diagonale di E_t in quel blocco; diagonale 1. E' la media di E_t sulle permutazioni dentro le classi, quindi definita
+  positiva con autovalore minimo ≥ quello di E_t: **nessuna regolarizzazione**; un autovalore ≤ 10⁻¹⁰ e' **GUASTO**
+  (bug), con un test che lo verifica.
+- **combinazione**: media aritmetica delle tre H (convessa, definita positiva, diagonale 1).
+Nessun look-ahead: tutto usa E_t e C_t note alla chiusura di t.
+
+**DCC, previsione a piu' passi** (R4): E_t[R_{t+k}] = (1 − (a + b)^(k−1))·R̄ + (a + b)^(k−1)·R_{t+1}, con R̄ = Q̄
+normalizzata e R_{t+1} = Q_{t+1} normalizzata; a h = 5 la previsione e' la **media su k = 1..5**, coerente col bersaglio
+del §4 (media delle Σ da t+1 a t+5). La nota "in quarantena" del §6 e' tolta.
+
+**Test** (D2): StepM studentizzato sulle 8 colonne, come nella sezione "Decisioni B1 e B3".
+
+**Contrazione e combinazione contengono la costante** (R5). Lettura scritta ora: se la contrazione (o la combinazione)
+batte l'EWMA, si riporta anche il DM-HLN descrittivo **costante contro EWMA** nell'holdout; se anche la costante batte
+l'EWMA, il pacchetto dice che la contrazione verso la media batte un filtro rumoroso (R3 del §6), non che prevede la
+dinamica. La costante non diventa lo strumento consegnato (regola di protezione); la contrazione si', con questa frase.
+**Contaminazione** (Checklist 5): il vantaggio della contrazione delle matrici di correlazione e' un risultato noto
+(letteratura sulla contrazione e sull'equicorrelazione), e i blocchi per classe sono informati dalle correlazioni di A1;
+candidati proposti dall'LLM.
+
+**G9 sul profilo del blocco** (R1). Tutte le simulazioni del passo 3 (ripetizione di N2 sui candidati, N1, positivo)
+usano l'universo di 15, i difetti generati dai **conteggi del blocco** (stesso generatore, configurazione dell'N2 sui
+15) e la lunghezza del blocco: avvio con le sedute dello sviluppo comune (per le finestre di 500) seguite dalle 496
+sedute XNYS del blocco; la decisione si legge sulle origini allineate del blocco. Semi nuovi, dichiarati nel commit del
+codice, mai riusati.
+
+**N1** (R3): processo di N2 (a = 0,06, b = 0,93, R̄ a blocchi senza la riga del BUND) con **marginali GJR(1,1,1) per
+strumento**, parametri stimati sui rendimenti di sviluppo dopo il commit e non riportati (§9); quotazioni **sincrone**,
+nessun difetto. Regola appaiata come N2: per ogni candidato e orizzonte, δ = (media di d con marginali GJR − media di d
+nel gemello a volatilita' costante) / (deviazione HAC del gemello / √n), con d = L(candidato) − L(EWMA) e n le origini
+allineate; **N1 rifiuta** se la mediana di δ su **500 repliche** e' sotto **−0,5** per almeno una colonna (stesso τ di
+N2: la scala sbagliata favorisce il candidato abbastanza da creare un falso positivo). Conseguenza: bersaglio
+alternativo del §4 (se la giustificazione richiesta li' si trova; altrimenti I3 si ferma a 0 trial) e G9 da rifare.
+N1 non ha difetti, quindi non servono probabilita' per anno.
+
+**Ripetizione di N2 sui candidati** (R3, lettura appaiata): stessa regola di δ per **ogni colonna** (candidato ×
+orizzonte), gemello con i difetti del blocco contro gemello sincrono; rifiuta se la mediana di δ e' sotto −0,5 in almeno
+una colonna. La guardia sul gemello sincrono **non** si applica come soglia di rifiuto (il processo torna verso R̄ e i
+candidati di contrazione vincono per merito): si riporta la quota di rifiuti nel gemello sincrono come descrittivo.
+
+**Positivo** (R2): processo con correlazione DCC(1,1), parametri (a, b) e Q̄ stimati sulle **ultime 500 sedute comuni
+dello sviluppo** (15 strumenti), non riportati; volatilita' costante; difetti del blocco; 500 repliche; in ogni replica
+il DCC si ristima con la verosimiglianza della pipeline (§6, finestra di 500, ristima settimanale) e si confronta con lo
+**stesso StepM a 8 colonne** del verdetto, col DCC al posto della combinazione (5.000 bootstrap, blocco 21). "Trova" =
+la colonna DCC nell'insieme superiore in almeno un orizzonte. **Soglia: 80% delle repliche.** **Rapporto effetto/MDE**,
+scritto prima di contare trial: mediana sulle repliche di (media di L(EWMA) − L(DCC)) diviso l'MDE prudente (fattore
+3,339 × deviazione HAC / √n), per orizzonte. **Conseguenza scritta ora**: sotto l'80% il disegno non vede un DCC
+realistico; l'holdout e' gia' al massimo, quindi **I3 si ferma a 0 trial** (chiusa per potenza, NON DIMOSTRATO con l'MDE
+scritto) oppure aspetta dati di borsa sincroni o futuri (backlog §G); nessun candidato si calcola.
+
+**Uscite combinate** (R3): N2 (anche ripetuta) prevale su tutto: misura distorta, ritorno al passo 2 coi rimedi del §9;
+N1 senza N2: bersaglio alternativo e G9 da rifare per intero; positivo sotto l'80%: stop come sopra. Ordine di corsa:
+ripetizione di N2, poi N1, poi positivo, ognuno committato prima del successivo.
+
+**Regimi ai round 2-3** (R7, P4), elencati ora: un candidato a **due stati** sulla **correlazione media** (media degli
+elementi fuori diagonale della correlazione realizzata di ogni seduta), Markov-switching gaussiano con **sole
+probabilita' filtrate**, parametri ristimati su finestra mobile di 500 sedute ogni settimana (S5); previsione
+H = p_t·R_alta + (1 − p_t)·R_bassa, con R_stato la media delle correlazioni realizzate pesata dalle probabilita'
+filtrate nella finestra. Stessa sottofamiglia; entra anche in N1 e nella ripetizione di N2.
+
+**Voci rinviate chiuse** (R8): (a) **perdite durante il test del ridisegno della volatilita'** (§8): l'holdout di I3
+finisce il 2026-11-10 e i dati futuri del ridisegno partono non prima del 2026-12-01: nessuna sovrapposizione, nulla da
+regolare; (b) **frase del §2** sul vantaggio negli anni di dati peggiori: il pacchetto riporta il differenziale **per
+anno dell'holdout** accanto alla quota di nulli e di sedute escluse dello stesso anno, come descrittivo; un vantaggio
+concentrato nell'anno coi dati peggiori si legge come misura, non come dinamica.
+
+**Contatore**: voce `struttura` (binario `strumenti`, stato BOZZA, alfa 5%, `holdout_inizio` 2024-11-11, sottofamiglia
+`correlazione_dinamica` con alfa 5%, 0 trial fino al congelamento, 4 al primo calcolo dei candidati sui dati), provenienza
+`llm`; l'ingresso fisso dalla volatilita' sta nella nota (nessuna grandezza condivisa, quindi nessuna parentela).

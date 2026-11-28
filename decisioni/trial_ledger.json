@@ -440,6 +440,41 @@
         "DECISIONS.md#2026-11-28 (2)"
       ],
       "note": "Pre-registrazione APPROVATA da Matteo il 13/11 dopo cinque passate G1 (la quinta PASSA CON RISERVE, 0 bloccanti); in corso i passi del §7 prima dell'apertura. Trial contati alla corsa di sviluppo (Matteo, 19/11; commit delle previsioni 86fcdae): 54 GARCH + 72 HMM (con le combinazioni fisse 0,5 GJR + 0,5 HMM) = 126 serie (modello x strumento x orizzonte). Il premio (1 serie) non e' calcolato: il suo nodo e' uscito il 13/11 e conta solo se un test forward lo calcola. Affermazioni per strumento: grafo su 37 ipotesi elementari. Nessuna quota trimestrale (binario strumenti). Passo 5 (20/11): escono anche i nodi GARCH e HMM; con il premio escono tutti i nodi e l'holdout resta sigillato; decisioni di Matteo del 20/11 (DECISIONS 2026-11-20 (2)): stato APPROVATA invariato, famiglia IN RIDISEGNO; questa pre-registrazione non prevede piu' nessuna apertura (passo 8 non eseguibile, holdout sigillato senza uso); il ridisegno con meno ipotesi e' una pre-registrazione nuova della stessa famiglia, conta ogni serie nuova (C1), consuma un round (0 -> 1 di 3), si testa su dati forward successivi alla sua data (o su una fonte nuova, anche acquistata, di dati mai visti, come deviazione dichiarata da P3) con quote prese solo dalle riserve dei nodi usciti, famiglia al 5%. Selezione post-esito (S6, P1-P2): 'GJR sugli indici' scelta dopo le perdite di sviluppo, offerta ai soci come opzione esplorativa nel pacchetto uscita/volatilita_ewma/v1; 10 serie gia' contate fra le 54 GARCH, nessun trial in piu', confermabile solo su dati non visti (P3). Consegna del pacchetto: 0 trial."
+    },
+    {
+      "id": "struttura",
+      "nome": "Struttura di dipendenza fra rendimenti (strumento, I3): previsione della matrice di correlazione intraday, 15 strumenti Dukascopy M5",
+      "grandezze": [
+        "dipendenza_rendimenti"
+      ],
+      "binario": "strumenti",
+      "stato": "BOZZA",
+      "alfa_famiglia": 0.05,
+      "sottofamiglie": [
+        {
+          "id": "correlazione_dinamica",
+          "alfa": 0.05,
+          "benchmark": "EWMA 0,94 su matrici realizzate",
+          "trial_cumulati": 0,
+          "varianti_esplorative": 0,
+          "nota": "round 1: contrazione, PCA a k fattori, blocchi per classe, combinazione (4 trial al primo calcolo sui dati); regimi come rifiniture P4 della stessa sottofamiglia (DECISIONS 2026-11-28 (4) e (5))"
+        }
+      ],
+      "trial_cumulati": 0,
+      "round_rifinitura": 0,
+      "holdout_inizio": "2024-11-11",
+      "holdout_aperto": null,
+      "fonte_esterna": false,
+      "provenienza_ipotesi": "llm",
+      "finestra_dati_fine": "2026-11-10",
+      "nota_provenienza": "Candidati, universo e misura proposti da Claude (Checklist 5, contaminazione dichiarata nel referto sez.8); holdout 2024-11 -> 2026-11, in parte oltre il cutoff.",
+      "verdetto": "",
+      "fonti": [
+        "magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md",
+        "DECISIONS.md#2026-11-28 (4)",
+        "DECISIONS.md#2026-11-28 (5)"
+      ],
+      "note": "Passo 3 in bozza (28/11). Ingresso fisso EWMA 0,94 dalla famiglia volatilita' (referto sez.4; nessuna grandezza condivisa, quindi nessuna parentela nel contatore). Holdout effettivo atteso sui 15: origini h1 479, h5 450 (esiti/origini_blocco.json, i 16 meno il BUND; da riconfermare col controllo di struttura u15); 0 trial fino al congelamento."
     }
   ],
   "_nota_cutoff": "Contaminazione da knowledge cutoff (debito E4). Un'ipotesi PROPOSTA da un LLM su dati precedenti al cutoff non e' una predizione indipendente: puo' essere memoria. Il campo `provenienza_ipotesi` la dichiara. Valori: umana_esterna (fonte datata e citabile) | utente | letteratura | llm | non_dichiarata. `finestra_dati_fine` dice se il test cade prima del cutoff. Evidenza esterna: Profit Mirage, arXiv 2510.07920.",
