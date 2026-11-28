@@ -169,6 +169,9 @@ soglia) e l'uscita dei nodi che falliscono. Tutto il resto e' fissato qui.
 
 ### Decisioni per Matteo
 
+**28/11** ([DECISIONS 2026-11-28](../../../decisioni/DECISIONS.md)): **D8 = (a)** solo SPX500, **D10 = (a)** V1 senza
+c_t. D9 e D11 aperte, in valutazione del gatekeeper con ORATS (catalogo del 27/11).
+
 - **D8 — strumenti del nodo GARCH.** (a) **solo SPX500** (3 serie gia' contate); (b) gli indici come domanda unica; (c)
   il nodo GARCH rinuncia e la quota resta riservata. *Raccomandata (a).*
 - **D9 — orario del VIX.** Il VIX di chiusura e' fissato alle **16:15 New York** (13:15 nelle sedute ridotte), il giorno

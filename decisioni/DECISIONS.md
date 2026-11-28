@@ -11,6 +11,22 @@
 
 ---
 
+## 2026-11-28 — Ridisegno di `volatilita`, passo 2: D8 (GARCH solo SPX500) e D10 (VIX grezzo senza c_t); D9 e GEX al gatekeeper con ORATS; 0 trial
+
+Seconda bozza del passo 2 ([referto](../magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md)),
+scelte prese insieme sulle raccomandazioni di Claude:
+- **D8 = (a)**: il nodo GARCH (2,5%) usa **solo SPX500**, h = 1: GARCH(1,1), GJR, EGARCH, 3 serie gia' fra le 54 (0
+  trial). Informata dallo sviluppo (S6, P1), dichiarata.
+- **D10 = (a)**: V1 resta **senza c_t** (decisione 4 del 27/11); svantaggio di costruzione dichiarato, c riportato con la
+  direzione dell'effetto.
+
+**D9 (orario del VIX) e D11 (dispersione del GEX) restano aperte.** Il catalogo delle risorse del 27/11 (sessione
+parallela, `magazzino/registro/referti/catalogo_risorse_2026-11-27.md`) riporta **ORATS**: istantanea delle opzioni USA 14
+minuti prima della chiusura, dal 2007, 599 $ una tantum, licenza non verificata; e SqueezeMetrics a 720 $/mese, forse
+su invito. Matteo chiede una valutazione del gatekeeper su ORATS per D9 e per la fonte del GEX prima di decidere.
+
+---
+
 ## 2026-11-27 (5) — I3: fonti verificate sul testo; nessuna smentisce le scelte della potenza; 0 trial
 
 Passo (2) del §10, prima del download ([`esiti/verifica_fonti.md`](../magazzino/registro/codice/struttura/esiti/verifica_fonti.md)),
