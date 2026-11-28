@@ -67,11 +67,42 @@ def test_catena_ereditata_dalla_prima_edizione(tmp_path, monkeypatch):
         G.catena_guasta([()], VG.nome_esito)
 
 
+def test_correzione_2_vuota_senza_bund():
+    """Bloccante Ba1 della quattordicesima: senza BUND la catena e' (1) -> (1,3) -> (1,3,4)."""
+    u15 = ["SPX500", "DAX", "XAUUSD"]
+    assert DF.ordine(u15) == (1, 3, 4)
+    assert DF.ordine(["DAX", "BUND"]) == (1, 2, 3, 4)
+    DF.controlla_correzioni((1, 3), u15)
+    with pytest.raises(ValueError):
+        DF.controlla_correzioni((1, 2), u15)
+    assert set(VG.SEMI_EDIZIONE["u15"]) == {(), (1,), (1, 3), (1, 3, 4)}
+
+
+def test_edizione_riproduce_la_base(tmp_path, monkeypatch):
+    """Riserva Ra1: celle e selezione dell'edizione uguali alla base, altrimenti GUASTO."""
+    import controllo_struttura as CS
+    base = tmp_path / "base"
+    base.mkdir()
+    monkeypatch.setattr(G, "ESITI_BASE", base)
+    monkeypatch.setattr(G, "ESITI", base / "u15")
+    comune = {"inizio_comune": "2019-01-22", "fine_sviluppo": "2024-11-08", "inizio_blocco": "2024-11-11",
+              "fine": "2026-11-10", "chiusure_anticipate": {}, "sha256": {"A": "x"}}
+    b = {**comune, "universo": ["A", "B"], "strumenti": {"A": {"s": {"2020": {"k": 1.5}}}, "B": {"s": 2}},
+         "selezione": {"A": {"2020": {"e": 1}}, "B": {}}}
+    (base / CS.ESITO).write_text(json.dumps(b), encoding="utf-8")
+    o = {**comune, "universo": ["A"], "strumenti": {"A": {"s": {"2020": {"k": 1.5}}}, "B": {"s": 2}},
+         "selezione": {"A": {"2020": {"e": 1}}}}
+    CS.riproduci_base(o)
+    o["strumenti"]["A"]["s"]["2020"]["k"] = 1.5000001
+    with pytest.raises(G.GuardiaFallita):
+        CS.riproduci_base(o)
+
+
 def test_semi_nuovi_per_edizione():
     import n2 as N2b
     vecchi = set(VG.SEMI_EDIZIONE[""].values()) | set(N2b.SEMI_N2_EDIZIONE[""].values())
     nuovi = set(VG.SEMI_EDIZIONE["u15"].values()) | set(N2b.SEMI_N2_EDIZIONE["u15"].values())
-    assert len(nuovi) == 10 and not (vecchi & nuovi)
+    assert len(nuovi) == 8 and not (vecchi & nuovi)
     assert VG.SEMI == VG.SEMI_EDIZIONE[G.EDIZIONE]
 
 
@@ -221,6 +252,7 @@ def test_controllo_struttura_intero_su_csv_sintetici(tmp_path, monkeypatch):
     monkeypatch.setattr(D, "FINE", pd.Timestamp("2024-12-31"))
     monkeypatch.setattr(G, "verifica", lambda **k: {"commit": "x", "versioni": {}, "sha256": {}})
     monkeypatch.setattr(G, "ESITI", tmp_path)
+    monkeypatch.setattr(G, "ESITI_BASE", tmp_path / "base")     # nessuna base: niente confronto col repo
     CS.main()
     out = json.loads((tmp_path / CS.ESITO).read_text(encoding="utf-8"))
     assert set(out) == CS.CHIAVI

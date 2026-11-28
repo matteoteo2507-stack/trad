@@ -33,7 +33,7 @@ MIN_SEDUTE_ANNO = 60
 ALFA = 0.05
 SEMI_EDIZIONE = {
     "": {(): 20261140, (1,): 20261141, (1, 2): 20261142, (1, 2, 3): 20261143, (1, 2, 3, 4): 20261144},
-    "u15": {(): 20261150, (1,): 20261151, (1, 2): 20261152, (1, 2, 3): 20261153, (1, 2, 3, 4): 20261154},
+    "u15": {(): 20261150, (1,): 20261151, (1, 3): 20261152, (1, 3, 4): 20261153},   # senza BUND la (2) e' vuota (Ba1)
 }
 SEMI = SEMI_EDIZIONE[G.EDIZIONE]          # un seme per configurazione e per edizione, mai riusato
 CHIAVI = {"commit", "versioni", "seme", "correzioni", "anni_simulati", "celle", "soglia_p", "fallite", "esito"}
@@ -83,7 +83,7 @@ def p_bilaterale(k: int, n: int, q: float) -> float:
 
 
 def verifica(conteggi: dict, correzioni=(), anni_simulati: int = ANNI_SIMULATI, seme: int | None = None) -> dict:
-    c = DF.controlla_correzioni(correzioni)
+    c = DF.controlla_correzioni(correzioni, conteggi["universo"])
     seme = SEMI[c] if seme is None else seme
     rng = np.random.default_rng(seme)
     universo = list(conteggi["universo"])

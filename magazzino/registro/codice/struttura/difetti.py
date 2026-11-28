@@ -24,10 +24,19 @@ ORDINE = (1, 2, 3, 4)
 SOGLIA_QUOTA = 0.25
 
 
-def controlla_correzioni(correzioni) -> tuple:
+def ordine(universo=None) -> tuple:
+    """Catena delle correzioni per l'universo: la (2) (DAX e BUND mancanti insieme) e' vuota se uno dei due manca, e
+    si salta (bloccante Ba1 della quattordicesima: rilanciarla sarebbe la stessa configurazione con un altro seme)."""
+    if universo is not None and not ("DAX" in universo and "BUND" in universo):
+        return tuple(x for x in ORDINE if x != 2)
+    return ORDINE
+
+
+def controlla_correzioni(correzioni, universo=None) -> tuple:
     c = tuple(correzioni)
-    if c != ORDINE[:len(c)]:
-        raise ValueError("le correzioni si applicano in ordine: %s, non %s" % (ORDINE, c))
+    o = ordine(universo)
+    if c != o[:len(c)]:
+        raise ValueError("le correzioni si applicano in ordine: %s, non %s" % (o, c))
     return c
 
 
@@ -36,7 +45,7 @@ def _num(x, default):
 
 
 def da_conteggi(conteggi: dict, universo, anni: np.ndarray, correzioni=()) -> dict:
-    c = controlla_correzioni(correzioni)
+    c = controlla_correzioni(correzioni, universo)
     universo = list(universo)
     T, N = len(anni), len(universo)
     sv = {n: conteggi["strumenti"][n]["sviluppo"] for n in universo}

@@ -318,7 +318,7 @@ def test_potenza_data_limite_e_chiavi():
     with pytest.raises(G.GuardiaFallita):
         G.controlla_chiavi({"n_origini": 1, "ritardi_hac": 4, "sd_hac_centrata": 1.0, "media": 0.0},
                            PO.CHIAVI_ORIZZONTE)
-    assert PO.sedute_holdout()["1"] == 247
+    assert PO.origini_holdout({"origini_blocco": {"h1": 479, "h5": 450}}) == 450
 
 
 def test_potenza_restituisce_solo_la_deviazione():

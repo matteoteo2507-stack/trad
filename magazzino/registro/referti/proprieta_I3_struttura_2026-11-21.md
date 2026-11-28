@@ -1199,3 +1199,36 @@ concentrato nell'anno coi dati peggiori si legge come misura, non come dinamica.
 **Contatore**: voce `struttura` (binario `strumenti`, stato BOZZA, alfa 5%, `holdout_inizio` 2024-11-11, sottofamiglia
 `correlazione_dinamica` con alfa 5%, 0 trial fino al congelamento, 4 al primo calcolo dei candidati sui dati), provenienza
 `llm`; l'ingresso fisso dalla volatilita' sta nella nota (nessuna grandezza condivisa, quindi nessuna parentela).
+
+## Quattordicesima passata del gatekeeper (28/11, codice `5e0ca82` e bozza `06a73c6`): BLOCCA, correzioni applicate
+
+**Codice** (BLOCCA da `verifica_generatore` in poi; il controllo di struttura poteva girare):
+- **Ba1** senza BUND la correzione (2) e' vuota: rilanciarla sarebbe la stessa configurazione con un altro seme. Ora
+  `difetti.ordine(universo)` salta la (2) quando DAX e BUND non sono entrambi nell'universo; nell'edizione u15 la catena
+  e' **(1) → (1,3) → (1,3,4)**, semi 20261151-53 (verifica) e 20261156-58 (N2), con un test.
+- **Ba2** la potenza calcolava l'MDE su n dal calendario: ora n = **origini h5 del blocco** dall'esito u15 (chiave
+  `origini_holdout`, le date allineate di D2), fattori da 2,486 a 3,339.
+- **Ra1** il controllo di struttura u15 deve riprodurre bit per bit celle e selezione della base per i 15
+  (`riproduci_base`, GUASTO se no), con un test. **Ra2** nessun esito cancellato in git (verificato).
+- **c0 ereditata**: corretta, con la ragione vera (scritta in `guardie.py`): la cella RUSSELL 2024 e' fallita per una
+  quota simulata 0 contro una seduta reale con due prezzi mancanti adiacenti (~0,9 casi attesi in 43.200 sedute
+  simulate); rifare c0 sui 15 cambierebbe solo il flusso casuale, cioe' un secondo tentativo. **Limite dichiarato**
+  della verifica: una cella con quota simulata 0 e almeno un caso nei dati fallisce sempre.
+Test: 81 verdi.
+
+**Bozza** (BLOCCA):
+- **Bb1, apertura dell'holdout** (scelta di Matteo, 28/11, fra le due proposte dal gatekeeper): **l'holdout si apre una
+  volta dopo il round 1**, coi 4 candidati e lo StepM a 8 colonne. I regimi (round 2-3, elencati nella bozza) **non**
+  stanno nella stessa quota: se arrivano, si testano solo su **dati forward successivi all'apertura**, con una quota
+  fissata prima della loro pre-registrazione (P3, per esempio α·6/(π²k²) alla k-esima). Nessuna perdita dei candidati
+  si calcola sullo sviluppo prima dell'apertura.
+- **Rb1, regimi**: la previsione usa la probabilita' **predittiva**, p_{t+1|t} = p_{t|t}·P (P la matrice di
+  transizione), e a h = 5 la media delle p_{t+k|t} per k = 1..5; non la filtrata a t.
+- **Rb2, contrazione contro costante**: si riporta anche il DM-HLN descrittivo **contrazione contro costante**; se la
+  costante non e' peggiore, il pacchetto non dice che la contrazione e' migliore della costante, e lo scrive.
+- **Rb3, descrittivi per anno**: il differenziale per anno dell'holdout si riporta con errore standard HAC e con il
+  numero di celle guardate (3 anni × 8 colonne = 24), come descrittivo.
+- **Rb4, positivo**: il rapporto effetto/MDE usa lo stesso n del verdetto (origini h5 del blocco dall'esito u15). Caso
+  scritto ora: **positivo sopra l'80% ma rapporto effetto/MDE sotto 1** in entrambi gli orizzonti: il test va avanti,
+  ma il pacchetto dichiara che un DCC realistico e' al limite di cio' che il disegno vede, e un mancato rifiuto si
+  scrive con l'MDE accanto.

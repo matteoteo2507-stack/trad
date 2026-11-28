@@ -18,6 +18,7 @@ python magazzino/registro/codice/struttura/controllo_struttura.py   -> esiti/<ed
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -143,6 +144,25 @@ def selezione(nomi, giorni_sviluppo, pause) -> dict:
     return out
 
 
+def riproduci_base(out: dict) -> None:
+    """Riserva Ra1 della quattordicesima: in un'edizione nuova le celle per strumento e la selezione degli strumenti
+    dell'universo coincidono bit per bit con l'edizione base (stessi file, stesso codice di conteggio); cambiano solo
+    anni, regola del 10%, universo, origini e decadenza. Una differenza e' GUASTO."""
+    base = G.ESITI_BASE / ESITO
+    if G.ESITI == G.ESITI_BASE or not base.exists():
+        return
+    b = json.loads(base.read_text(encoding="utf-8"))
+    o = json.loads(json.dumps(out, ensure_ascii=False))
+    for chiave in ("inizio_comune", "fine_sviluppo", "inizio_blocco", "fine", "chiusure_anticipate", "sha256"):
+        if o[chiave] != b[chiave]:
+            raise G.GuardiaFallita("edizione diversa dalla base in %s" % chiave)
+    for n in o["universo"]:
+        if o["strumenti"][n] != b["strumenti"][n]:
+            raise G.GuardiaFallita("celle di %s diverse dalla base" % n)
+        if n in b["selezione"] and o["selezione"][n] != b["selezione"][n]:
+            raise G.GuardiaFallita("selezione di %s diversa dalla base" % n)
+
+
 def main() -> None:
     g = G.verifica()
     nomi = G.VECCHI + G.NUOVI
@@ -227,6 +247,7 @@ def main() -> None:
            "selezione": selezione(universo, giorni[sv], pause_sv),
            "origini": origini, "origini_blocco": origini_blocco, "orizzonti_decaduti": decaduti}
     G.controlla_chiavi(out, CHIAVI)
+    riproduci_base(out)
     dest = G.scrivi_esito(ESITO, out)
     print("scritto", dest.name, "| universo", len(universo), "| decaduti", decaduti)
 

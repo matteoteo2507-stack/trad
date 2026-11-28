@@ -32,7 +32,7 @@ CHIAVI_RIASSUNTO = ({"repliche", "non_valide", "campione_insufficiente_h1", "cam
                      "orizzonti_decaduti", "esito", "guardia_rifiuti_h1", "guardia_rifiuti_h5"}
                     | {"delta_%s_h%d" % (n, h) for n in ("costante", "persistenza") for h in (1, 5)})
 SEMI_N2_EDIZIONE = {"": S.SEMI_N2,              # prima edizione (16 strumenti)
-                    "u15": {(): 20261155, (1,): 20261156, (1, 2): 20261157, (1, 2, 3): 20261158, (1, 2, 3, 4): 20261159}}
+                    "u15": {(): 20261155, (1,): 20261156, (1, 3): 20261157, (1, 3, 4): 20261158}}   # (2) vuota senza BUND
 CHIAVI = {"commit", "versioni", "seme", "correzioni", "sedute", "n_h", "tau", "soglia_guardia", "universo",
           "orizzonti_decaduti_conteggi", "risultato", "esito"}
 

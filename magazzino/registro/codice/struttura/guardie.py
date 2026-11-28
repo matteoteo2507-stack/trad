@@ -28,8 +28,11 @@ HASH_VOL = ROOT / "magazzino/registro/codice/volatilita/hash_dati.json"
 HASH_I3 = QUI / "hash_dati.json"
 ESITI_BASE = QUI / "esiti"
 # Edizione degli esiti (DECISIONS 2026-11-28 (5)): universo di 15 senza BUND, passi rifatti in esiti/u15/. Gli esiti
-# della prima edizione (16 strumenti) restano in esiti/ e non valgono per i 15; la catena delle correzioni del
-# generatore si eredita (c0 GUASTO sui 16: celle per strumento indipendenti dal BUND).
+# della prima edizione (16 strumenti) restano in esiti/ e non valgono per i 15. La catena delle correzioni del
+# generatore si eredita: c0 e' fallita sui 16 per una cella con quota simulata 0 (RUSSELL 2024, una seduta con due
+# prezzi mancanti adiacenti, ~0,9 casi attesi in 43.200 sedute simulate); rifare c0 sui 15 cambierebbe solo il flusso
+# dei numeri casuali e sarebbe un secondo tentativo sulla stessa configurazione (quattordicesima passata). Limite
+# dichiarato: una cella con quota simulata 0 e almeno un caso nei dati fallisce sempre.
 EDIZIONE = "u15"
 ESITI = ESITI_BASE / EDIZIONE
 

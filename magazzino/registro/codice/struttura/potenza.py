@@ -29,7 +29,7 @@ import verifica_generatore as VG  # noqa: E402
 ESITO = "potenza.json"
 V_MIN_ORIGINI = 50     # come simula_n2.MIN_ORIGINI e la decadenza sui conteggi
 ALFE = (0.05, 0.025, 0.0125, 0.00625)
-CHIAVI = {"commit", "versioni", "sha256", "universo", "orizzonti", "sedute_holdout", "fattori", "mde"}
+CHIAVI = {"commit", "versioni", "sha256", "universo", "orizzonti", "origini_holdout", "fattori", "mde"}
 CHIAVI_ORIZZONTE = {"n_origini", "ritardi_hac", "sd_hac_centrata"}
 
 
@@ -70,10 +70,10 @@ def deviazioni(P: np.ndarray, it: np.ndarray, orizzonti) -> dict:
     return out
 
 
-def sedute_holdout() -> dict:
-    uno, _ = D.sedute("2024-11-11", "2025-11-10")
-    due, _ = D.sedute("2024-11-11", "2026-11-10")
-    return {"1": int(len(uno)), "2": int(len(due))}
+def origini_holdout(conteggi: dict) -> int:
+    """n del verdetto (D2, bloccante Ba2 della quattordicesima): le origini h5 del blocco, su cui si allineano tutte le
+    colonne dello StepM, dal controllo di struttura dell'edizione (solo maschere). Non piu' le sedute del calendario."""
+    return int(conteggi["origini_blocco"]["h5"])
 
 
 def unico_n2() -> str:
@@ -103,15 +103,14 @@ def calcola(conteggi: dict, orizzonti, universo=None) -> dict:
     controlla_data(giorni)
     dev = deviazioni(P, it, orizzonti)
     del P
-    hold = sedute_holdout()
+    n_hold = origini_holdout(conteggi)
     fatt = {str(a): round(fattore_potenza(a, code=1), 3) for a in ALFE}
     oriz = {}
     for h, (n, L, sd) in dev.items():
         oriz["h%d" % h] = {"n_origini": n, "ritardi_hac": L, "sd_hac_centrata": sd}
         G.controlla_chiavi(oriz["h%d" % h], CHIAVI_ORIZZONTE, " (orizzonte)")
-    mde = {"h%d" % h: {anni: {a: f * dev[h][2] / np.sqrt(n) for a, f in fatt.items()} for anni, n in hold.items()}
-           for h in dev}
-    return {"universo": universo, "orizzonti": oriz, "sedute_holdout": hold, "fattori": fatt, "mde": mde}
+    mde = {"h%d" % h: {a: f * dev[h][2] / np.sqrt(n_hold) for a, f in fatt.items()} for h in dev}
+    return {"universo": universo, "orizzonti": oriz, "origini_holdout": n_hold, "fattori": fatt, "mde": mde}
 
 
 def main() -> None:

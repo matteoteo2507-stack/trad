@@ -11,6 +11,19 @@
 
 ---
 
+## 2026-11-28 (6) — I3: holdout aperto una volta dopo il round 1; regimi solo su dati forward; quattordicesima passata applicata; 0 trial
+
+Scelta di Matteo (bloccante Bb1 della quattordicesima passata, fra i due disegni coerenti con H4 proposti dal
+gatekeeper): l'holdout 2024-11-11 / 2026-11-10 si apre **una volta, dopo il round 1**, coi 4 candidati (StepM a 8
+colonne). I regimi dei round 2-3 si testano solo su dati forward successivi all'apertura, con una quota fissata prima
+(P3); nessuna perdita dei candidati sullo sviluppo prima dell'apertura. Applicate anche le altre correzioni della
+passata: correzione (2) del generatore saltata senza BUND (catena u15 (1) → (1,3) → (1,3,4)), MDE sulle origini h5 del
+blocco, riproducibilita' del controllo di struttura contro la base, probabilita' predittiva nei regimi, contrazione
+contro costante, descrittivi per anno con HAC, caso "positivo sopra l'80% con effetto/MDE sotto 1". Dettagli nel
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione "Quattordicesima passata".
+
+---
+
 ## 2026-11-28 (5) — Ridisegno di `volatilita`: processo dei positivi **tarato sull'SPX500** (D13) e uscita per **MDE reale > 0,05** (D12); 0 trial
 
 Dopo la revisione del codice (BLOCCA, correzioni applicate nel commit `56bdf41`, [referto del passo 2](../magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md)).
