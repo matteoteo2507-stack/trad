@@ -11,6 +11,16 @@
 
 ---
 
+## 2026-11-28 (8) — I3: passi sui 15 eseguiti (struttura, generatore c1, N2 PASSA, potenza); MDE 0,55 / 0,50 su 450 origini; 0 trial
+
+Edizione `esiti/u15/` dopo la quindicesima passata del gatekeeper: il controllo di struttura riproduce la base e fissa
+l'universo di 15 (origini nel blocco h1 479, h5 450); verifica del generatore c1 PASSA; N2 unica sui 15 PASSA (mediane
+di δ −0,09 e −0,10, soglia −0,5); potenza: MDE alla prima soglia prudente 0,55 (h1) e 0,50 (h5) su 450 origini
+allineate. Numeri e commit nel [referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione
+"Edizione u15". Prossimo: codice del passo 3 e gatekeeper, poi G9; nessuna perdita dei candidati prima.
+
+---
+
 ## 2026-11-28 (7) — Ridisegno di `volatilita`: radice mancante = **uscita per potenza** (D14) e positivo forte su una **serie lunga** (D15); congelamento rinviato; 0 trial
 
 Dopo la terza revisione del codice (commit `f3aa6f3`, BLOCCA: quattro bloccanti, tre errori di Claude nel codice; dettagli

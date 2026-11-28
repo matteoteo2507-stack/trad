@@ -1232,3 +1232,25 @@ Test: 81 verdi.
   scritto ora: **positivo sopra l'80% ma rapporto effetto/MDE sotto 1** in entrambi gli orizzonti: il test va avanti,
   ma il pacchetto dichiara che un DCC realistico e' al limite di cio' che il disegno vede, e un mancato rifiuto si
   scrive con l'MDE accanto.
+
+## Edizione u15 (28/11): struttura, generatore, N2 e potenza sui 15; 0 trial
+
+Dopo la quindicesima passata (codice PASSA, bozza PASSA CON RISERVE; riserva sulle due "2026-11-28 (5)" chiusa dalla
+nota della voce (7), etichetta ripristinata nel commit `029635c`). Esiti in `esiti/u15/`, ognuno committato prima del
+successivo:
+- **Controllo di struttura** (commit `cf69fc6`): riproduce la base bit per bit (Ra1); escono BUND (45,8% di sedute
+  escluse nel blocco) e USTBOND; **universo di 15**; origini sviluppo h1 **808**, h5 **760**; blocco h1 **479**, h5
+  **450**; nessun orizzonte decaduto; sedute escluse per unione nel blocco 2 + 2 + 4 = **8**.
+- **Verifica del generatore c1** (seme 20261151, commit `f4d4601`): **PASSA**, 0 celle su 96, p minimo 0,0045 contro
+  soglia 0,00052. La c0 e' ereditata dalla prima edizione (GUASTO), come scritto in `guardie.py`.
+- **N2 unica sui 15** (c1, seme 20261156, commit `5ecc939`): **PASSA**. 500 repliche, 0 non valide; mediana di δ
+  contro la costante **−0,09** (h1) e **−0,10** (h5), quantili 5%-95% [−0,20; +0,02] e [−0,25; +0,03], soglia −0,5;
+  guardia 0 rifiuti su 500; persistenza (lettura) +0,06 e +0,09. La N2 sui 16 resta nel registro e non vale per i 15.
+- **Potenza** (commit successivo a `5ecc939`): deviazione HAC del differenziale Stein EWMA − costante sullo sviluppo
+  **3,51** (h1, 808 origini) e **3,16** (h5, 760), 4 ritardi; n del verdetto = **450** origini h5 allineate del blocco.
+  MDE per seduta, α 5% / 2,5% / 1,25% / 0,625%: h1 **0,41** / 0,46 / 0,51 / **0,55**; h5 **0,37** / 0,42 / 0,46 /
+  **0,50**. Il fattore 3,339 e' il limite prudente (StepM sta fra 2,486 e 3,339); la prova resta il rapporto
+  effetto/MDE del positivo.
+
+Prossimo: codice del passo 3 (candidati, StepM, N1, ripetizione di N2, positivo DCC), revisione del gatekeeper, poi le
+simulazioni del G9 nell'ordine scritto (ripetizione di N2, N1, positivo), prima di qualunque perdita dei candidati.
