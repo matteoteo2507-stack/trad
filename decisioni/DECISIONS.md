@@ -11,6 +11,17 @@
 
 ---
 
+## 2026-11-28 (4) — I3, passo 3: candidati, holdout di due anni, DCC R in avanti, universo unico; 0 trial
+
+Scelte prese insieme (Claude propone, Matteo sceglie), dopo la sola dispersione HAC come prevede lo statuto del
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md) (sezione "Passo 3"): round 1 con
+contrazione verso la costante, PCA a k fattori e correlazione a blocchi per classe, piu' la combinazione semplice; regimi
+ai round 2-3 (P4); holdout = l'intero blocco 2024-11-11 / 2026-11-10; previsione del DCC a piu' passi con
+l'approssimazione R in avanti di Engle-Sheppard; universo unico modello × orizzonte. Dettagli (pesi, regola per k,
+quote) proposti e da confermare nella bozza.
+
+---
+
 ## 2026-11-28 (3) — I3: struttura, generatore, N2 e potenza eseguiti; universo 16, N2 PASSA; 0 trial
 
 Passi (3)-(4) del §10 sui dati, in ordine e ognuno committato prima del successivo (dettagli e numeri nel

@@ -1034,3 +1034,24 @@ Esiti in [`esiti/`](../codice/struttura/esiti/), ognuno committato prima del pas
 
 Prossimo: passo 3 (candidati, DCC e scelta fra le due approssimazioni di Engle-Sheppard, rapporto effetto/MDE del
 positivo), solo col via di Matteo.
+
+## Passo 3: scelte prese insieme (28/11), dopo la sola dispersione HAC; 0 trial
+
+Fatte dopo i conteggi e la dispersione HAC, come lo statuto prevede (restano confermative). Proposte da Claude, scelte
+insieme a Matteo:
+1. **Candidati del round 1**: tre semplici, piu' la **combinazione semplice** (media dei tre). (a) **Contrazione**
+   dell'EWMA verso la costante, peso fisso; (b) **PCA a k fattori**, con k da una regola fissata prima; (c)
+   **correlazione a blocchi per classe** (una correlazione per coppia di classi del §7). I **regimi** vanno ai round
+   2-3 come rifinitura P4 (troppe scelte da fissare ora).
+2. **Holdout**: **due anni**, l'intero blocco 2024-11-11 / 2026-11-10 (496 sedute; H1 come la volatilita'). Il BUND
+   vi entra in circa meta' delle sedute (sezione precedente).
+3. **DCC a piu' passi**: approssimazione **(2) di Engle-Sheppard, R in avanti** (quella che il testo preferisce, §6 e
+   verifica delle fonti (e)); la formula Q in avanti del §6 e' superata.
+4. **Unita' di conto** (C1, G8): **universo unico**, una serie per modello × orizzonte sull'intera matrice dei 16.
+
+**Proposte di dettaglio, da confermare nella bozza** (Claude, 28/11): contrazione H = 0,5·EWMA + 0,5·costante (peso
+fisso, non stimato); PCA sulla matrice EWMA con k = numero di autovalori della costante (finestra di 500 sedute) sopra
+il bordo di Marchenko-Pastur (1 + √(16/500))², diagonale riportata a 1; blocchi = media delle correlazioni EWMA dentro
+ogni coppia di classi, con la regolarizzazione 0,9·R + 0,1·I se non definita positiva; alfa di famiglia 5%, 4 candidati
+× 2 orizzonti = 8 ipotesi contro l'EWMA (Diebold-Mariano HLN a una coda), Holm: prima soglia 0,625%, fattore MDE 3,339
+(dalla potenza: 0,55 a una seduta e 0,50 a cinque, con due anni).
