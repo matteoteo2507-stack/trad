@@ -139,12 +139,17 @@ contesto.
 riservata al round 2.
 - GARCH: processi e rumore di `neg_garch` e `pos_garch` (IGARCH λ 0,94; GJR del 13/11), σ del rumore dell'SPX500 da
   `esiti/sviluppo.json` (gia' visto).
-- VIX: varianza vera GJR; positivo: VIX simulato = varianza vera del giorno dopo × exp(σ_V ε − σ_V²/2), σ_V = 0,5
-  fissato ora; negativo: VIX simulato = varianza EWMA × lo stesso rumore (il candidato e' strettamente peggiore: trova
+- VIX: varianza vera GJR; positivo: VIX simulato = varianza vera del giorno dopo × exp(σ_V ε − σ_V²/2), **σ_V tarato
+  (28/11, prima del congelamento) perche' il guadagno atteso di V1/V2 sull'EWMA sia l'effetto di riferimento 0,05**, su
+  una simulazione lunga (al posto di σ_V = 0,5 fissato: cosi' il positivo prova la potenza sull'effetto che conta, e un
+  fallimento dice che due anni non bastano a vederlo); serie di 2.000 + 504 giorni (κ del negativo aspetta 1.000 giorni
+  di EWMA); negativo: VIX simulato = varianza EWMA × lo stesso rumore (il candidato e' strettamente peggiore: trova
   guasti, **non** prova il confine del nullo, che prova la dimensione, R11).
 - GEX: processo a due regimi di varianza (rapporto 1,5, persistenza 0,95) con il segno simulato uguale al regime nel
   positivo e indipendente nel negativo.
-- Rapporto effetto/MDE scritto prima delle corse, come il 19/11.
+- Rapporto effetto/MDE scritto prima delle corse, come il 19/11, per VIX e GARCH (`ridisegno.py effetto`, solo
+  simulazioni). Codice: `magazzino/registro/codice/volatilita/ridisegno.py` (bozza del 28/11, commit `8a490b3`).
+- κ_t: almeno **900 coppie valide** su 1.000, altrimenti l'origine esce dal nodo VIX e si conta.
 
 **Controllo positivo sui dati reali** (R10, QUANT_REVIEW_PROTOCOL): l'analogo del §7.6 del 13/11, variante iniettata
 tarata sullo sviluppo SPX500 (`tara_w` di `potenza.py`) con guadagno pari all'MDE ex ante: deve rifiutare nel forward
