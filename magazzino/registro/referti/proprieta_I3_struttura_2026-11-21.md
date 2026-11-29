@@ -1312,3 +1312,22 @@ Test: 99 verdi (18 in `test_passo3.py`).
 - `58be897` **non** e' il congelamento: lo sara' il commit che segue la passata su queste correzioni (voce DECISIONS
   dedicata), poi il commit che aggiunge solo `congelamento.txt`.
 Test: 101 verdi.
+
+## G9 sul codice congelato (29/11): N2 ripetuta PASSA, **N1 RIFIUTA**; positivo non lanciato; 0 trial
+
+Congelamento `f24eb67` (DECISIONS 2026-11-29 (4)), ancora `3180717` (un solo file). Esiti in `esiti/u15/`:
+- **Ripetizione di N2 sui candidati** (seme 20261160, commit `af63c0a`): **PASSA**. Mediane di δ: contrazione −0,007 /
+  −0,011, PCA −0,143 / −0,162, blocchi −0,173 / −0,195, combinazione −0,077 / −0,076 (h1 / h5), soglia −0,5; 0 matrici
+  non valide, 0 scatti del pavimento PCA. La guardia sul gemello sincrono (descrittiva) rifiuta per la contrazione in
+  500/500 repliche e per la combinazione in 434 e 488: atteso, il processo torna verso R̄.
+- **N1** (seme 20261161, commit `788a866`): **RIFIUTA**. Mediane di δ: contrazione **−2,07** / **−1,98**, PCA −0,49 /
+  −0,51, blocchi **−1,09** / **−1,12**, combinazione **−1,32** / **−1,30** (h1 / h5); quantile 95% sotto −0,5 per
+  contrazione, blocchi e combinazione. 0 matrici non valide. **Lettura funzionale**: quando l'EWMA sbaglia la
+  volatilita' giorno per giorno con la dinamica GJR stimata sullo sviluppo, la diagonale del bersaglio Σ si allontana
+  da 1 e la Stein premia le previsioni che contraggono verso la media, per 1-2 errori standard del verdetto, **senza
+  alcuna dinamica di correlazione**. E' il limite dichiarato nel §4, misurato: con il bersaglio Σ un vantaggio dei
+  candidati nell'holdout non si potrebbe distinguere dall'errore di scala dell'EWMA.
+- **Conseguenza scritta prima** (§4 e bozza del passo 3): il bersaglio passa alla correlazione realizzata R_t del §4
+  **solo** se la giustificazione della Stein su R (distorsione di Jensen) si trova sul testo delle fonti prima del G9;
+  altrimenti il passaggio non si fa e si torna al passo 2. La verifica delle fonti del 27/11 (punto (d)) dice che nelle
+  fonti lette la giustificazione **non c'e'**. Il positivo non parte (guardia: richiede N1 PASSA). Nessun trial.

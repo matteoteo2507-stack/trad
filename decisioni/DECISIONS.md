@@ -11,6 +11,18 @@
 
 ---
 
+## 2026-11-29 (5) — I3: G9 sul codice congelato, N2 ripetuta PASSA, **N1 RIFIUTA**; positivo non lanciato; decisione a Matteo; 0 trial
+
+Sul congelamento `f24eb67`: la ripetizione di N2 sui candidati passa (mediane di δ fra −0,20 e −0,01); **N1 rifiuta**
+(mediane fino a −2,07 per la contrazione, −1,32 per la combinazione, −1,09 per i blocchi; PCA −0,49 / −0,51): con la
+volatilita' che l'EWMA sbaglia giorno per giorno, il bersaglio Σ premia le previsioni contratte senza dinamica di
+correlazione. Conseguenza scritta prima (§4): passaggio al bersaglio alternativo (correlazione realizzata) solo con la
+giustificazione della Stein su R trovata sul testo, altrimenti ritorno al passo 2; la verifica delle fonti del 27/11 non
+l'ha trovata. Il positivo non parte. I 4 trial non si scrivono. Dettagli e numeri nel
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione "G9 sul codice congelato".
+
+---
+
 ## 2026-11-29 (4) — I3: **questo commit e' il congelamento** del passo 3 (sostituisce `58be897`); 0 trial
 
 La diciassettesima passata del gatekeeper ha bloccato `58be897` come congelamento (ancora riscrivibile, `motore/core/
