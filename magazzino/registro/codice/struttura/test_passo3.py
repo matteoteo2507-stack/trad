@@ -219,16 +219,20 @@ def test_gjr_non_stazionario_si_ferma(monkeypatch):
         g9.stima_gjr(m)
 
 
-def test_congelamento_richiesto(tmp_path, monkeypatch):
-    monkeypatch.setattr(G, "CONGELAMENTO", tmp_path / "congelamento.txt")
-    with pytest.raises(G.GuardiaFallita):
+def test_congelamento_richiesto(monkeypatch):
+    f = G.QUI / "congelamento_prova.txt"
+    monkeypatch.setattr(G, "CONGELAMENTO", f)
+    with pytest.raises(G.GuardiaFallita):                            # manca il file
         G.controlla_congelamento()
-    (tmp_path / "congelamento.txt").write_text("non-un-hash", encoding="utf-8")
-    with pytest.raises(G.GuardiaFallita):
-        G.controlla_congelamento()
-    (tmp_path / "congelamento.txt").write_text("0" * 40, encoding="utf-8")
-    with pytest.raises(G.GuardiaFallita):                            # commit inesistente: HEAD non ne discende
-        G.controlla_congelamento()
+    try:
+        f.write_text("non-un-hash", encoding="utf-8")
+        with pytest.raises(G.GuardiaFallita):
+            G.controlla_congelamento()
+        f.write_text("0" * 40, encoding="utf-8")
+        with pytest.raises(G.GuardiaFallita):                        # file mai committato: nessuna storia
+            G.controlla_congelamento()
+    finally:
+        f.unlink(missing_ok=True)
 
 
 def test_verdetto_intero_su_dati_sintetici():
@@ -256,3 +260,40 @@ def test_positivo_usa_le_funzioni_del_verdetto():
     src = inspect.getsource(g9.replica_positiva)
     assert "VD.stepm(" in src and "VD.differenziali(" in src and "VD.colonne(" in src
     assert not hasattr(g9, "stepm") and not hasattr(g9, "differenziali")
+
+
+def _git_finto(storia, genitori):
+    def f(*args):
+        if args[0] == "log":
+            return "\n".join(storia)
+        if args[0] == "rev-list":
+            return " ".join([storia[0], *genitori]) if storia else ""
+        if args[0] == "diff":
+            return ""
+        raise AssertionError(args)
+    return f
+
+
+def test_ancora_del_congelamento_immutabile(tmp_path, monkeypatch):
+    """B1 della diciassettesima: un solo commit per congelamento.txt, con genitore uguale all'hash."""
+    c = "a" * 40
+    monkeypatch.setattr(G, "CONGELAMENTO", G.QUI / "congelamento_finto.txt")
+    (G.QUI / "congelamento_finto.txt").write_text(c, encoding="utf-8")
+    try:
+        monkeypatch.setattr(G, "_git", _git_finto(["b" * 40, "d" * 40], [c]))        # riscritto: due commit
+        with pytest.raises(G.GuardiaFallita):
+            G.controlla_congelamento()
+        monkeypatch.setattr(G, "_git", _git_finto(["b" * 40], ["e" * 40]))          # genitore diverso dall'hash
+        with pytest.raises(G.GuardiaFallita):
+            G.controlla_congelamento()
+    finally:
+        (G.QUI / "congelamento_finto.txt").unlink()
+
+
+def test_codice_condiviso_coperto(monkeypatch):
+    """B2 della diciassettesima: il confronto col congelamento include motore/core/verifiche.py."""
+    visti = []
+    monkeypatch.setattr(G, "_git", lambda *a: visti.append(a) or "motore/core/verifiche.py")
+    with pytest.raises(G.GuardiaFallita):
+        G.codice_invariato_da("a" * 40)
+    assert "motore/core/verifiche.py" in visti[0]

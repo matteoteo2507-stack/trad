@@ -1299,3 +1299,16 @@ Codice senza look-ahead e senza canali per i parametri reali; il blocco nasce da
 - **Regola** (debito di protocollo): `codice_invariato_da` e il congelamento legano **tutti** i `*.py` di I3: tutto il
   codice, verdetto compreso, si congela prima del primo G9.
 Test: 99 verdi (18 in `test_passo3.py`).
+
+## Diciassettesima passata del gatekeeper (29/11, candidato al congelamento `58be897`): BLOCCA, correzioni applicate
+
+- **B1, ancora immutabile**: `controlla_congelamento` richiede ora che `congelamento.txt` abbia **un solo commit** nella
+  storia git e che quel commit abbia **come unico genitore** l'hash che contiene (il congelamento e' il commit
+  immediatamente precedente, non si sceglie dopo); test.
+- **B2, codice condiviso**: il confronto col congelamento copre anche `motore/core/verifiche.py` (StepM, SPA, fattore di
+  potenza; `CODICE_CONDIVISO`), l'unico modulo condiviso che I3 importa (non importa altri moduli del repo); test.
+- **Riserva 1**: se un G9 esce GUASTO, RIFIUTA o SOTTO_80, i 4 trial **non** si scrivono nel contatore e, con la
+  conseguenza scritta, I3 si ferma a 0 trial.
+- `58be897` **non** e' il congelamento: lo sara' il commit che segue la passata su queste correzioni (voce DECISIONS
+  dedicata), poi il commit che aggiunge solo `congelamento.txt`.
+Test: 101 verdi.

@@ -213,11 +213,15 @@ def storia_pulita(*esiti: str) -> None:
             raise GuardiaFallita("%s aggiunto %d volte nella storia git" % (e, len(aggiunte)))
 
 
+CODICE_CONDIVISO = ("motore/core/verifiche.py",)   # StepM, SPA e fattore di potenza (B2 della diciassettesima)
+
+
 def codice_invariato_da(commit: str) -> None:
     """Riserva R2 della dodicesima: il codice di I3 non e' cambiato dal commit di un esito precedente (semi, anni
-    simulati, τ, regole), cosi' N2 e la potenza girano con lo stesso codice della verifica."""
+    simulati, τ, regole), cosi' N2 e la potenza girano con lo stesso codice della verifica. Dalla diciassettesima
+    passata copre anche i moduli condivisi che la procedura usa (`CODICE_CONDIVISO`)."""
     rel = QUI.relative_to(ROOT).as_posix()
-    cambiati = _git("diff", "--name-only", commit, "HEAD", "--", "%s/*.py" % rel).split()
+    cambiati = _git("diff", "--name-only", commit, "HEAD", "--", "%s/*.py" % rel, *CODICE_CONDIVISO).split()
     if cambiati:
         raise GuardiaFallita("codice di I3 cambiato dal commit %s: %s" % (commit[:7], cambiati))
 
@@ -228,13 +232,21 @@ CONGELAMENTO = QUI / "congelamento.txt"
 def controlla_congelamento() -> str:
     """Bloccante B1 della sedicesima: G9 e verdetto partono solo dopo il commit di congelamento del passo 3. L'hash sta
     in `congelamento.txt` (non e' un `.py`: si scrive nel commit **successivo** al congelamento, perche' un commit non
-    puo' contenere il proprio hash); HEAD deve discendere da quel commit e nessun `*.py` di I3 dev'essere cambiato da
-    allora. Restituisce l'hash."""
+    puo' contenere il proprio hash); HEAD deve discendere da quel commit e nessun `*.py` di I3 (ne' `CODICE_CONDIVISO`)
+    dev'essere cambiato da allora. L'ancora non si sposta (B1 della diciassettesima): `congelamento.txt` ha **un solo
+    commit** nella sua storia (aggiunto una volta, mai modificato) e quel commit ha **come genitore** l'hash che
+    contiene, cioe' il congelamento e' il commit immediatamente precedente. Restituisce l'hash."""
     if not CONGELAMENTO.exists():
         raise GuardiaFallita("passo 3 non congelato: manca congelamento.txt")
     c = CONGELAMENTO.read_text(encoding="utf-8").strip()
     if len(c) != 40 or any(x not in "0123456789abcdef" for x in c):
         raise GuardiaFallita("congelamento.txt non contiene un hash di commit")
+    storia = _git("log", "--format=%H", "--", CONGELAMENTO.relative_to(ROOT).as_posix()).split()
+    if len(storia) != 1:
+        raise GuardiaFallita("congelamento.txt deve avere un solo commit nella storia git, ne ha %d" % len(storia))
+    genitori = _git("rev-list", "--parents", "-n", "1", storia[0]).split()[1:]
+    if genitori != [c]:
+        raise GuardiaFallita("il commit che aggiunge congelamento.txt non ha come unico genitore il congelamento")
     r = subprocess.run(["git", "merge-base", "--is-ancestor", c, "HEAD"], cwd=ROOT, capture_output=True)
     if r.returncode != 0:
         raise GuardiaFallita("HEAD non discende dal commit di congelamento")
