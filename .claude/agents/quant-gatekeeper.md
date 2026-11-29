@@ -575,12 +575,21 @@ in R o con un "rende di piu'", e' una **strategia**: la testano i soci, e la seg
    dato; se l'altra famiglia e' in ridisegno su dati futuri, dalla sua pre-registrazione nessun risultato per modello
    (diagnostiche dell'ingresso fisso) sui dati del suo test, quelle gia' calcolate su dati precedenti dichiarate alla
    pre-registrazione del ridisegno, e un risultato riportato lo stesso fa uscire le coppie toccate dal test del
-   ridisegno; blocchi sigillati dichiarati prima di leggerli.
+   ridisegno; blocchi sigillati dichiarati prima di leggerli;
+10. **cambi elencati con una condizione** (P6 punto 5, dal 29/11): ogni cambio elencato come condizionato a un'uscita
+   del G9 o del test, la cui condizione si puo' verificare senza perdite ne' differenziali (testo delle fonti, conteggi),
+   ha la condizione **gia' verificata** e l'esito scritto nel testo da congelare; se non e' soddisfatta il cambio e' tolto
+   dalla lista. Una condizione aperta al congelamento = bloccante. Controlla anche che le **conseguenze scritte** di ogni
+   uscita siano le stesse in tutti i testi che le riportano (referto del passo 2, bozza, riserve delle passate): una
+   divergenza = bloccante, decide Matteo prima del congelamento (I3: §4 "torna al passo 2" contro bozza "si ferma a 0
+   trial", passata per sei revisioni).
 
 **A G2 (prima del verdetto):**
 - la perdita, la finestra, la distribuzione e il punto di divisione sono quelli dichiarati (H5, C3)? Ogni scelta
   diversa va nella tabella delle deviazioni (P5);
 - le varianti nate dopo un esito sono marcate esplorative e contate (P1-P2), mai usate per il verdetto;
+- la voce di DECISIONS che applica una conseguenza scritta prima cita **tutti** i testi che la riportano; se divergono,
+  la voce lo segnala e la scelta passa a Matteo (dal 29/11, DECISIONS 2026-11-29 (8));
 - il verdetto riporta l'MDE accanto a un mancato rifiuto, e solo le probabilita' **filtrate** per i modelli a regimi
   (S5, filtraggio contro lisciamento: [04 §1](../../magazzino/fondamenti_tecnici/04_quant_metodologia/principles.md)).
 

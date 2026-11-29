@@ -6,8 +6,25 @@
 > aggiorna questo file con una nuova voce (non si riscrive la storia).
 >
 > Formato: ogni voce = *data · decisione · razionale · link*. Ordine: dal più recente.
+> Una voce che **applica una conseguenza scritta prima** cita tutti i testi che la riportano; se divergono, lo dice e
+> la scelta passa a Matteo, senza sceglierne uno in silenzio (dal 2026-11-29 (8)).
 > Questo file rispecchia nel repo le decisioni che vivono anche nella memoria di lavoro
 > (`memoria/trad/`, nell'hub), così sono visibili sfogliando il workspace e su GitHub.
+
+---
+
+## 2026-11-29 (8) — Metodo: due regole dal debito di protocollo di I3 (Matteo approva); 0 trial
+
+Matteo approva le due proposte del gatekeeper della voce (7):
+1. **Cambi elencati con una condizione verificabile prima del test**: la condizione si verifica prima del commit di
+   congelamento e l'esito si scrive nel testo congelato; se manca, il cambio si toglie dalla lista prima della corsa.
+   Nuovo punto (5) di P6 in [STRATEGY_LIFECYCLE §8ter](../motore/metodo/STRATEGY_LIFECYCLE.md); punto 10 della
+   Checklist 10 del gatekeeper (bloccante a G1), che controlla anche che le conseguenze scritte siano le stesse in
+   tutti i testi.
+2. **Conseguenze scritte in piu' testi**: la voce di DECISIONS che le applica li cita tutti; una divergenza si segnala e
+   decide Matteo. Riga nel formato in testa a questo file; controllo a G2 nella Checklist 10.
+Valgono per tutte le famiglie, compreso un eventuale ridisegno di `volatilita` e una riapertura di `struttura`. Mappa:
+[01-ciclo-di-vita-e-gate](mappa/01-ciclo-di-vita-e-gate.md), voce in `mappa/_modifiche.md` (da_rivedere).
 
 ---
 

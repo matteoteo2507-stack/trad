@@ -690,6 +690,13 @@ Chi legge un blocco sigillato di B lo dichiara prima di leggerlo.
   prima volta** dopo quell'uscita, salvo quelle che il referto del passo 2 rinvia in modo esplicito a dopo un'uscita
   dichiarata (per I3: le scelte del passo 3 dopo la sola dispersione HAC).
   (4) Dopo l'apertura dell'holdout: nessuna scelta (H5).
+  (5) **Cambi elencati con una condizione verificabile prima del test** (Matteo, 29/11; DECISIONS 2026-11-29 (8)):
+  se un cambio elencato al punto 3 dipende da una condizione che si puo' controllare senza perdite ne' differenziali
+  (per esempio una giustificazione da trovare sul testo delle fonti), la condizione si verifica **prima del commit di
+  congelamento** e l'esito si scrive nel testo congelato. Se non e' soddisfatta, il cambio si toglie dalla lista prima
+  della corsa (costo del punto 1 o 2), e il testo congelato dice cosa succede al suo posto. Un cambio con la condizione
+  non verificata non si congela. *(Origine: I3, dove la fonte per il bersaglio alternativo mancava gia' il 27/11 e il
+  cambio e' rimasto in lista fino al G9; DECISIONS 2026-11-29 (7).)*
   **Regole di protezione** (holdout, sigilli, dati futuri, decorrenze, budget, e le **guardie che nascondono un
   risultato**, come "non stampare media e segno" o "non riportare la diagonale") e **verdetti** non sono scelte:
   cambiano solo con il §7 o con una decisione di metodo di Matteo che dichiari cosa ha visto. *(Testo precisato il

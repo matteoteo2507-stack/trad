@@ -158,6 +158,12 @@ righe 3-8). Il documento nasce il **04/08/2026**, dopo mesi in cui il loop girav
     volta dopo un'uscita, salvo quelle rinviate in modo esplicito dal referto del passo 2. Regole di protezione (anche
     le guardie che nascondono un risultato) e verdetti non sono scelte. *Come si rompe*: se un cambio dopo le perdite viene scritto come "deviazione", il verdetto resta
     confermativo senza esserlo; il gatekeeper lo controlla con la tabella delle deviazioni.
+    *Punto 5* (29/11, DECISIONS 2026-11-29 (8)): un cambio previsto "solo se" una condizione controllabile senza
+    perdite (una fonte, un conteggio) si verifica **prima** del congelamento; se la condizione manca, il cambio esce
+    dalla lista e il testo congelato dice cosa succede al suo posto. *Perche'*: in I3 la fonte mancava gia' il 27/11, il
+    cambio e' rimasto in lista e dopo N1 due testi dicevano cose diverse (torna al passo 2 / si ferma). *Come si rompe*:
+    una conseguenza scritta in piu' testi che diverge; il gatekeeper lo blocca a G1 (Checklist 10 punto 10) e a G2
+    controlla che la voce di DECISIONS citi tutti i testi.
   - *Codice congelato di un ridisegno* (primo caso: `volatilita`, round 1, 28/11;
     `magazzino/registro/codice/volatilita/ridisegno.py`). Cosa fa: porta un test forward dai dati di sviluppo al
     verdetto in sette comandi a ordine obbligato (dispersione → dimensione → iniettata → processo → effetto → g9 →
