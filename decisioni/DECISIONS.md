@@ -11,6 +11,17 @@
 
 ---
 
+## 2026-11-29 (4) — I3: **questo commit e' il congelamento** del passo 3 (sostituisce `58be897`); 0 trial
+
+La diciassettesima passata del gatekeeper ha bloccato `58be897` come congelamento (ancora riscrivibile, `motore/core/
+verifiche.py` non coperto); corretto in `1f44fb1`, diciottesima passata PASSA CON RISERVE. **Questo commit e' il commit
+di congelamento** del codice di I3: i `*.py` di I3 e `motore/core/verifiche.py` sono identici a `1f44fb1`; l'approvazione
+di Matteo della voce 2026-11-29 (3) vale per questo commit. Il commit successivo aggiunge **solo**
+`magazzino/registro/codice/struttura/congelamento.txt` con l'hash di questo commit (genitore = questo commit), poi parte
+`g9.py n2`. Scansione dei diff per il repo pubblico fatta prima di questo commit: dopo non si riscrive piu' la storia.
+
+---
+
 ## 2026-11-29 (3) — I3: pre-registrazione del passo 3 **approvata da Matteo**; commit di congelamento; 0 trial
 
 Matteo approva la pre-registrazione del passo 3 cosi' com'e' nel
