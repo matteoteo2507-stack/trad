@@ -454,7 +454,7 @@
         "dipendenza_rendimenti"
       ],
       "binario": "strumenti",
-      "stato": "BOZZA",
+      "stato": "APPROVATA",
       "alfa_famiglia": 0.05,
       "sottofamiglie": [
         {
@@ -480,7 +480,7 @@
         "DECISIONS.md#2026-11-28 (4)",
         "DECISIONS.md#2026-11-28 (5)"
       ],
-      "note": "Passo 3 in bozza (28/11). Ingresso fisso EWMA 0,94 dalla famiglia volatilita' (referto sez.4; nessuna grandezza condivisa, quindi nessuna parentela nel contatore). Holdout effettivo atteso sui 15: origini h1 479, h5 450 (esiti/origini_blocco.json, i 16 meno il BUND; da riconfermare col controllo di struttura u15); 0 trial fino al congelamento."
+      "note": "Pre-registrazione del passo 3 APPROVATA da Matteo il 29/11 (DECISIONS 2026-11-29 (3)); commit di congelamento del codice; G9 e verdetto dopo congelamento.txt. Ingresso fisso EWMA 0,94 dalla famiglia volatilita' (referto sez.4; nessuna grandezza condivisa, quindi nessuna parentela nel contatore). Holdout effettivo atteso sui 15: origini h1 479, h5 450 (esiti/origini_blocco.json, i 16 meno il BUND; da riconfermare col controllo di struttura u15); 0 trial fino al congelamento."
     }
   ],
   "_nota_cutoff": "Contaminazione da knowledge cutoff (debito E4). Un'ipotesi PROPOSTA da un LLM su dati precedenti al cutoff non e' una predizione indipendente: puo' essere memoria. Il campo `provenienza_ipotesi` la dichiara. Valori: umana_esterna (fonte datata e citabile) | utente | letteratura | llm | non_dichiarata. `finestra_dati_fine` dice se il test cade prima del cutoff. Evidenza esterna: Profit Mirage, arXiv 2510.07920.",

@@ -11,6 +11,21 @@
 
 ---
 
+## 2026-11-29 (3) — I3: pre-registrazione del passo 3 **approvata da Matteo**; commit di congelamento; 0 trial
+
+Matteo approva la pre-registrazione del passo 3 cosi' com'e' nel
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md) (sezioni dalla "Bozza del passo 3" alla
+"Sedicesima passata"): universo di 15, quattro candidati (contrazione, PCA, blocchi, combinazione), StepM studentizzato su
+8 colonne, holdout 2024-11-11 / 2026-11-10 aperto **una volta dopo il round 1**, G9 in ordine (ripetizione di N2, N1,
+positivo DCC con soglia 80%) con le conseguenze scritte, verdetto in `verdetto.py`. **Questo commit e' il commit di
+congelamento** del codice di I3 (identico, nei `*.py`, a `ddbed84`): il suo hash si scrive in
+`magazzino/registro/codice/struttura/congelamento.txt` nel commit successivo, dopo la passata del gatekeeper, e solo
+allora parte `g9.py n2`. Da qui ogni cambio di scelta segue P5/P6 e nessun `*.py` di I3 cambia prima del verdetto (la
+guardia lo impedisce). Contatore: `struttura` APPROVATA, 0 trial; i 4 trial e la data d'apertura si scrivono prima del
+verdetto.
+
+---
+
 ## 2026-11-29 (2) — `volatilita` **ferma**: nessun nuovo ridisegno per ora; ai soci resta il pacchetto `volatilita_ewma` v1; 0 trial
 
 Decisione di Matteo dopo l'uscita dei due nodi (voce sotto): la famiglia resta **ferma** com'e' (stato APPROVATA della
