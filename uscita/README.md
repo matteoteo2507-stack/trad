@@ -37,7 +37,7 @@ pubblico).
 
 | Strumento | Versione | Data | Tipo | A chi (ruolo) | Ritorno | Commit (alla cancellazione) |
 |---|---|---|---|---|---|---|
-| [`volatilita_ewma`](volatilita_ewma/v1/report.md) | v1 | 2026-11-20 | prima consegna (0 trial) | tutti i soci | nessuno | in uso |
+| [`volatilita_ewma`](volatilita_ewma/v1/report.md) | v1 | 2026-11-20 | prima consegna (0 trial); [nota del 29/11](volatilita_ewma/v1/nota_2026-11-29.md) su VIX e GARCH (0 trial) | tutti i soci | nessuno | in uso |
 
 **Regola sui dati futuri della volatilita'** ([report v1](volatilita_ewma/v1/report.md), punto 2): **non attiva**.
 Parte il giorno della pre-registrazione del ridisegno della famiglia, che si scrive qui.

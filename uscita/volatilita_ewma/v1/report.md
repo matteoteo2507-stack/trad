@@ -14,6 +14,9 @@ azionari, un GJR-GARCH. **Nessuna delle due ha una proprieta' dimostrata fuori c
 avuto la potenza per dirlo (punto 1). L'EWMA esce perche' e' lo standard, e nei nostri dati nulla di piu' complesso
 si e' dimostrato migliore. Nessuna promessa di profitto (punto 3).
 
+**Nota del 29/11/2026**: VIX e GARCH contro l'EWMA, cosa sappiamo e cosa no: [nota_2026-11-29.md](nota_2026-11-29.md)
+(nessun codice cambiato).
+
 ---
 
 ## 1. Lo strumento e la proprieta' misurata
