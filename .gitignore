@@ -121,3 +121,6 @@ magazzino/registro/codice/forexgump/signals.csv
 
 # Configurazione del guardiano Telegram (token e chat): MAI su git
 esercizio/motore_profitto/guardiano_telegram/config.json
+
+# Paper accademici protetti da copyright (repo pubblico): nel repo locale, mai su GitHub (Matteo, 29/11/2026)
+magazzino/fonti/sorgenti/paper_valutazione_correlazioni_2026-11-29/

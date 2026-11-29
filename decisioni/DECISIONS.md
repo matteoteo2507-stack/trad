@@ -11,6 +11,20 @@
 
 ---
 
+## 2026-11-29 (6) — I3: seconda verifica delle fonti, **nessuna giustificazione** della Stein sulla correlazione realizzata; il bersaglio R non entra; 0 trial
+
+Sei paper letti per intero ([referto delle fonti](../magazzino/registro/referti/paper_valutazione_correlazioni_2026-11-29.md),
+PDF fuori da git per copyright, regola nuova in `.gitignore`); cinque non accessibili. Nessuno giustifica una perdita
+robusta contro una correlazione realizzata (Patton-Sheppard nota 9: "is not generally unbiased"; Buccheri-Reno'-Vocalelli
+Remark 3: con un solo proxy distorto il DM "cannot be performed"). La condizione del cambio elencato al §4 non e'
+soddisfatta: il bersaglio R non entra, il positivo non parte, i 4 trial non si scrivono, holdout chiuso e mai usato.
+**Divergenza segnalata**: il §4 (21/11) dice "si torna al passo 2", la bozza del passo 3 approvata il 29/11 dice "I3 si
+ferma a 0 trial"; per P6 del §8ter punto 3 ogni bersaglio o perdita nuovi sarebbero ora esplorativi. Lettura al
+gatekeeper, scelta a Matteo. Dettagli nel
+[referto di I3](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione "Seconda verifica delle fonti".
+
+---
+
 ## 2026-11-29 (5) — I3: G9 sul codice congelato, N2 ripetuta PASSA, **N1 RIFIUTA**; positivo non lanciato; decisione a Matteo; 0 trial
 
 Sul congelamento `f24eb67`: la ripetizione di N2 sui candidati passa (mediane di δ fra −0,20 e −0,01); **N1 rifiuta**

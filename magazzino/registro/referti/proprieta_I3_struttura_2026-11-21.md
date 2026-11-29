@@ -1331,3 +1331,29 @@ Congelamento `f24eb67` (DECISIONS 2026-11-29 (4)), ancora `3180717` (un solo fil
   **solo** se la giustificazione della Stein su R (distorsione di Jensen) si trova sul testo delle fonti prima del G9;
   altrimenti il passaggio non si fa e si torna al passo 2. La verifica delle fonti del 27/11 (punto (d)) dice che nelle
   fonti lette la giustificazione **non c'e'**. Il positivo non parte (guardia: richiede N1 PASSA). Nessun trial.
+
+## Seconda verifica delle fonti dopo N1 (29/11): la giustificazione della Stein su R **non c'e'**; 0 trial
+
+Matteo ha portato 6 paper (Buccheri-Reno'-Vocalelli, Patton 2006, Patton-Sheppard 2007, Hansen-Lunde 2004,
+Engle-Colacito 2006, Fleming-Kirby-Ostdiek 2000), letti per intero; i passi alla lettera sono nel
+[referto delle fonti](paper_valutazione_correlazioni_2026-11-29.md) (PDF fuori da git). Non accessibili:
+Laurent-Rombouts-Violante nella versione pubblicata, Engle-Kelly, Golosnoy et al., Hansen-Lunde-Voev, Pan.
+- **Nessuna fonte giustifica una perdita robusta (Stein o altra) contro una correlazione realizzata.** Patton-Sheppard,
+  nota 9 (p. 7 della versione 2007): la correlazione realizzata "is not generally unbiased"; la loro eq. (21) divide per
+  le volatilita' **previste** ("a compromise"), non distorta solo se quelle sono giuste: la stessa costruzione del
+  nostro Σ, con la condizione che N1 ha mostrato violata.
+- Buccheri-Reno'-Vocalelli, Remark 3: con un solo proxy distorto il test di Diebold-Mariano "cannot be performed"; il
+  rimedio chiede almeno due proxy e una stima della distorsione di ciascuno, ed e' scalare.
+- Engle-Colacito (varianza del portafoglio): il Teorema 1 confronta una previsione con la covarianza **vera**, non due
+  previsioni sbagliate fra loro; le simulazioni "solo correlazioni" tengono le varianze ai valori veri; adottarla ora
+  sarebbe un cambio di perdita dopo un esito (§5, G2).
+- La ricerca della sessione (rapporto fuori dal repo, stesso esito): la Stein su R ordina rispetto a E_{t-1}[R_t], non
+  alla correlazione vera; e' una deduzione nostra, non un testo.
+
+**Conseguenza.** La condizione del cambio elencato (§4) non e' soddisfatta: il bersaglio R **non entra**, il G9 non si
+rifa', il positivo non parte, i 4 trial non si scrivono, l'holdout resta chiuso e mai usato. **Due testi approvati
+divergono** su cosa succede dopo, e si segnala senza mediare: il §4 (21/11) dice "si torna al passo 2"; la bozza del
+passo 3 (28/11, approvata il 29/11 e congelata) dice per N1 "altrimenti I3 si ferma a 0 trial". Per P6 del §8ter
+punto 3 (dopo simulazioni calibrate sui dati reali sono ammessi solo i cambi elencati prima) un bersaglio o una
+perdita nuovi scelti ora sarebbero una variante contata ed esplorativa, senza verdetto ne' holdout. La lettura e le
+strade vanno al gatekeeper e poi a Matteo.
