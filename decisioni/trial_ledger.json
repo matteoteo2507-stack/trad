@@ -454,7 +454,7 @@
         "dipendenza_rendimenti"
       ],
       "binario": "strumenti",
-      "stato": "APPROVATA",
+      "stato": "CLOSED",
       "alfa_famiglia": 0.05,
       "sottofamiglie": [
         {
@@ -474,13 +474,20 @@
       "provenienza_ipotesi": "llm",
       "finestra_dati_fine": "2026-11-10",
       "nota_provenienza": "Candidati, universo e misura proposti da Claude (Checklist 5, contaminazione dichiarata nel referto sez.8); holdout 2024-11 -> 2026-11, in parte oltre il cutoff.",
-      "verdetto": "",
+      "verdetto": "CLOSED prima del test (29/11, Matteo): misura non idonea (G9, N1 RIFIUTA: il bersaglio Sigma non separa la dinamica di correlazione dall'errore di scala dell'EWMA), cambio elencato (bersaglio R) non disponibile perche' la giustificazione non c'e' nelle fonti. Proprieta' NON misurata: ne' NON DIMOSTRATO ne' refutata. 0 trial, holdout mai usato.",
       "fonti": [
         "magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md",
         "DECISIONS.md#2026-11-28 (4)",
-        "DECISIONS.md#2026-11-28 (5)"
+        "DECISIONS.md#2026-11-28 (5)",
+        "DECISIONS.md#2026-11-29 (3)",
+        "DECISIONS.md#2026-11-29 (5)",
+        "DECISIONS.md#2026-11-29 (6)",
+        "DECISIONS.md#2026-11-29 (7)",
+        "magazzino/registro/referti/paper_valutazione_correlazioni_2026-11-29.md"
       ],
-      "note": "Pre-registrazione del passo 3 APPROVATA da Matteo il 29/11 (DECISIONS 2026-11-29 (3)); commit di congelamento del codice; G9 e verdetto dopo congelamento.txt. Ingresso fisso EWMA 0,94 dalla famiglia volatilita' (referto sez.4; nessuna grandezza condivisa, quindi nessuna parentela nel contatore). Holdout effettivo atteso sui 15: origini h1 479, h5 450 (esiti/origini_blocco.json, i 16 meno il BUND; da riconfermare col controllo di struttura u15); 0 trial fino al congelamento."
+      "note": "Pre-registrazione del passo 3 approvata da Matteo il 29/11 (DECISIONS 2026-11-29 (3)), congelata in f24eb67. G9: ripetizione di N2 PASSA, N1 RIFIUTA (esiti/u15/g9_n1.json), positivo mai lanciato; giustificazione della Stein su R non trovata (DECISIONS 2026-11-29 (6)): CLOSED a 0 trial (DECISIONS 2026-11-29 (7)). I 4 trial del round 1 non scritti. Blocco 2024-11-11 -> 2026-11-10 mai usato per perdite e non usabile per disegni scelti dopo N1. Riapertura solo (a) con una fonte sul testo o (b) con un disegno nuovo su dati forward, G9 rifatto e potenza prima di raccogliere (condizioni nella voce (7)). Ingresso fisso EWMA 0,94 dalla famiglia volatilita' (nessuna grandezza condivisa, nessuna parentela).",
+      "motivo_chiusura": "criterio",
+      "fonte_motivo": "DECISIONS 2026-11-29 (7)"
     }
   ],
   "_nota_cutoff": "Contaminazione da knowledge cutoff (debito E4). Un'ipotesi PROPOSTA da un LLM su dati precedenti al cutoff non e' una predizione indipendente: puo' essere memoria. Il campo `provenienza_ipotesi` la dichiara. Valori: umana_esterna (fonte datata e citabile) | utente | letteratura | llm | non_dichiarata. `finestra_dati_fine` dice se il test cade prima del cutoff. Evidenza esterna: Profit Mirage, arXiv 2510.07920.",

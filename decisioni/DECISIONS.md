@@ -11,6 +11,47 @@
 
 ---
 
+## 2026-11-29 (7) — I3 `struttura`: **CLOSED prima del test**, motivo `criterio` (Matteo); 0 trial; holdout mai usato
+
+**Divergenza della voce (6)**: prevale la bozza del passo 3 approvata nella voce (3) ("altrimenti I3 si ferma a 0
+trial"), per tre ragioni: e' piu' recente del §4; e' il testo a cui lo statuto del passo 2 rinviava le conseguenze di
+tutte le uscite del G9; e' stata scritta dopo la verifica delle fonti del 27/11. La riserva 1 della diciassettesima
+passata, nel testo congelato, la ripete. La voce (5) citava solo il §4 ("ritorno al passo 2") ed e' superata da questa.
+
+**Esito**: N1 in RIFIUTA (`esiti/u15/g9_n1.json`, commit `788a866`: mediane di δ fino a −2,07 contro soglia −0,5) e
+giustificazione della Stein su R non trovata nelle fonti (voce (6)): **I3 si ferma a 0 trial** e la famiglia si chiude.
+**Non e' un NON DIMOSTRATO ne' una refutazione**: nessuna perdita dei candidati e' stata calcolata, la proprieta' non e'
+stata misurata. Il G9 ha mostrato che il bersaglio Σ (rendimenti standardizzati con l'EWMA) non separa la dinamica di
+correlazione dall'errore di scala dell'EWMA: senza N1, nell'holdout la contrazione avrebbe battuto l'EWMA per circa 2
+errori standard **senza dinamica**. Il G9 ha fermato un falso positivo prima che costasse un trial.
+
+**Contatore**: `struttura` CLOSED, `motivo_chiusura: criterio`; trial 0, round 0, i 4 trial del round 1 non si scrivono,
+`holdout_aperto` null. Il blocco 2024-11-11 → 2026-11-10 non e' stato usato per perdite e **non si usa per nessun disegno
+scelto dopo N1** (P6 del §8ter punto 3, P3; come la volatilita'). Nessuna variante esplorativa sui dati gia' visti. Per
+"stessa grandezza = stessa famiglia" ogni lavoro futuro sulla previsione della dipendenza fra rendimenti e' una
+riapertura di `struttura`, non una famiglia nuova.
+
+**Riapertura** (§7 e §7a: stessa famiglia, pre-registrazione nuova, un round), solo in uno di due casi, scritti ora:
+(a) una fonte pubblicata, letta sul testo con la pagina, che giustifichi una perdita robusta contro una correlazione
+realizzata o contro una covarianza standardizzata con volatilita' previste sbagliate (anche uno dei cinque paper non
+accessibili); trovata ora **non** riattiva il cambio elencato del §4, che scadeva "prima del G9";
+(b) un bersaglio e una perdita dichiarati prima di dati **forward** successivi alla pre-registrazione, con G9 rifatto per
+intero (compreso un N1 sul bersaglio nuovo) e potenza misurata prima di raccogliere (dispersione sullo sviluppo e
+rapporto effetto/MDE del controllo positivo, che non e' mai partito, con una regola d'uscita del tipo D12 della
+volatilita'); circa 2 anni di forward per circa 450 origini h5. Candidato piu' pulito, lettura in quarantena: la
+correlazione realizzata dichiarando come bersaglio la sua attesa E[R_t] a 30 minuti (la Stein ordina rispetto a quella).
+In nessun caso si conferma sul blocco o sullo sviluppo.
+
+**Debito di protocollo** (proposte del gatekeeper, **da confermare da Matteo**, non ancora in vigore): (1) un cambio
+elencato con una condizione verificabile prima del test va verificato e registrato nel testo congelato; se non e'
+disponibile si toglie dalla lista prima della corsa (qui bastava una deviazione a costo P6 punto 2 il 27/11, quando la
+verifica delle fonti non l'aveva trovata: la divergenza e' passata da sei passate senza segnalazione); (2) quando una
+conseguenza scritta compare in piu' testi, la voce di DECISIONS li cita tutti. Gatekeeper: BLOCCA solo le strade
+confermative su dati gia' visti e la riattivazione del §4 con fonti trovate dopo; la chiusura non ha bloccanti. Dettagli
+nel [referto di I3](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione "Chiusura".
+
+---
+
 ## 2026-11-29 (6) — I3: seconda verifica delle fonti, **nessuna giustificazione** della Stein sulla correlazione realizzata; il bersaglio R non entra; 0 trial
 
 Sei paper letti per intero ([referto delle fonti](../magazzino/registro/referti/paper_valutazione_correlazioni_2026-11-29.md),

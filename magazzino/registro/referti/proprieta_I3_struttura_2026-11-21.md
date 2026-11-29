@@ -1357,3 +1357,23 @@ passo 3 (28/11, approvata il 29/11 e congelata) dice per N1 "altrimenti I3 si fe
 punto 3 (dopo simulazioni calibrate sui dati reali sono ammessi solo i cambi elencati prima) un bersaglio o una
 perdita nuovi scelti ora sarebbero una variante contata ed esplorativa, senza verdetto ne' holdout. La lettura e le
 strade vanno al gatekeeper e poi a Matteo.
+
+## Chiusura (29/11): I3 **CLOSED prima del test**, motivo `criterio`; 0 trial; holdout mai usato
+
+Lettura del gatekeeper (diciannovesima passata, sulla divergenza segnalata sopra) e scelta di Matteo: prevale la bozza
+del passo 3 ("altrimenti I3 si ferma a 0 trial"), piu' recente del §4 e testo a cui lo statuto del passo 2 rinviava le
+conseguenze del G9. Le due letture convergevano comunque: dopo N1, tarato sui rendimenti reali di sviluppo, P6 del §8ter
+punto 3 ammette solo il cambio elencato (bersaglio R, con la condizione scaduta "prima del G9"); ogni altro bersaglio o
+perdita sui dati gia' visti sarebbe una variante contata ed esplorativa, senza verdetto ne' holdout.
+- **Cosa si sa**: il bersaglio Σ, con l'EWMA come ingresso fisso, premia le previsioni contratte quando l'EWMA sbaglia la
+  scala giorno per giorno (N1: mediane di δ fino a −2,07). **Cosa non si sa**: se una previsione di correlazione batte
+  l'EWMA. La proprieta' non e' stata misurata: non e' un NON DIMOSTRATO.
+- **Strade scartate e perche'**: varianza del portafoglio alla Engle-Colacito (cambio di perdita dopo un esito, G2; i
+  pesi H = D·C·D riportano l'errore di scala dell'EWMA); attesa dei paper mancanti (una fonte trovata dopo il G9 vale
+  solo per la riapertura (a)); stato "ferma" (la pre-registrazione non puo' andare avanti per nessuna strada: le guardie
+  bloccano positivo e verdetto).
+- **Riapertura**: condizioni (a) e (b) in DECISIONS 2026-11-29 (7). Il codice congelato resta come riferimento per un
+  eventuale disegno forward (generatore, N2, guardie di congelamento, StepM condiviso).
+- **Riserve del gatekeeper**: il positivo DCC non e' mai partito, quindi non si sa se anche un disegno ripulito vedrebbe
+  un effetto realistico: nessun forward si raccoglie prima di saperlo; sotto CLOSED la riapertura (b) vale perche'
+  scritta ora.
