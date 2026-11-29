@@ -11,6 +11,17 @@
 
 ---
 
+## 2026-11-29 (2) — `volatilita` **ferma**: nessun nuovo ridisegno per ora; ai soci resta il pacchetto `volatilita_ewma` v1; 0 trial
+
+Decisione di Matteo dopo l'uscita dei due nodi (voce sotto): la famiglia resta **ferma** com'e' (stato APPROVATA della
+pre-registrazione del 13/11 invariato, holdout sigillato senza uso, 128 trial, round 0 del ridisegno, quote VIX 1,25%,
+GARCH 2,5% e GEX 1,25% riservate). Oggi non si possono confrontare gli strumenti: con la dispersione reale due anni di
+forward non vedono 0,05 di QLIKE. Si riapre solo con una voce nuova di Matteo, e ogni scelta che cambi effetto di
+riferimento, lunghezza o disegno e' presa **dopo** la dispersione (P6). Ai soci resta il pacchetto `volatilita_ewma` v1
+(20/11); la regola dei dati futuri per i soci non e' mai partita (pre-registrazione del ridisegno non approvata).
+
+---
+
 ## 2026-11-29 — Ridisegno di `volatilita`, round 1: la dispersione fa **uscire i due nodi per potenza** (D12) prima del forward; catena fermata; 2 trial, famiglia 128
 
 Primo comando del codice congelato (`ridisegno.py dispersione`, commit `212836a`; esito
