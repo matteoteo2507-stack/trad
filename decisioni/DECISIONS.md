@@ -11,6 +11,26 @@
 
 ---
 
+## 2026-11-29 — Ridisegno di `volatilita`, round 1: la dispersione fa **uscire i due nodi per potenza** (D12) prima del forward; catena fermata; 2 trial, famiglia 128
+
+Primo comando del codice congelato (`ridisegno.py dispersione`, commit `212836a`; esito
+`magazzino/registro/codice/volatilita/esiti/ridisegno_dispersione.json`, committato in `16f0bba`, misurato il 29/11
+sullo sviluppo SPX500, holdout chiuso). sd HAC massima del differenziale QLIKE contro l'EWMA: **VIX 1,000**
+(1.479 origini), **GARCH 0,880** (1.480 origini). MDE ex ante a una coda alla quota del nodo su 504 origini: **VIX 0,137**,
+**GARCH 0,110**, entrambi sopra l'effetto di riferimento **0,05**. Per la regola **D12** (DECISIONS 2026-11-28 (5),
+scritta prima della dispersione) **escono tutti e due i nodi** prima del forward: due anni non bastano a vedere un
+guadagno di 0,05 (ne servirebbero circa 3.800 origini per il VIX e 2.400 per il GARCH, 15 e 10 anni di borsa). Lettura:
+**non dimostrabile in due anni**, non "refutato"; nessuna perdita, media o segno dei differenziali e' uscita.
+
+Matteo sceglie di **fermare la catena**: dimensione, iniettata, processo, effetto e g9 non si lanciano (non possono
+cambiare l'esito: `nodi_attivi` toglie comunque i due nodi). Il round 1 non ha nodi attivi; la pre-registrazione del
+ridisegno non e' stata approvata, quindi `round_rifinitura` resta 0 e nessun forward parte. Contatore: i **2 trial**
+del VIX restano spesi (V1 e V2 calcolati), famiglia **128**; quote VIX 1,25% e GARCH 2,5% riservate, GEX 1,25% gia'
+riservata. Il futuro della famiglia (un altro ridisegno, un altro effetto di riferimento o un'altra lunghezza sono
+scelte nuove dopo la dispersione, P6) lo decide Matteo in una voce nuova.
+
+---
+
 ## 2026-11-28 (9) — Ridisegno di `volatilita`: **commit di congelamento** di `ridisegno.py`; D16 e D17; diff ammesso dopo; 2 trial (VIX) registrati prima del primo calcolo
 
 Il codice del round 1 (VIX e GARCH su SPX500 a h = 1) e' congelato dopo la quarta revisione del gatekeeper (BLOCCA: due

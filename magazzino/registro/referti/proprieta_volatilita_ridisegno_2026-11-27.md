@@ -8,7 +8,7 @@ stato: quarantena
 # Ridisegno di `volatilita` — passo 2, punto di partenza
 
 Passo 2 della procedura del [LIFECYCLE §8ter](../../../motore/metodo/STRATEGY_LIFECYCLE.md), dopo il
-[passo 1](grandezze_volatilita_ridisegno_2026-11-24.md) (DECISIONS 2026-11-24 (7)). **Stato: codice congelato il 28/11 (DECISIONS 2026-11-28 (9)); prossimi i comandi sui dati, in ordine. In origine: le sette decisioni della tabella sotto sono prese il 27/11, tutte
+[passo 1](grandezze_volatilita_ridisegno_2026-11-24.md) (DECISIONS 2026-11-24 (7)). **Stato: round 1 chiuso prima del forward il 29/11 (D12: i due nodi escono per potenza, DECISIONS 2026-11-29); codice congelato il 28/11. In origine: le sette decisioni della tabella sotto sono prese il 27/11, tutte
 sull'opzione piu' sicura ([DECISIONS 2026-11-27 (2)](../../../decisioni/DECISIONS.md)), con GEX a scadenza
 2027-01-31; restano le scelte tecniche.** Qui c'e' l'esito della consultazione di metodo chiesta da Matteo al gatekeeper il 27/11 (sola lettura, 0
 trial), per non perderlo fra una sessione e l'altra; il referto vero del passo 2 si scrive sopra questo, con le
@@ -383,6 +383,23 @@ hash del congelamento anche in DECISIONS (un ri-congelamento su un commit cambia
 in DECISIONS il giorno stesso (la data del commit si puo' falsificare), esiti committati prima del comando dopo; un
 `ridisegno.py` cancellato ferma la verifica con un errore di git invece che con la guardia (direzione sicura).
 **Codice congelato il 28/11** (DECISIONS 2026-11-28 (9)).
+
+## Dispersione (29/11): i due nodi escono per potenza (D12)
+
+Primo comando del codice congelato, `ridisegno.py dispersione` (commit `212836a`; esito
+`esiti/ridisegno_dispersione.json`, committato in `16f0bba`, sviluppo SPX500, holdout chiuso):
+
+| nodo | origini | sd HAC massima | MDE ex ante (504 origini, una coda, quota del nodo) |
+|---|---|---|---|
+| VIX (1,25%) | 1.479 | 1,000 | **0,137** |
+| GARCH (2,5%) | 1.480 | 0,880 | **0,110** |
+
+Origini escluse dal nodo VIX: bersaglio mancante 2, VIX mancante 0, κ NaN 1; previsioni sotto soglia 0. Entrambi gli
+MDE superano l'effetto di riferimento 0,05: per **D12** i due nodi escono prima del forward. Per vedere 0,05 con questa
+dispersione servirebbero circa 3.800 origini (VIX) e 2.400 (GARCH), cioe' 15 e 10 anni di borsa. Coerenza: con sd 0,88
+il guadagno GARCH dello sviluppo sugli indici (0,054, gia' visto) darebbe t circa 2,4 su 1.480 origini. Lettura: **non
+dimostrabile in due anni**, non refutato. Catena fermata per scelta di Matteo (gli altri comandi non cambiano l'esito);
+pre-registrazione non approvata, round 0, 2 trial spesi, quote riservate ([DECISIONS 2026-11-29](../../../decisioni/DECISIONS.md)).
 
 ## Scadenze e debito
 
