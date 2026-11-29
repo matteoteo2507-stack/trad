@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import os
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -42,6 +43,7 @@ import misura as M  # noqa: E402
 import potenza as PO  # noqa: E402
 import previsioni as V  # noqa: E402
 import simula_n2 as S  # noqa: E402
+import verdetto as VD  # noqa: E402
 
 MODI = ("n2", "n1", "positivo")
 SEMI_G9 = {"n2": 20261160, "n1": 20261161, "positivo": 20261162}
@@ -51,11 +53,12 @@ BLOCCO_MEDIO = 21
 ALFA = 0.05
 SOGLIA_POSITIVO = 0.80
 FATTORE_PRUDENTE = 3.339
-CORREZIONI = (1,)
+SOGLIA_DCC_NON_CONVERGENTI = 0.05   # quota massima di ristime del DCC non convergenti nel positivo (riserva 4)
 CHIAVI = {"commit", "versioni", "modo", "seme", "repliche", "universo", "sedute", "n_holdout", "risultato", "esito"}
 CHIAVI_NEG = {"repliche", "non_valide", "scatti_pavimento_pca", "colonne", "orizzonti_decaduti", "esito"}
 CHIAVI_COL = {"delta", "campione_insufficiente", "guardia_sincrono", "mediana_decisione"}
 CHIAVI_POS = {"repliche", "non_valide", "scatti_pavimento_pca", "campione_insufficiente", "quota_trova",
+              "ristime_dcc", "ristime_dcc_non_convergenti",
               "quota_trova_h1", "quota_trova_h5", "rapporto_effetto_mde_h1", "rapporto_effetto_mde_h5", "esito"}
 
 
@@ -72,41 +75,8 @@ def calendario(conteggi: dict) -> dict:
             "periodi": np.where(blocco, "blocco", "sviluppo"), "blocco": blocco, "inizi": K.inizi_settimana(giorni)}
 
 
-# ------------------------------------------------------------------------------------------------ previsioni
-
-def origini_allineate(m: dict, prev: dict, blocco: np.ndarray) -> np.ndarray:
-    """Origini del blocco valide a h = 5 (quindi a h = 1) con tutte le previsioni in `prev` definite."""
-    _, ok5 = V.bersagli(m["Sigma"], m["pronto"], 5)
-    v = ok5 & m["pronto"] & blocco
-    for H in prev.values():
-        v &= np.isfinite(H).all(axis=(1, 2))
-    return np.flatnonzero(v)
-
-
-def previsioni(m: dict, universo, inizi: np.ndarray) -> tuple[dict, int]:
-    E = V.ewma_q(m["Sigma"], m["pronto"])
-    C = V.costante(m["correl_grezza"], m["comune"])
-    cand, scatti = K.candidati(E, C, universo, inizi)
-    return {"ewma": E, "costante": C, **cand}, scatti
-
-
-def differenziali(m: dict, prev_h: dict, origini: np.ndarray) -> dict:
-    """{(modello, h): d} sulle `origini`, d = L(modello) − L(EWMA); `prev_h[(modello, h)]` le previsioni."""
-    out = {}
-    for h in V.ORIZZONTI:
-        B, _ = V.bersagli(m["Sigma"], m["pronto"], h)
-        for (nome, hh), H in prev_h.items():
-            if hh == h and nome != "ewma":
-                out[(nome, h)] = V.differenziale_stein(H[origini], prev_h[("ewma", h)][origini], B[origini])
-    return out
-
-
 def non_valide(m: dict, prev: dict, eig_q: np.ndarray | None = None) -> int:
     return S.matrici_non_valide(m, prev, np.ones(1) if eig_q is None else eig_q)
-
-
-def _per_orizzonte(prev: dict, modelli) -> dict:
-    return {(n, h): prev[n] for n in ("ewma", *modelli) for h in V.ORIZZONTI}
 
 
 # ------------------------------------------------------------------------------------------------ negativi
@@ -151,9 +121,9 @@ def replica_negativa(args) -> dict:
     nv, scatti = 0, 0
     for nome, P, interr in (("sincrono", X, None), ("altro", Y, it)):
         m = M.matrici(P, interrotti=interr)
-        prev, sc = previsioni(m, universo, cal["inizi"])
-        o = origini_allineate(m, prev, cal["blocco"])
-        gemelli[nome] = (o, differenziali(m, _per_orizzonte(prev, K.MODELLI), o))
+        prev, sc = VD.previsioni(m, universo, cal["inizi"])
+        o = VD.origini_allineate(m, prev, cal["blocco"])
+        gemelli[nome] = (o, VD.differenziali(m, VD.per_orizzonte(prev, K.MODELLI), o))
         nv += non_valide(m, prev, vero["eig_min"])
         scatti += sc
     out = {"non_valide": nv, "scatti": scatti}
@@ -199,20 +169,8 @@ def riassumi_negativo(righe: list) -> dict:
 
 # ------------------------------------------------------------------------------------------------ positivo
 
-def colonne_stepm(d: dict, modelli) -> tuple[np.ndarray, list]:
-    nomi = [(n, h) for h in V.ORIZZONTI for n in modelli]
-    return np.column_stack([d[c] for c in nomi]), nomi
-
-
-def stepm(d_mat: np.ndarray, seme: int, reps: int = STEPM_REPS) -> list:
-    """Indici delle colonne che battono l'EWMA: perdite_benchmark = 0, perdite_modelli = d (Stein da' solo
-    differenziali; equivalente al passaggio delle perdite piene, test)."""
-    from motore.core.verifiche import stepm_studentizzato
-    return stepm_studentizzato(np.zeros(len(d_mat)), d_mat, size=ALFA, block_size=BLOCCO_MEDIO, reps=reps, seed=seme)
-
-
 def replica_positiva(args) -> dict:
-    figlio, cal, universo, difetti, dcc_vero, reps = args
+    figlio, cal, universo, difetti, dcc_vero, reps, n_hold = args
     s_veri, s_dif, s_boot = figlio.spawn(3)
     a, b, Rb = dcc_vero
     vero = S.rendimenti_veri(len(cal["giorni"]), np.random.default_rng(s_veri), Rb, a, b)
@@ -220,14 +178,15 @@ def replica_positiva(args) -> dict:
     Y = S.applica_difetti(vero["X"], rng_d, difetti)
     it = S.estrai_interrotti(rng_d, difetti)
     m = M.matrici(Y, interrotti=it)
-    prev, scatti = previsioni(m, universo, cal["inizi"])
+    prev, scatti = VD.previsioni(m, universo, cal["inizi"])
     modelli = ("contrazione", "pca", "blocchi")
     base = {k: prev[k] for k in ("ewma", "costante", *modelli)}
-    o = origini_allineate(m, base, cal["blocco"])
-    out = {"non_valide": non_valide(m, base, vero["eig_min"]), "scatti": scatti, "insufficiente": len(o) < S.MIN_ORIGINI}
+    o = VD.origini_allineate(m, base, cal["blocco"])
+    out = {"non_valide": non_valide(m, base, vero["eig_min"]), "scatti": scatti, "insufficiente": len(o) < S.MIN_ORIGINI,
+           "ristime": 0, "fallite": 0}
     if out["insufficiente"]:
         return out
-    dcc = K.previsioni_dcc(m["Sigma"], m["Sigma0"], m["pronto"], cal["inizi"], o)
+    dcc, (out["ristime"], out["fallite"]) = K.previsioni_dcc(m["Sigma"], m["Sigma0"], m["pronto"], cal["inizi"], o)
     o = o[np.isfinite(dcc[5][o]).all(axis=(1, 2))]
     out["non_valide"] += non_valide(m, {"dcc1": dcc[1][o], "dcc5": dcc[5][o]}) if len(o) else 0
     if len(o) < S.MIN_ORIGINI:
@@ -235,14 +194,14 @@ def replica_positiva(args) -> dict:
         return out
     prev_h = {(n, h): prev[n] for n in ("ewma", *modelli) for h in V.ORIZZONTI}
     prev_h[("dcc", 1)], prev_h[("dcc", 5)] = dcc[1], dcc[5]
-    d = differenziali(m, prev_h, o)
-    mat, nomi = colonne_stepm(d, (*modelli, "dcc"))
-    sup = stepm(mat, int(s_boot.generate_state(1)[0]), reps)
+    d = VD.differenziali(m, prev_h, o)
+    mat, nomi = VD.colonne(d, (*modelli, "dcc"))
+    sup = VD.stepm(mat, int(s_boot.generate_state(1)[0]), reps)
     trovati = {nomi[i] for i in sup}
     out["trova_h1"], out["trova_h5"] = ("dcc", 1) in trovati, ("dcc", 5) in trovati
     for h in V.ORIZZONTI:
         x = d[("dcc", h)]
-        out["rapporto_h%d" % h] = float(-x.mean() / (FATTORE_PRUDENTE * V.sd_hac(x, V.ritardi_hac(h)) / np.sqrt(len(x))))
+        out["rapporto_h%d" % h] = float(-x.mean() / (FATTORE_PRUDENTE * V.sd_hac(x, V.ritardi_hac(h)) / np.sqrt(n_hold)))
     return out
 
 
@@ -254,11 +213,13 @@ def riassumi_positivo(righe: list) -> dict:
     out = {"repliche": n, "non_valide": int(sum(r["non_valide"] for r in righe)),
            "scatti_pavimento_pca": int(sum(r["scatti"] for r in righe)),
            "campione_insufficiente": n - len(ok),
+           "ristime_dcc": int(sum(r["ristime"] for r in righe)),
+           "ristime_dcc_non_convergenti": int(sum(r["fallite"] for r in righe)),
            "quota_trova": round(float(np.sum(t1 | t5)) / n, 4),            # una replica senza campione non trova
            "quota_trova_h1": round(float(t1.sum()) / n, 4), "quota_trova_h5": round(float(t5.sum()) / n, 4),
            "rapporto_effetto_mde_h1": round(float(np.median([r["rapporto_h1"] for r in ok])), 3) if ok else None,
            "rapporto_effetto_mde_h5": round(float(np.median([r["rapporto_h5"] for r in ok])), 3) if ok else None}
-    if out["non_valide"] > 0:
+    if out["non_valide"] > 0 or out["ristime_dcc_non_convergenti"] > SOGLIA_DCC_NON_CONVERGENTI * max(out["ristime_dcc"], 1):
         out["esito"] = "GUASTO"
     elif out["quota_trova"] >= SOGLIA_POSITIVO:
         out["esito"] = "PASSA"
@@ -292,16 +253,25 @@ def stima_gjr(m: dict) -> list:
     out = []
     for i in range(m["rendimento_seduta"].shape[1]):
         x = m["rendimento_seduta"][m["valido_i"][:, i], i]
-        res = arch_model(100 * x / x.std(), mean="Zero", vol="GARCH", p=1, o=1, q=1, dist="normal").fit(disp="off")
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")                  # ogni avviso e' un errore senza valori (riserva 3)
+            res = arch_model(10 * x / x.std(), mean="Zero", vol="GARCH", p=1, o=1, q=1, dist="normal").fit(disp="off")
         p = res.params
-        out.append((float(p["alpha[1]"]), float(p["gamma[1]"]), float(p["beta[1]"])))
+        al, ga, be = float(p["alpha[1]"]), float(p["gamma[1]"]), float(p["beta[1]"])
+        if res.convergence_flag != 0 or al + ga / 2 + be >= 1:      # riserva 2: N1 GUASTO, si torna al testo
+            raise G.GuardiaFallita("GJR di uno strumento non convergente o non stazionario: N1 GUASTO")
+        out.append((al, ga, be))
     return out
 
 
 def stima_dcc_sviluppo(m: dict) -> tuple:
     """(a, b, R̄) del DCC sulle ultime 500 sedute pronte dello sviluppo reale. Non riportati."""
     w = np.flatnonzero(m["pronto"])[-K.FINESTRA_DCC:]
-    a, b = K.stima_dcc(m["Sigma"][w], m["Sigma0"][w])
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        a, b, ok = K.stima_dcc(m["Sigma"][w], m["Sigma0"][w])
+    if not ok:                                              # riserva 4: positivo GUASTO, si torna al testo
+        raise G.GuardiaFallita("stima del DCC sullo sviluppo non convergente: positivo GUASTO")
     return a, b, M.normalizza(m["Sigma"][w].mean(axis=0))
 
 
@@ -315,7 +285,7 @@ def _mappa(funzione, compiti, processi: int):
     return [funzione(c) for c in compiti]
 
 
-def esegui(modo: str, conteggi: dict, repliche: int = REPLICHE, processi: int = 1, stime=None,
+def esegui(modo: str, conteggi: dict, correzioni, repliche: int = REPLICHE, processi: int = 1, stime=None,
            reps_stepm: int = STEPM_REPS, seme: int | None = None) -> dict:
     universo = tuple(conteggi["universo"])
     cal = calendario(conteggi)
@@ -324,11 +294,11 @@ def esegui(modo: str, conteggi: dict, repliche: int = REPLICHE, processi: int = 
     figli = np.random.SeedSequence(seme).spawn(repliche)
     difetti = None
     if modo in ("n2", "positivo"):
-        difetti = DF.da_conteggi(conteggi, universo, cal["anni"], CORREZIONI, periodi=cal["periodi"])
+        difetti = DF.da_conteggi(conteggi, universo, cal["anni"], correzioni, periodi=cal["periodi"])
     if modo == "positivo":
         dcc = stime if stime is not None else stima_dcc_sviluppo(misura_sviluppo(conteggi, universo))
         r = riassumi_positivo(_mappa(replica_positiva,
-                                     [(f, cal, universo, difetti, dcc, reps_stepm) for f in figli], processi))
+                                     [(f, cal, universo, difetti, dcc, reps_stepm, n_hold) for f in figli], processi))
         G.controlla_chiavi(r, CHIAVI_POS, " (positivo)")
     else:
         gjr = None
@@ -346,8 +316,11 @@ def main() -> None:
         raise G.GuardiaFallita("uso: g9.py n2|n1|positivo")
     modo = sys.argv[1]
     g = G.verifica()
-    G.richiedi("controllo_struttura.json", "n2_c1.json", "potenza.json")
-    if G.leggi_esito("n2_c1.json")["esito"] != "PASSA":
+    G.controlla_congelamento()                               # B1 della sedicesima: passo 3 congelato
+    nome_n2 = PO.unico_n2()                                  # riserva 5: configurazione dall'unica N2 dell'edizione
+    G.richiedi("controllo_struttura.json", nome_n2, "potenza.json")
+    n2 = G.leggi_esito(nome_n2)
+    if n2["esito"] != "PASSA":
         raise G.GuardiaFallita("N2 dell'edizione non e' PASSA")
     precedenti = list(MODI[:MODI.index(modo)])
     for p in precedenti:
@@ -356,11 +329,10 @@ def main() -> None:
             raise G.GuardiaFallita("%s non e' PASSA: %s non parte" % (nome_esito(p), modo))
     if (G.ESITI / nome_esito(modo)).exists():
         raise G.GuardiaFallita("%s esiste gia'" % nome_esito(modo))
-    G.storia_pulita("controllo_struttura.json", "n2_c1.json", "potenza.json", *map(nome_esito, precedenti))
-    if precedenti:
-        G.codice_invariato_da(G.leggi_esito(nome_esito(precedenti[0]))["commit"])
+    G.storia_pulita("controllo_struttura.json", nome_n2, "potenza.json", *map(nome_esito, precedenti))
     conteggi = G.leggi_esito("controllo_struttura.json")
-    out = {"commit": g["commit"], "versioni": g["versioni"], **esegui(modo, conteggi, processi=os.cpu_count())}
+    out = {"commit": g["commit"], "versioni": g["versioni"],
+           **esegui(modo, conteggi, tuple(n2["correzioni"]), processi=os.cpu_count())}
     G.controlla_chiavi(out, CHIAVI)
     dest = G.scrivi_esito(nome_esito(modo), out)
     print("scritto", dest.name, "|", out["esito"])

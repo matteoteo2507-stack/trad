@@ -159,23 +159,26 @@ def quasi_verosimiglianza(ab, Sigma_w: np.ndarray, Sigma0_w: np.ndarray) -> floa
     return float(np.sum(logdet + tr))
 
 
-def stima_dcc(Sigma_w: np.ndarray, Sigma0_w: np.ndarray, partenza=(0.05, 0.90)) -> tuple[float, float]:
-    """(a, b) per quasi-verosimiglianza sulla finestra (pile di Σ e Σ0 delle sedute pronte, in ordine)."""
+def stima_dcc(Sigma_w: np.ndarray, Sigma0_w: np.ndarray, partenza=(0.05, 0.90)) -> tuple[float, float, bool]:
+    """(a, b, convergita) per quasi-verosimiglianza sulla finestra (pile di Σ e Σ0 delle sedute pronte, in ordine).
+    `convergita` e' falso se l'ottimizzatore non converge o il minimo non e' finito (riserva 4 della sedicesima)."""
     a0, b0 = partenza
     p0 = a0 + b0
     x0 = np.array([np.log(p0 / (1 - p0)), np.log((a0 / p0) / (1 - a0 / p0))])
     f = lambda x: quasi_verosimiglianza(_da_parametri(x), Sigma_w, Sigma0_w)   # noqa: E731
     r = optimize.minimize(f, x0, method="Nelder-Mead", options={"xatol": 1e-4, "fatol": 1e-3, "maxiter": 400})
-    return _da_parametri(r.x)
+    a, b = _da_parametri(r.x)
+    return a, b, bool(r.success and np.isfinite(r.fun))
 
 
 def previsioni_dcc(Sigma: np.ndarray, Sigma0: np.ndarray, pronto: np.ndarray, inizi: np.ndarray,
                    origini: np.ndarray, finestra: int = FINESTRA_DCC) -> dict:
-    """{h: H} per h in (1, 5), definite solo alle `origini` (pronte). Ristima alla prima seduta pronta di ogni
+    """({h: H} per h in (1, 5), definite solo alle `origini` (pronte), (ristime, non convergite)). Ristima alla prima seduta pronta di ogni
     settimana che contiene un'origine, sulle ultime `finestra` sedute pronte fino a quella seduta compresa; la Q
     all'origine si ottiene facendo girare la ricorsione con quei parametri dall'inizio della finestra all'origine."""
     T, N, _ = Sigma.shape
     out = {1: np.full((T, N, N), np.nan), 5: np.full((T, N, N), np.nan)}
+    ristime, fallite = 0, 0
     pos = np.flatnonzero(pronto)
     rango = np.full(T, -1)
     rango[pos] = np.arange(len(pos))
@@ -189,7 +192,9 @@ def previsioni_dcc(Sigma: np.ndarray, Sigma0: np.ndarray, pronto: np.ndarray, in
         if r0 + 1 < finestra:
             continue
         w = pos[r0 + 1 - finestra:r0 + 1]
-        a, b = stima_dcc(Sigma[w], Sigma0[w])
+        a, b, ok = stima_dcc(Sigma[w], Sigma0[w])
+        ristime += 1
+        fallite += int(not ok)
         Qbar = Sigma[w].mean(axis=0)
         Rbar = M.normalizza(Qbar)
         ultimo = rango[nella.max()]
@@ -202,4 +207,4 @@ def previsioni_dcc(Sigma: np.ndarray, Sigma0: np.ndarray, pronto: np.ndarray, in
             p = a + b
             pesi = [p ** (k - 1) for k in range(1, 6)]
             out[5][t] = np.mean([(1 - w_) * Rbar + w_ * R1 for w_ in pesi], axis=0)
-    return out
+    return out, (ristime, fallite)

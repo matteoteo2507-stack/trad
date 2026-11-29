@@ -54,7 +54,8 @@ PROTETTI = (
     "magazzino/registro/codice/volatilita/hash_dati.json",
     "uscita/volatilita_ewma/v1",
 )
-VERSIONI = {"numpy": "2.4.4", "pandas": "3.0.2", "scipy": "1.17.1", "exchange_calendars": "4.13.2"}
+VERSIONI = {"numpy": "2.4.4", "pandas": "3.0.2", "scipy": "1.17.1", "exchange_calendars": "4.13.2",
+            "arch": "8.0.0"}                    # arch dal passo 3: GJR di N1 e StepM (B3 della sedicesima)
 PYTHON = (3, 12)
 
 
@@ -219,6 +220,26 @@ def codice_invariato_da(commit: str) -> None:
     cambiati = _git("diff", "--name-only", commit, "HEAD", "--", "%s/*.py" % rel).split()
     if cambiati:
         raise GuardiaFallita("codice di I3 cambiato dal commit %s: %s" % (commit[:7], cambiati))
+
+
+CONGELAMENTO = QUI / "congelamento.txt"
+
+
+def controlla_congelamento() -> str:
+    """Bloccante B1 della sedicesima: G9 e verdetto partono solo dopo il commit di congelamento del passo 3. L'hash sta
+    in `congelamento.txt` (non e' un `.py`: si scrive nel commit **successivo** al congelamento, perche' un commit non
+    puo' contenere il proprio hash); HEAD deve discendere da quel commit e nessun `*.py` di I3 dev'essere cambiato da
+    allora. Restituisce l'hash."""
+    if not CONGELAMENTO.exists():
+        raise GuardiaFallita("passo 3 non congelato: manca congelamento.txt")
+    c = CONGELAMENTO.read_text(encoding="utf-8").strip()
+    if len(c) != 40 or any(x not in "0123456789abcdef" for x in c):
+        raise GuardiaFallita("congelamento.txt non contiene un hash di commit")
+    r = subprocess.run(["git", "merge-base", "--is-ancestor", c, "HEAD"], cwd=ROOT, capture_output=True)
+    if r.returncode != 0:
+        raise GuardiaFallita("HEAD non discende dal commit di congelamento")
+    codice_invariato_da(c)
+    return c
 
 
 def catena_guasta(prefissi, nome_esito) -> None:

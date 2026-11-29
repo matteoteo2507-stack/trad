@@ -1275,3 +1275,27 @@ In `magazzino/registro/codice/struttura/`:
   positivo su un calendario ridotto, difetti per periodo).
 - Durata misurata su numeri inventati: una replica negativa ~3 s, una positiva ~106 s (stima settimanale del DCC):
   il positivo dura circa due ore su 8 processi.
+
+
+## Sedicesima passata del gatekeeper (29/11, codice del passo 3, commit `8557888`): BLOCCA, correzioni applicate
+
+Codice senza look-ahead e senza canali per i parametri reali; il blocco nasce dall'ordine di congelamento.
+- **B1 congelamento**: il G9 partiva senza pre-registrazione approvata e congelata. Ora `guardie.controlla_congelamento`
+  (usata da `g9.py` e `verdetto.py`) legge l'hash da `congelamento.txt` (scritto nel commit **successivo** al
+  congelamento: un commit non contiene il proprio hash), richiede che HEAD ne discenda e che nessun `*.py` di I3 sia
+  cambiato da allora. Restano da fare: approvazione di Matteo, commit di congelamento, `congelamento.txt`, voce DECISIONS
+  e contatore APPROVATA.
+- **B2 verdetto prima del G9**: nuovo `verdetto.py` (StepM 8 colonne, 5.000 bootstrap, blocco 21, α 5%, seme 20261163;
+  p-value dello SPA studentizzato; DM-HLN, costante contro EWMA, contrazione contro costante, per anno con HAC e celle
+  guardate, Frobenius, MDE); parte solo col congelamento, i tre G9 PASSA e il contatore che segna gia' 4 trial e la data
+  d'apertura. `g9.py` importa da li' previsioni, origini, differenziali, colonne e StepM: il positivo usa la stessa
+  procedura del verdetto per costruzione (test).
+- **B3** `arch` 8.0.0 fra le versioni controllate.
+- Riserve: (1) rapporto effetto/MDE con n = origini h5 del blocco (450); (2) GJR non convergente o con α + γ/2 + β >= 1:
+  N1 GUASTO, si torna al testo; (3) avvisi di `arch` e dell'ottimizzatore trasformati in errori senza valori, scala dei
+  rendimenti 10·x/sd(x) (varianza 100, dentro l'intervallo che `arch` accetta senza avviso); (4) stima del DCC non
+  convergente sullo sviluppo: positivo GUASTO; nelle repliche si contano le ristime non convergenti, GUASTO oltre il 5%;
+  (5) la configurazione del generatore si legge dall'unica N2 dell'edizione.
+- **Regola** (debito di protocollo): `codice_invariato_da` e il congelamento legano **tutti** i `*.py` di I3: tutto il
+  codice, verdetto compreso, si congela prima del primo G9.
+Test: 99 verdi (18 in `test_passo3.py`).

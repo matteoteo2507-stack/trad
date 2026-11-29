@@ -17,6 +17,8 @@ import g9  # noqa: E402
 import misura as M  # noqa: E402
 import previsioni as V  # noqa: E402
 import simula_n2 as S  # noqa: E402
+import guardie as G  # noqa: E402
+import verdetto as VD  # noqa: E402
 
 U15 = ["SPX500", "NAS100", "DOW", "RUSSELL", "DAX", "XAUUSD", "XAGUSD", "WTI", "NATGAS", "EURUSD", "USDJPY",
        "GBPUSD", "AUDUSD", "COPPER", "BTCUSD"]
@@ -93,8 +95,8 @@ def _dcc_simulato(T, N, a, b, seme):
 
 def test_stima_dcc_ritrova_i_parametri():
     Sig, Sig0 = _dcc_simulato(1500, 4, 0.06, 0.90, 7)
-    a, b = K.stima_dcc(Sig, Sig0)
-    assert abs(a - 0.06) < 0.03 and abs((a + b) - 0.96) < 0.03
+    a, b, ok = K.stima_dcc(Sig, Sig0)
+    assert ok and abs(a - 0.06) < 0.03 and abs((a + b) - 0.96) < 0.03
 
 
 def test_previsione_r_in_avanti():
@@ -103,13 +105,14 @@ def test_previsione_r_in_avanti():
     pronto = np.ones(T, bool)
     inizi = np.zeros(T, bool)
     inizi[505] = True
-    out = K.previsioni_dcc(Sig, Sig0, pronto, inizi, np.array([506, 508]))
+    out, (ristime, fallite) = K.previsioni_dcc(Sig, Sig0, pronto, inizi, np.array([506, 508]))
+    assert ristime == 1 and fallite == 0
     for t in (506, 508):
         assert np.allclose(np.diag(out[1][t]), 1) and np.allclose(np.diag(out[5][t]), 1)
     assert np.isnan(out[1][507]).all()
     w = np.arange(506 - 500 + 1 - 1, 506)                            # finestra della ristima del 505
     w = np.arange(505 - 499, 506)
-    a, b = K.stima_dcc(Sig[w], Sig0[w])
+    a, b, _ = K.stima_dcc(Sig[w], Sig0[w])
     Qbar = Sig[w].mean(axis=0)
     Q = Qbar.copy()
     for j in range(w[0], 507):
@@ -167,8 +170,8 @@ def test_replica_positiva_intera():
     cal = _cal(1250, 200)
     dif = S.nessun_difetto(1250, 4)
     f = np.random.SeedSequence(12).spawn(1)[0]
-    r = g9.replica_positiva((f, cal, U, dif, (0.05, 0.93, S.r_bar(U)), 200))
-    assert r["non_valide"] == 0 and not r["insufficiente"]
+    r = g9.replica_positiva((f, cal, U, dif, (0.05, 0.93, S.r_bar(U)), 200, 180))
+    assert r["non_valide"] == 0 and not r["insufficiente"] and r["ristime"] > 0
     out = g9.riassumi_positivo([r])
     assert set(out) == g9.CHIAVI_POS and out["esito"] in ("PASSA", "SOTTO_80")
 
@@ -186,3 +189,70 @@ def test_difetti_per_periodo():
     d1 = DF.da_conteggi(c, ["SPX500", "DAX"], anni, periodi=np.array(["sviluppo", "sviluppo", "blocco", "blocco"]))
     assert np.allclose(d0["p_ora"], d1["p_ora"])
     assert d1["p_giorno"][2, 1] == 0.0 and np.allclose(d1["p_giorno"][:2], d0["p_giorno"][:2])
+
+
+def test_positivo_guasto_se_troppe_ristime_non_convergenti():
+    base = {"insufficiente": False, "non_valide": 0, "scatti": 0, "trova_h1": True, "trova_h5": True,
+            "rapporto_h1": 2.0, "rapporto_h5": 2.0}
+    ok = g9.riassumi_positivo([{**base, "ristime": 100, "fallite": 5}])
+    ko = g9.riassumi_positivo([{**base, "ristime": 100, "fallite": 6}])
+    assert ok["esito"] == "PASSA" and ko["esito"] == "GUASTO"
+
+
+def test_gjr_non_stazionario_si_ferma(monkeypatch):
+    class Fit:
+        params = {"alpha[1]": 0.1, "gamma[1]": 0.1, "beta[1]": 0.86}
+        convergence_flag = 0
+
+    class Modello:
+        def __init__(self, *a, **k):
+            pass
+
+        def fit(self, **k):
+            return Fit()
+
+    import arch
+    monkeypatch.setattr(arch, "arch_model", Modello)
+    rng = np.random.default_rng(1)
+    m = {"rendimento_seduta": rng.standard_normal((300, 1)), "valido_i": np.ones((300, 1), bool)}
+    with pytest.raises(G.GuardiaFallita):
+        g9.stima_gjr(m)
+
+
+def test_congelamento_richiesto(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "CONGELAMENTO", tmp_path / "congelamento.txt")
+    with pytest.raises(G.GuardiaFallita):
+        G.controlla_congelamento()
+    (tmp_path / "congelamento.txt").write_text("non-un-hash", encoding="utf-8")
+    with pytest.raises(G.GuardiaFallita):
+        G.controlla_congelamento()
+    (tmp_path / "congelamento.txt").write_text("0" * 40, encoding="utf-8")
+    with pytest.raises(G.GuardiaFallita):                            # commit inesistente: HEAD non ne discende
+        G.controlla_congelamento()
+
+
+def test_verdetto_intero_su_dati_sintetici():
+    """Il verdetto gira su una misura sintetica (nessun dato reale) e restituisce solo le chiavi ammesse."""
+    U = U15[:4]
+    T = 1250
+    giorni = pd.bdate_range("2023-01-02", periods=T)
+    vero = S.rendimenti_veri(T, np.random.default_rng(5), S.r_bar(U), 0.06, 0.93)
+    m = M.matrici(vero["X"])
+    blocco_da = giorni[-200]
+    import dati as Dm
+    vecchio = Dm.INIZIO_BLOCCO
+    try:
+        Dm.INIZIO_BLOCCO = blocco_da
+        out = VD.calcola(m, giorni, U, seme=1, reps=200)
+    finally:
+        Dm.INIZIO_BLOCCO = vecchio
+    assert set(out) == VD.CHIAVI - {"commit", "congelamento", "versioni", "sha256"}
+    assert out["n_origini"] > 100 and out["esito"] in ("BATTE L'EWMA", "NON DIMOSTRATO")
+    assert set(out["colonne"]) == {"%s_h%d" % (n, h) for n in K.MODELLI for h in (1, 5)}
+
+
+def test_positivo_usa_le_funzioni_del_verdetto():
+    import inspect
+    src = inspect.getsource(g9.replica_positiva)
+    assert "VD.stepm(" in src and "VD.differenziali(" in src and "VD.colonne(" in src
+    assert not hasattr(g9, "stepm") and not hasattr(g9, "differenziali")
