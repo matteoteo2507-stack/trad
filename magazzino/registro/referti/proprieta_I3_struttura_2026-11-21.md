@@ -1254,3 +1254,24 @@ successivo:
 
 Prossimo: codice del passo 3 (candidati, StepM, N1, ripetizione di N2, positivo DCC), revisione del gatekeeper, poi le
 simulazioni del G9 nell'ordine scritto (ripetizione di N2, N1, positivo), prima di qualunque perdita dei candidati.
+
+## Codice del passo 3 (29/11, non eseguito su dati reali); 0 trial
+
+In `magazzino/registro/codice/struttura/`:
+- `candidati.py`: mappa delle 7 classi, contrazione (0,5), PCA (k di Marchenko-Pastur su C_t, in [1, N − 1], alla
+  prima seduta della settimana; residuo con pavimento 0,01, scatti contati), blocchi per classe, combinazione; DCC con
+  quasi-verosimiglianza sulla realizzata a ritardo 0 (Nelder-Mead su a, b riparametrizzati con a, b > 0 e a + b < 1),
+  ristima settimanale su 500 sedute pronte, previsione R in avanti (h = 5: media su k = 1..5);
+- `misura.matrici` restituisce anche `Sigma0` (realizzata a ritardo 0 dei rendimenti standardizzati);
+- `difetti.da_conteggi(..., periodi=)`: celle dello sviluppo per le sedute di sviluppo, del blocco per quelle del
+  blocco (R1 della tredicesima);
+- `g9.py n2|n1|positivo` -> `esiti/u15/g9_<modo>.json`, semi 20261160 / 20261161 / 20261162, 500 repliche; ordine
+  obbligato (ognuno richiede il precedente PASSA e il codice invariato dal suo commit); le stime GJR (N1) e DCC
+  (positivo) sui dati reali dello sviluppo restano in memoria e non escono; StepM con 5.000 bootstrap, blocco 21,
+  seme per replica dal SeedSequence.
+- Test: 94 verdi (13 nuovi in `test_passo3.py`: candidati definiti positivi con diagonale 1, blocchi con autovalore
+  minimo non inferiore a E, limiti di k, pavimento contato, stima del DCC su un processo noto, formula R in avanti
+  contro il calcolo a mano, equivalenza dell'ingresso dello StepM, GJR a varianza 1, una replica intera di N2, N1 e
+  positivo su un calendario ridotto, difetti per periodo).
+- Durata misurata su numeri inventati: una replica negativa ~3 s, una positiva ~106 s (stima settimanale del DCC):
+  il positivo dura circa due ore su 8 processi.

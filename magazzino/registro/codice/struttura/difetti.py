@@ -44,14 +44,16 @@ def _num(x, default):
     return default if x is None else float(x)
 
 
-def da_conteggi(conteggi: dict, universo, anni: np.ndarray, correzioni=()) -> dict:
+def da_conteggi(conteggi: dict, universo, anni: np.ndarray, correzioni=(), periodi=None) -> dict:
+    """`periodi[t]` in {"sviluppo", "blocco"} sceglie la parte dei conteggi per la seduta t (passo 3, riserva R1
+    della tredicesima: il G9 gira sul profilo di difetti del blocco); senza, tutto dallo sviluppo come in N2."""
     c = controlla_correzioni(correzioni, universo)
     universo = list(universo)
     T, N = len(anni), len(universo)
-    sv = {n: conteggi["strumenti"][n]["sviluppo"] for n in universo}
-    an = conteggi["anni"]["sviluppo"]
-    chiavi_anno = sorted({str(a) for a in anni})
-    mancanti = [a for a in chiavi_anno if a not in an or any(a not in sv[n] for n in universo)]
+    periodi = np.full(T, "sviluppo") if periodi is None else np.asarray(periodi).astype(str)
+    celle = sorted({(str(p), str(a)) for p, a in zip(periodi, anni)})
+    mancanti = [(p, a) for p, a in celle if a not in conteggi["anni"][p]
+                or any(a not in conteggi["strumenti"][n][p] for n in universo)]
     if mancanti:
         raise ValueError("anni senza conteggi: %s" % mancanti)
     d = {"p_giorno": np.zeros((T, N)), "p0": np.zeros((T, N)), "L": np.ones((T, N)),
@@ -60,9 +62,10 @@ def da_conteggi(conteggi: dict, universo, anni: np.ndarray, correzioni=()) -> di
     Lm = np.ones((T, N))
     p_tutti = np.zeros(T)
     p_ins = np.zeros(T)
-    for a in chiavi_anno:
-        righe = np.array([str(x) == a for x in anni])
-        ya = an[a]
+    for p, a in celle:
+        righe = np.array([str(x) == a and str(q) == p for x, q in zip(anni, periodi)])
+        ya = conteggi["anni"][p][a]
+        sv = {n: conteggi["strumenti"][n][p] for n in universo}
         m_tutti = ya["senza_prezzi_tutti"] if 3 in c else 0
         coppia = 2 in c and "DAX" in universo and "BUND" in universo
         m_ins = (ya["dax_bund_insieme"] - (ya["senza_prezzi_tutti"] if 3 in c else 0)) if coppia else 0
@@ -95,12 +98,12 @@ def da_conteggi(conteggi: dict, universo, anni: np.ndarray, correzioni=()) -> di
     if 3 in c:
         d["p_tutti"] = p_tutti
     if 4 in c:
-        idx = {a: k for k, a in enumerate(chiavi_anno)}
-        valori = np.broadcast_to(np.arange(27) / 26.0, (len(chiavi_anno), N, 27)).copy()
-        cdf = np.zeros((len(chiavi_anno), N, 27))
-        for a, k in idx.items():
+        idx = {pa: k for k, pa in enumerate(celle)}
+        valori = np.broadcast_to(np.arange(27) / 26.0, (len(celle), N, 27)).copy()
+        cdf = np.zeros((len(celle), N, 27))
+        for (p, a), k in idx.items():
             for i, n in enumerate(universo):
-                h = np.asarray(sv[n][a]["istogramma_nulli"], float)
+                h = np.asarray(conteggi["strumenti"][n][p][a]["istogramma_nulli"], float)
                 cdf[k, i] = np.cumsum(h) / h.sum() if h.sum() else 1.0
-        d["quote"] = (valori, cdf, np.array([idx[str(x)] for x in anni]))
+        d["quote"] = (valori, cdf, np.array([idx[(str(q), str(x))] for q, x in zip(periodi, anni)]))
     return d

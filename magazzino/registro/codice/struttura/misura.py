@@ -129,10 +129,12 @@ def matrici(P: np.ndarray, passo: int = PASSO_MISURA, ritardi: int = RITARDI,
     z = r0 / np.where(np.isfinite(scala), scala, 1.0)[:, None, :]
     Sigma = np.full((T, N, N), np.nan)
     Sigma[pronto] = bartlett(z[pronto], ritardi)
+    Sigma0 = np.full((T, N, N), np.nan)                    # ritardo 0: verosimiglianza del DCC (§6, passo 3)
+    Sigma0[pronto] = bartlett(z[pronto], 0)
     grezza = np.full((T, N, N), np.nan)
     grezza[comune] = bartlett(r0[comune], ritardi)
-    return {"Sigma": Sigma, "pronto": pronto, "comune": comune, "correl_grezza": normalizza(grezza),
-            "valido_i": valido_i}
+    return {"Sigma": Sigma, "Sigma0": Sigma0, "pronto": pronto, "comune": comune,
+            "correl_grezza": normalizza(grezza), "valido_i": valido_i}
 
 
 def normalizza(C: np.ndarray) -> np.ndarray:
