@@ -1,0 +1,139 @@
+{
+ "commit": "3180717d184dfb30461a172a52e4547a8cc24c05",
+ "versioni": {
+  "python": "3.12.10",
+  "numpy": "2.4.4",
+  "pandas": "3.0.2",
+  "scipy": "1.17.1",
+  "exchange_calendars": "4.13.2",
+  "arch": "8.0.0"
+ },
+ "modo": "n2",
+ "seme": 20261160,
+ "repliche": 500,
+ "universo": [
+  "SPX500",
+  "NAS100",
+  "DOW",
+  "RUSSELL",
+  "DAX",
+  "XAUUSD",
+  "XAGUSD",
+  "WTI",
+  "NATGAS",
+  "EURUSD",
+  "USDJPY",
+  "GBPUSD",
+  "AUDUSD",
+  "COPPER",
+  "BTCUSD"
+ ],
+ "sedute": 1948,
+ "n_holdout": 450,
+ "risultato": {
+  "repliche": 500,
+  "non_valide": 0,
+  "scatti_pavimento_pca": 0,
+  "colonne": {
+   "contrazione_h1": {
+    "delta": [
+     -0.357,
+     -0.165,
+     -0.007,
+     0.127,
+     0.311
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 500,
+    "mediana_decisione": -0.007
+   },
+   "contrazione_h5": {
+    "delta": [
+     -0.414,
+     -0.198,
+     -0.011,
+     0.162,
+     0.367
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 500,
+    "mediana_decisione": -0.011
+   },
+   "pca_h1": {
+    "delta": [
+     -0.446,
+     -0.251,
+     -0.143,
+     -0.043,
+     0.115
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 0,
+    "mediana_decisione": -0.143
+   },
+   "pca_h5": {
+    "delta": [
+     -0.54,
+     -0.286,
+     -0.162,
+     -0.067,
+     0.138
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 0,
+    "mediana_decisione": -0.162
+   },
+   "blocchi_h1": {
+    "delta": [
+     -0.407,
+     -0.27,
+     -0.173,
+     -0.08,
+     0.061
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 0,
+    "mediana_decisione": -0.173
+   },
+   "blocchi_h5": {
+    "delta": [
+     -0.474,
+     -0.31,
+     -0.195,
+     -0.083,
+     0.073
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 0,
+    "mediana_decisione": -0.195
+   },
+   "combinazione_h1": {
+    "delta": [
+     -0.356,
+     -0.186,
+     -0.077,
+     0.039,
+     0.166
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 437,
+    "mediana_decisione": -0.077
+   },
+   "combinazione_h5": {
+    "delta": [
+     -0.413,
+     -0.196,
+     -0.076,
+     0.047,
+     0.225
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 489,
+    "mediana_decisione": -0.076
+   }
+  },
+  "orizzonti_decaduti": [],
+  "esito": "PASSA"
+ },
+ "esito": "PASSA"
+}
