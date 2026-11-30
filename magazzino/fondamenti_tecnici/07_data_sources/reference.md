@@ -72,7 +72,7 @@ tipo: reference
 
 ## Provider API (lato codice / screening)
 
-Citati negli Appunti come dipendenze delle skill di screening (vedi [[06_stock_selection]]):
+Citati negli Appunti come dipendenze delle skill di screening (vedi [[06_stock_selection/principles|06_stock_selection]]):
 
 | Provider | Ruolo | Note |
 |----------|-------|------|
@@ -91,8 +91,8 @@ Citati negli Appunti come dipendenze delle skill di screening (vedi [[06_stock_s
 ## Collegamenti
 
 - **Implementazione nel repo**: `../../strategies/stock_selector/data_sources.py` — modulo che codifica le fonti/provider qui descritti per lo Stock Selector.
-- [[06_stock_selection]] — metodologie di screening che consumano questi dati (CANSLIM, VCP, FTD/Distribution Days, edge pipeline) e relative dipendenze API.
-- [[03_regimi_macro]] — interpretazione macro degli indicatori (occupazione, inflazione, attività) e quadranti Fed.
+- [[06_stock_selection/principles|06_stock_selection]] — metodologie di screening che consumano questi dati (CANSLIM, VCP, FTD/Distribution Days, edge pipeline) e relative dipendenze API.
+- [[03_regimi_macro/principles|03_regimi_macro]] — interpretazione macro degli indicatori (occupazione, inflazione, attività) e quadranti Fed.
 - Contesto progetto: `../../DECISIONS.md`, `../../PROJECT.md`.
 
 ## Fonti

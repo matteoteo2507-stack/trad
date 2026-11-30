@@ -12,7 +12,8 @@ nota: "Audit A5: NON MISURATO (potenza insufficiente). Resta chiuso ma non vale 
 > (384 trial null, [DECISIONS.md](../../../decisioni/DECISIONS.md)). Contratto: spec, universo, varianti, metrica,
 > **criteri di successo e kill-switch** sono fissati qui *a priori*. Dopo i numeri non si cambiano;
 > un bug si documenta come *fix*, non come nuova definizione; ogni variante extra = nuovo trial nel DSR.
-> Attua il piano `~/.claude/plans/…`. Riusa `motore/core/quant_metrics.py`.
+> Riusa `motore/core/quant_metrics.py`. ⚠️ *Corretto il 30/11/2026:* qui c'era "Attua il piano
+> `~/.claude/plans/…`"; quella cartella si svuota da sola e il piano non esiste piu'. Il contratto e' questo file.
 
 ## Domanda (una sola)
 Un programma **time-series momentum canonico, multi-asset, vol-targeted** produce un edge

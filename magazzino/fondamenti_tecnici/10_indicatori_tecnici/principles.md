@@ -15,7 +15,7 @@ creato: 2026-10-08
 > **Un indicatore non e' una fonte di vantaggio: e' un riassunto del prezzo passato.** Le centinaia di
 > indicatori di TradingView si riducono a **sei grandezze** (tendenza, spostamento dalla media, volatilita',
 > volume, livelli, forma della candela). La domanda utile non e' "quale indicatore funziona" ma **"quale
-> grandezza misura, e chi paga se quella grandezza predice qualcosa"** ([[09_fonti_di_vantaggio]]).
+> grandezza misura, e chi paga se quella grandezza predice qualcosa"** ([[09_fonti_di_vantaggio/principles|09_fonti_di_vantaggio]]).
 > Sessant'anni di studi dicono tre cose. (1) Le regole classiche guadagnavano fino ai primi anni '90 e poi
 > sono decadute; corrette per i tentativi multipli e per i costi, su un singolo mercato resta quasi niente.
 > (2) Resiste la **tendenza a orizzonte di mesi su molti mercati insieme**, il **ritorno di breve come
@@ -63,7 +63,7 @@ Un indicatore e' una funzione **f(prezzi e volumi fino a t) → un numero**. Tre
    un segnale binario sopra/sotto la media "spreca quasi tutti i dati", meglio uno continuo (Robot Wealth).
 2. **Il ritardo non e' un difetto da curare: e' il prezzo del filtraggio.** Un indicatore "senza ritardo"
    o usa una finestra centrata (cioe' il futuro: e' lisciamento travestito da filtraggio,
-   [[04_quant_metodologia]] §1) o filtra meno (piu' rumore). Non esiste il pasto gratis.
+   [[04_quant_metodologia/principles|04_quant_metodologia]] §1) o filtra meno (piu' rumore). Non esiste il pasto gratis.
 3. **Molti indicatori misurano la stessa grandezza.** RSI, Stocastico, Williams %R, CCI, %B di Bollinger
    e z-score del prezzo sono tutti "quanto si e' allontanato il prezzo dalla sua media recente, in unita'
    di ampiezza recente". Tre "conferme" da tre oscillatori sono **una conferma contata tre volte**: e' la
@@ -71,7 +71,7 @@ Un indicatore e' una funzione **f(prezzi e volumi fino a t) → un numero**. Tre
 
 ### 2. Le sei grandezze
 
-| # | grandezza | indicatori che la misurano | cosa dice la letteratura (sintesi; dettaglio sotto) | classe e chi paga ([[09_fonti_di_vantaggio]]) | nel nostro perimetro |
+| # | grandezza | indicatori che la misurano | cosa dice la letteratura (sintesi; dettaglio sotto) | classe e chi paga ([[09_fonti_di_vantaggio/principles|09_fonti_di_vantaggio]]) | nel nostro perimetro |
 |---|---|---|---|---|---|
 | 1 | **Tendenza** (rendimento passato) | medie mobili e loro incroci, MACD, canali di Donchian e breakout, momentum di serie storica, Supertrend, Parabolic SAR, ADX (forza), Ichimoku (in parte) | la piu' documentata, **su panieri di futures a orizzonte 1-12 mesi**; asset per asset e' debole; le regole su singolo indice sono decadute | 3 (reazione in ritardo, poi eccesso) e in parte 1 (rende nelle crisi): da confermare | `tsmom` CLOSED per potenza (audit A5, DECISIONS 2026-09-18 (5)) e `trend_momentum` CLOSED per potenza (DECISIONS 2026-10-25 (5)), due famiglie per decisione di Matteo (DECISIONS 2026-11-21): stato in `python -m motore.core.trial_ledger` |
 | 2 | **Spostamento dalla media** (oscillatori) | RSI, Stocastico, Williams %R, CCI, %B di Bollinger, z-score, distanza dalla media | il ritorno di breve sulle **azioni singole** e' il compenso per chi fornisce liquidita', e cresce col VIX; le regole classiche su indici: deboli, non corrette per i tentativi multipli | 2-3: paga chi **chiede immediatezza** (vende in fretta) | B1, mean reversion vol e FADE chiusi; RSI(2) sugli indici: stato nella sua [pre-registrazione](../../registro/documenti/MR_INDICI_RSI2_PREREGISTRATION.md) |
@@ -99,7 +99,7 @@ di questa ricerca con un "chi paga" esplicito e misurato su molti mercati**:
   opzioni, ETF a leva) deve coprirsi **nella direzione del movimento**. Chi paga: chi e' obbligato a
   coprirsi. Perche' accetta: e' un vincolo, non un errore. Scheda completa: [backlog H1](../../../decisioni/BACKLOG_RICERCA.md).
 - Gao, Han, Li, Zhou (2018, **S**): la prima mezz'ora predice l'ultima sull'ETF S&P 500, 1993-2013.
-- **E' una direzione di lettura, non un'ipotesi** ([[09_fonti_di_vantaggio]] §5): cade vicino al perimetro
+- **E' una direzione di lettura, non un'ipotesi** ([[09_fonti_di_vantaggio/principles|09_fonti_di_vantaggio]] §5): cade vicino al perimetro
   gia' chiuso dell'intraday sugli indici (ORB, London breakout), dove i costi hanno ucciso tutto, quindi la
   domanda di accessibilita' (§4 punto 6 del 09) va fatta **per prima**.
 
@@ -132,7 +132,7 @@ di questa ricerca con un "chi paga" esplicito e misurato su molti mercati**:
    il calo e' **maggiore per i predittori che rendevano di piu' in campione**, e i rendimenti restano piu'
    alti nelle azioni ad **alto rischio idiosincratico e bassa liquidita'**, cioe' dove arbitrare e' costoso.
    Vale per le anomalie di sezione trasversale, non per gli indicatori in senso stretto, ma e' la risposta
-   empirica alla domanda 3 del [[09_fonti_di_vantaggio]] (limite all'arbitraggio).
+   empirica alla domanda 3 del [[09_fonti_di_vantaggio/principles|09_fonti_di_vantaggio]] (limite all'arbitraggio).
 
 **Le eccezioni, da leggere con le loro condizioni:**
 - **Forex.** Hsu, Taylor, Wang (2016, **S**): 30 valute, 45 anni, oltre 21.000 regole con test a passi,
@@ -314,7 +314,7 @@ Prima di qualunque test, in quest'ordine. Ci si ferma alla prima risposta che ch
 3. **Si calcola e si riempie su prezzi veri?** (§8.3)
 4. **Ha parametri o ancore scelti guardando il grafico?** Se si', serve una regola scritta **prima** e
    una baseline di linee o livelli casuali, come nella ricerca livelli.
-5. **Chi paga?** ([[09_fonti_di_vantaggio]] §4) Senza risposta e' un pattern: va in `_INTAKE.md` come
+5. **Chi paga?** ([[09_fonti_di_vantaggio/principles|09_fonti_di_vantaggio]] §4) Senza risposta e' un pattern: va in `_INTAKE.md` come
    segnalazione, non in pre-registrazione.
 6. **Quante varianti sono state provate** prima di arrivare a questa? E' il numero di candidati che alza
    la soglia.
@@ -339,9 +339,9 @@ nel passato, filtro sul volume probabilmente vero per costruzione, stessa grande
 
 ## Collegamenti
 
-- [[09_fonti_di_vantaggio]] — la griglia "chi paga" che questo modulo applica agli strumenti.
+- [[09_fonti_di_vantaggio/principles|09_fonti_di_vantaggio]] — la griglia "chi paga" che questo modulo applica agli strumenti.
 - [BACKLOG_RICERCA §H](../../../decisioni/BACKLOG_RICERCA.md) — le strade testabili uscite da qui, con il primo passo di ciascuna.
-- [[04_quant_metodologia]] — filtraggio contro lisciamento (§1), overfitting e data snooping (§2).
+- [[04_quant_metodologia/principles|04_quant_metodologia]] — filtraggio contro lisciamento (§1), overfitting e data snooping (§2).
 - [01_price_action](../01_price_action/principles.md) e [TRADING_PRINCIPLES](../TRADING_PRINCIPLES.md) §4 — Fibonacci e livelli armonici.
 - [LEVEL_RESEARCH_PREREGISTRATION](../../registro/documenti/LEVEL_RESEARCH_PREREGISTRATION.md) — il confronto con livelli casuali.
 - [STRATEGY_LIFECYCLE](../../../motore/metodo/STRATEGY_LIFECYCLE.md), [QUANT_REVIEW_PROTOCOL](../../../motore/metodo/QUANT_REVIEW_PROTOCOL.md).

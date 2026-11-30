@@ -34,7 +34,7 @@ def _dati(famiglie):
 
 
 def _strat(fid):
-    return {"id": fid, "stato": "CLOSED", "motivo_chiusura": "potenza", "round_rifinitura": 0, "fonti": ["x"], "grandezze": [next(_GR)],
+    return {"id": fid, "stato": "CLOSED", "motivo_chiusura": "potenza", "riapre_con": None, "round_rifinitura": 0, "fonti": ["x"], "grandezze": [next(_GR)],
             "prereg_esterna_trimestre": "2026-Q4", "provenienza_ipotesi": "umana_esterna",
             "finestra_dati_fine": "2026-10-01"}
 

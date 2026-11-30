@@ -118,7 +118,7 @@ Quando/se prioritizzata (vedi ../../DECISIONS.md — le strategie custom sono in
 
 ## Collegamenti
 
-- [[02_liquidita_orderflow]] — TPO, Volume Profile e Market Profile sono trattati lì.
+- [[02_liquidita_orderflow/principles|02_liquidita_orderflow]] — TPO, Volume Profile e Market Profile sono trattati lì.
 - ../../strategies/_template/ — scaffold da usare quando/se la si costruisce.
 - ../../CONVENTIONS.md — pattern di una nuova strategia.
 - ../../DECISIONS.md — priorità: strategie custom per ultime.

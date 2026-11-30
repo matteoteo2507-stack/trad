@@ -11,7 +11,7 @@ BUDGET = {"round_rifinitura_per_famiglia": 3, "prereg_esterne_per_trimestre": 3,
 
 
 def _fam(fid, grandezze):
-    f = {"id": fid, "stato": "CLOSED", "motivo_chiusura": "potenza", "round_rifinitura": 0, "fonti": ["x"],
+    f = {"id": fid, "stato": "CLOSED", "motivo_chiusura": "potenza", "riapre_con": None, "round_rifinitura": 0, "fonti": ["x"],
          "provenienza_ipotesi": "umana_esterna", "finestra_dati_fine": "2026-10-01"}
     if grandezze is not None:
         f["grandezze"] = grandezze

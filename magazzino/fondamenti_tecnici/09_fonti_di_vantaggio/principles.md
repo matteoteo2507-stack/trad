@@ -12,7 +12,7 @@ creato: 2026-10-03
 # Fonti di vantaggio — come si costruisce un'ipotesi prima di testarla
 
 > Il repo sa **verificare e bocciare** una strategia ([STRATEGY_LIFECYCLE](../../../motore/metodo/STRATEGY_LIFECYCLE.md),
-> [QUANT_REVIEW_PROTOCOL](../../../motore/metodo/QUANT_REVIEW_PROTOCOL.md), [[04_quant_metodologia]], `motore/core/`), ma fino al
+> [QUANT_REVIEW_PROTOCOL](../../../motore/metodo/QUANT_REVIEW_PROTOCOL.md), [[04_quant_metodologia/principles|04_quant_metodologia]], `motore/core/`), ma fino al
 > 03/10/2026 non diceva **come si arriva a un'ipotesi che valga la pena verificare**. La fase RICERCA del ciclo
 > di vita era un riquadro con scritto "razionale economico". Il risultato: si cercava **per elenco** (video,
 > canali, materiale del socio) e si passava ogni candidato alla macchina dei verdetti. Questo modulo rovescia
@@ -56,7 +56,7 @@ quelle che descrivono un **meccanismo economico**.
 |---|---|---|---|---|---|
 | 1 | **Premio per il rischio** | chi vuole scaricare un rischio (si copre, vuole liquidita', non sopporta i crolli) | compra un'**assicurazione**: non e' un errore | media positiva, **asimmetria negativa**, crolli rari e grandi | quando il rischio smette di esserci o il premio si affolla (il carry G10 dopo il 2008) |
 | 2 | **Flusso forzato / vincolo** | chi **deve** comprare o vendere a prescindere dal prezzo (ribilanciamenti, roll, coperture obbligate, liquidazioni, fixing) | il vincolo e' istituzionale (prospetto, mandato, margine, regola) | piccolo, frequente, **ancorato al calendario o all'orario**, capacita' limitata | quando il flusso diventa prevedibile e troppi lo anticipano |
-| 3 | **Errore comportamentale** | chi reagisce in modo sistematicamente sbagliato (in ritardo, in eccesso, per attenzione o disposizione) | non sa di sbagliare | dipende: il momentum ha code negative, la reversione e' piu' simmetrica | **dopo la pubblicazione** (McLean-Pontiff 2016, abstract letto l'08/10: [[10_indicatori_tecnici]] §3.4) e con l'automazione |
+| 3 | **Errore comportamentale** | chi reagisce in modo sistematicamente sbagliato (in ritardo, in eccesso, per attenzione o disposizione) | non sa di sbagliare | dipende: il momentum ha code negative, la reversione e' piu' simmetrica | **dopo la pubblicazione** (McLean-Pontiff 2016, abstract letto l'08/10: [[10_indicatori_tecnici/principles|10_indicatori_tecnici]] §3.4) e con l'automazione |
 | 4 | **Informazione o analisi** | chi e' meno informato o elabora peggio | non lo sa o non puo' fare altrimenti | dipende dall'informazione | quando l'informazione diventa pubblica o economica |
 | 5 | **Velocita' / microstruttura** | chi arriva dopo | non ha l'infrastruttura | molti piccoli guadagni | con la corsa tecnologica: vince chi e' piu' veloce |
 
@@ -93,7 +93,7 @@ In quest'ordine. Ci si ferma alla prima risposta mancante.
    mese si vede attorno a fine mese; un premio di copertura si vede nel rendimento di roll dei futures, non in
    un CFD.
 5. **Forma del rendimento.** Asimmetria, frequenza, crolli: decide la metrica. Su un premio con code negative
-   lo Sharpe da solo inganna ([[04_quant_metodologia]], [[05_portfolio_rischio]]).
+   lo Sharpe da solo inganna ([[04_quant_metodologia/principles|04_quant_metodologia]], [[05_portfolio_rischio/principles|05_portfolio_rischio]]).
 6. **Accessibilita'.** Strumento (CFD o futures), capitale minimo, costi, swap, broker. Su COT e carry e' la
    domanda che ha chiuso tutto: va fatta **prima**, non dopo.
 7. **Potenza.** Quanti anni, eventi o strumenti indipendenti servono per vedere l'effetto atteso
@@ -115,7 +115,7 @@ Servono a scegliere **cosa leggere** nelle fonti del §6, non cosa testare. Ognu
   - coperture di fine giornata degli ETF a leva e dei market maker (indici, ultima mezz'ora; momentum
     intraday: Gao-Han-Li-Zhou 2018 da confermare; Baltussen et al. 2021 abstract letto l'08/10, lega il
     momentum dell'ultima mezz'ora alle coperture di gamma dei market maker di opzioni e degli ETF a leva:
-    [[10_indicatori_tecnici]] §2). **Testato e CLOSED il 12/10** (DECISIONS 2026-10-12 (2)): non riproporre;
+    [[10_indicatori_tecnici/principles|10_indicatori_tecnici]] §2). **Testato e CLOSED il 12/10** (DECISIONS 2026-10-12 (2)): non riproporre;
   - scadenze delle opzioni sugli indici.
 
   ⚠️ Tutti cadono vicino al perimetro gia' chiuso dell'intraday sugli indici (ORB, London breakout), dove i
@@ -131,7 +131,7 @@ Servono a scegliere **cosa leggere** nelle fonti del §6, non cosa testare. Ognu
 | Pedersen, *Efficiently Inefficient* (2015) | strategie dei fondi spiegate dal "chi paga", con interviste ai gestori | classi 1-3 |
 | Harris, *Trading and Exchanges* (2003) | chi sta dall'altra parte di ogni scambio, tipi di trader e perche' guadagnano o perdono | classi 2, 4, 5 |
 | McLean, Pontiff, *Journal of Finance* (2016) | quanto si riducono le anomalie dopo la pubblicazione | decadimento, classe 3 |
-| Harvey, Liu, Zhu, *Review of Financial Studies* (2016) | quante "scoperte" sono rumore, con soglie di t piu' alte | fa da ponte con [[04_quant_metodologia]] |
+| Harvey, Liu, Zhu, *Review of Financial Studies* (2016) | quante "scoperte" sono rumore, con soglie di t piu' alte | fa da ponte con [[04_quant_metodologia/principles|04_quant_metodologia]] |
 
 Titoli e anni sono dalla mia memoria (**da confermare** all'acquisizione). Ogni fonte entra da `_INTAKE.md` con
 il metodo di sempre: si raccolgono le regole e i meccanismi, si scartano le statistiche dichiarate senza
@@ -150,8 +150,8 @@ campione.
 ## Collegamenti
 
 - [STRATEGY_LIFECYCLE §1](../../../motore/metodo/STRATEGY_LIFECYCLE.md): questo modulo e' la fase RICERCA del loop; §8 per la provenienza.
-- [[04_quant_metodologia]] (verifica), [[05_portfolio_rischio]] (premi, VRP, asimmetria), [[03_regimi_macro]] (canali macro).
-- [[10_indicatori_tecnici]]: questa griglia applicata agli indicatori (quale grandezza misurano, chi paga). Le sue Fonti danno il livello di verifica di McLean-Pontiff 2016 e Baltussen et al. 2021 (abstract letto) e di Gao-Han-Li-Zhou 2018 (ancora solo sintesi del motore di ricerca).
+- [[04_quant_metodologia/principles|04_quant_metodologia]] (verifica), [[05_portfolio_rischio/principles|05_portfolio_rischio]] (premi, VRP, asimmetria), [[03_regimi_macro/principles|03_regimi_macro]] (canali macro).
+- [[10_indicatori_tecnici/principles|10_indicatori_tecnici]]: questa griglia applicata agli indicatori (quale grandezza misurano, chi paga). Le sue Fonti danno il livello di verifica di McLean-Pontiff 2016 e Baltussen et al. 2021 (abstract letto) e di Gao-Han-Li-Zhou 2018 (ancora solo sintesi del motore di ricerca).
 - [Mappa del ciclo di vita](../../../decisioni/mappa/01-ciclo-di-vita-e-gate.md), passo 1.
 - [Ricerca nel repo del 03/10](../../registro/referti/ricerca_repo_2026-10-03.md): l'inventario che ha mostrato il buco.
 - Kichev ([insight_da_yt](../../fonti/sorgenti/insight_da_yt/kichev_first_principles_+_yush_orderflow_2026-08-14.md) §3-4): concorrenza e decadimento, la fonte umana gia' in casa piu' vicina a questa griglia.

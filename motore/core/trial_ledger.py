@@ -28,6 +28,7 @@ Uso
     python -m motore.core.trial_ledger              # stato + verifica
     python -m motore.core.trial_ledger --futilita 250   # soglia di futilita' a 250 osservazioni
     python -m motore.core.trial_ledger --check      # solo verifica, exit 1 se qualcosa non torna
+    python -m motore.core.trial_ledger --spazio     # spazio di ricerca: grandezze, chi le ha misurate, cosa le riapre
 """
 from __future__ import annotations
 
@@ -39,7 +40,7 @@ from math import sqrt
 from typing import Optional
 
 __all__ = ["load", "famiglia", "futility_sharpe", "verifica", "tabella", "MOTIVI_CHIUSURA", "GRANDEZZE",
-           "NON_GRANDEZZE", "grandezze_condivise"]
+           "NON_GRANDEZZE", "grandezze_condivise", "spazio", "righe_dati_backlog", "CAMPI_RIAPRE"]
 
 ROOT = next(str(p) for p in Path(__file__).resolve().parents if (p / "pyproject.toml").exists())
 LEDGER = os.path.join(ROOT, "decisioni", "trial_ledger.json")
@@ -71,6 +72,16 @@ CONGELATE_21_11 = {"livelli": 384, "nxt": 2, "opening_range": None, "tsmom": 8, 
                    "london_breakout": None, "forexgump_signals": 1, "mr_indici_rsi2": 1, "momentum_ultima_mezzora": 1}
 ESENTI_PARENTELA = tuple(CONGELATE_21_11)
 DECISIONS_MD = os.path.join(ROOT, "decisioni", "DECISIONS.md")
+BACKLOG_MD = os.path.join(ROOT, "decisioni", "BACKLOG_RICERCA.md")
+# Cosa riapre una famiglia CLOSED (DECISIONS 2026-11-09; fatto il 30/11, DECISIONS 2026-11-30). `riapre_con`:
+#   null = le fonti non scrivono una condizione propria: valgono solo la regola generale (LIFECYCLE §7, evidenza
+#          esterna nuova) e il forward della stessa regola a 0 trial (§7b);
+#   {"condizioni": [...], "non_riaprono": [...], "dati": ["G2", ...], "fonte": "DECISIONS AAAA-MM-GG ..."} = condizioni
+#          e divieti scritti per quella famiglia, alla lettera della fonte (i divieti per intero: sono le porte
+#          laterali chiuse, sez.7); `dati` = righe della sezione G del backlog che servono (vuoto se nessun dato da
+#          comprare la riapre; i dati gia' in casa si scrivono nella condizione). Serve a scegliere quali dati comprare
+#          per primi (DECISIONS 2026-11-07).
+CAMPI_RIAPRE = ("condizioni", "non_riaprono", "dati", "fonte")
 
 
 def load(path: str = LEDGER) -> dict:
@@ -278,6 +289,7 @@ def verifica(dati: Optional[dict] = None, registro: Optional[dict] = None) -> li
                 problemi.append("%s motivo_chiusura '%s' sconosciuto" % (eti, f["motivo_chiusura"]))
         elif f.get("motivo_chiusura") is not None:
             problemi.append("%s ha un motivo_chiusura ma non e' CLOSED" % eti)
+        problemi += _verifica_riapre_con(f, eti)
         gr = f.get("grandezze")
         if not gr:
             problemi.append("%s grandezze non dichiarate: senza, 'stessa grandezza = stessa famiglia' non si "
@@ -384,6 +396,102 @@ def _fonte_mancante(fonte: str) -> list:
         if not os.path.exists(os.path.join(ROOT, path)):
             out.append("pre-registrazione %s non trovata nel repo" % path)
     return out
+
+
+def righe_dati_backlog(path: str = BACKLOG_MD) -> dict:
+    """Righe della sezione G del backlog (dati mancanti): {"G7": "Tick + book (order flow)", ...}."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            testo = fh.read()
+    except OSError:
+        return {}
+    return {m.group(1): m.group(2).replace("*", "").strip()
+            for m in re.finditer(r"^\| \*\*(G\d+)\*\* \| ([^|]*)\|", testo, flags=re.M)}
+
+
+def _verifica_riapre_con(f: dict, eti: str, righe_g: Optional[dict] = None) -> list:
+    """Ogni famiglia CLOSED dichiara cosa la riapre (`riapre_con`, anche null); le altre non lo dichiarano."""
+    out = []
+    if f.get("stato") != "CLOSED":
+        if f.get("riapre_con") is not None:
+            out.append("%s ha un riapre_con ma non e' CLOSED" % eti)
+        return out
+    if "riapre_con" not in f:
+        return ["%s CLOSED senza riapre_con (null se le fonti non scrivono una condizione propria: valgono solo "
+                "LIFECYCLE sez.7 e 7b)" % eti]
+    r = f["riapre_con"]
+    if r is None:
+        return out
+    if not isinstance(r, dict) or set(r) != set(CAMPI_RIAPRE):
+        return ["%s riapre_con: servono esattamente i campi %s" % (eti, ", ".join(CAMPI_RIAPRE))]
+    cond = r["condizioni"]
+    if not isinstance(cond, list) or not cond or not all(isinstance(c, str) and c.strip() for c in cond):
+        out.append("%s riapre_con: condizioni vuote (se la fonte non ne scrive, il campo vale null)" % eti)
+    nr = r["non_riaprono"]
+    if not isinstance(nr, list) or not all(isinstance(c, str) and c.strip() for c in nr):
+        out.append("%s riapre_con: non_riaprono deve essere una lista di frasi (vuota se la fonte non ne scrive)" % eti)
+    fonte = r["fonte"]
+    if not isinstance(fonte, str) or not fonte.strip():
+        out.append("%s riapre_con senza fonte: una condizione non scritta in una fonte e' inventata" % eti)
+    else:
+        out += ["%s riapre_con: %s" % (eti, m) for m in _fonte_mancante(fonte)]
+    dati = r["dati"]
+    if not isinstance(dati, list):
+        out.append("%s riapre_con: dati deve essere una lista (vuota se nessun dato la riapre)" % eti)
+    else:
+        righe_g = righe_dati_backlog() if righe_g is None else righe_g
+        ignote = [d for d in dati if d not in righe_g]
+        if ignote:
+            out.append("%s riapre_con: dati %s non sono righe della sezione G del backlog" % (eti, ignote))
+    return out
+
+
+def spazio(dati: Optional[dict] = None, righe_g: Optional[dict] = None) -> str:
+    """Vista unica dello spazio di ricerca: per grandezza, chi l'ha gia' misurata e cosa la riapre; poi i dati che
+    riaprirebbero qualcosa (per scegliere cosa comprare). Le strade chiuse in partenza stanno in BACKLOG §H."""
+    dati = dati or load()
+    righe_g = righe_dati_backlog() if righe_g is None else righe_g
+    fam = dati["famiglie"]
+    out = ["SPAZIO DI RICERCA - contatore aggiornato %s (LIFECYCLE sez.3 e 7)" % dati.get("aggiornato"), "=" * 96]
+    for g in [x for x in GRANDEZZE if x not in NON_GRANDEZZE] + list(NON_GRANDEZZE):
+        chi = [f for f in fam if g in (f.get("grandezze") or [])]
+        etichetta = g + (" (etichetta, non grandezza)" if g in NON_GRANDEZZE else "")
+        if not chi:
+            out.append("%-22s nessuna famiglia nel contatore (prima di cercarci: BACKLOG sez.H, chiuse in partenza)"
+                       % etichetta)
+            continue
+        out.append(etichetta)
+        for f in sorted(chi, key=lambda x: (x["stato"] == "CLOSED", x["id"])):
+            if f["stato"] != "CLOSED":
+                out.append("  %-24s %s (stato della pre-registrazione; se e' ferma o in corso lo dice l'ultima voce "
+                           "di DECISIONS)" % (f["id"], f["stato"]))
+                continue
+            r = f.get("riapre_con")
+            cosa = ("solo sez.7/7b" if r is None else
+                    "; ".join(r["condizioni"]) + (" [dati: %s]" % ", ".join(r["dati"]) if r["dati"] else ""))
+            out.append("  %-24s CLOSED %-9s riapre: %s" % (f["id"], f.get("motivo_chiusura") or "?", cosa))
+            if r is not None and r["non_riaprono"]:
+                out.append("  %-24s %-16s NON la riaprono: %s" % ("", "", "; ".join(r["non_riaprono"])))
+    out.append("")
+    out.append("DATI DA RACCOGLIERE O COMPRARE CHE RIAPRIREBBERO UNA FAMIGLIA (sezione G del backlog; MDE calcolato "
+               "prima):")
+    per_dato = {}
+    for f in fam:
+        r = f.get("riapre_con") if f["stato"] == "CLOSED" else None
+        for d in (r or {}).get("dati", []):
+            per_dato.setdefault(d, []).append(f["id"])
+    if not per_dato:
+        out.append("  nessuno")
+    for d in sorted(per_dato, key=lambda x: int(x[1:])):
+        out.append("  %-4s %-40s -> %s" % (d, righe_g.get(d, "?")[:40], ", ".join(per_dato[d])))
+    solo = [f["id"] for f in fam if f["stato"] == "CLOSED" and f.get("riapre_con") is None]
+    if solo:
+        out.append("")
+        out.append("senza condizione propria (solo evidenza esterna nuova, sez.7, o forward della stessa regola, "
+                   "sez.7b): %s" % ", ".join(solo))
+    out.append("")
+    out.append("non letto da qui: le strade chiuse in partenza (BACKLOG_RICERCA sez.H) e le idee in coda (sez.I)")
+    return "\n".join(out)
 
 
 def _verifica_id_e_congelate(dati: dict) -> list:
@@ -555,7 +663,10 @@ def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     dati = load()
     solo_check = "--check" in argv
-    if not solo_check:
+    if "--spazio" in argv:
+        print(spazio(dati))
+        print()
+    elif not solo_check:
         print(tabella(dati))
         print()
 

@@ -350,6 +350,11 @@ cambia entrambe le parti conta anche nella famiglia CLOSED e procede nella famig
 trial, se consuma un round della famiglia chiusa e quale conteggio usa il DSR non sono ancora scritti e si decidono a
 mano (DECISIONS 2026-11-21 (3)).
 
+**Dove sta scritto cosa riapre una famiglia** (dal 2026-11-30): campo `riapre_con` del contatore, con le condizioni
+e i divieti (`non_riaprono`, per intero) alla lettera della fonte, e le righe della sezione G del backlog da comprare; `null` = la fonte non ne scrive una
+propria, valgono solo questo paragrafo e il §7b. Vista d'insieme: `python -m motore.core.trial_ledger --spazio`.
+Il campo registra condizioni gia' decise: non ne crea, e una condizione nuova si scrive prima in DECISIONS.
+
 Qualunque altra riapertura è il bias di conferma che si ripresenta col cappello. *Precedente
 vincolante: la ricerca livelli è CHIUSA — non riproporre "testiamo i livelli".*
 

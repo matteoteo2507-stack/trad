@@ -16,7 +16,7 @@ tipo: blueprint
 
 > ⚠️ **Framing onesto.** I titoli "…To Win Every Single Trade" sono **marketing**; le tecniche
 > sotto sono **standard accademici reali** (Grinold-Kahn, ADF, IC/IR, PPO). Tutto va comunque
-> **dietro il nostro gate** (DSR/PBO/costi, [[04_quant_metodologia]]), mai preso sulla fiducia del
+> **dietro il nostro gate** (DSR/PBO/costi, [[04_quant_metodologia/principles|04_quant_metodologia]]), mai preso sulla fiducia del
 > demo — stessa regola della Markov 2.0.
 
 ## Chi è (e limiti d'accesso)
@@ -30,7 +30,7 @@ camera"). Gli "Article" long-form su X sono **gated senza login** → substance 
 
 | # | Articolo | Cuore tecnico | Nostro stato |
 |---|---|---|---|
-| 1 | **Hedge Fund Method / Markov** | regime → matrice transizione → stickiness → segnale `P(bull)−P(bear)` | già nostro ([[markov_regime_skill]] + FIX 1 in [[04_quant_metodologia]]) |
+| 1 | **Hedge Fund Method / Markov** | regime → matrice transizione → stickiness → segnale `P(bull)−P(bear)` | già nostro ([[markov_regime_skill]] + FIX 1 in [[04_quant_metodologia/principles|04_quant_metodologia]]) |
 | 2 | **Time Series Model** | lag/differencing, **lookback scelto per correlazione** con holding period, OLS vs WLS, **stazionarietà (ADF)** | da assorbire on-demand |
 | 3 | **Linear Regression → Alpha Signals** | isolare **alpha da beta**, p-value, **OOS testing**, single→multi-factor | da assorbire on-demand |
 | 4 | **50 Weak Signals → 1 Trade** | **Fundamental Law of Active Management** (Grinold): `IR = IC·√breadth` — combinare molti segnali deboli batte cercarne 1 forte; procedura 11-step | rilevante (ensemble/ortogonalità) |
@@ -40,9 +40,9 @@ camera"). Gli "Article" long-form su X sono **gated senza login** → substance 
 
 ## Insight trasversali da assorbire (quando serve)
 - **Fundamental Law**: `IR = IC·√breadth`. Molti segnali deboli quasi-indipendenti > un segnale
-  forte. Si lega alla nostra ortogonalità ([[05_portfolio_rischio]], quant §7).
+  forte. Si lega alla nostra ortogonalità ([[05_portfolio_rischio/principles|05_portfolio_rischio]], quant §7).
 - **Disjoint bars**: misurare IC/persistenza su barre **non sovrapposte** → già assorbito come
-  metodologia ([[04_quant_metodologia]] §7); cross-confermato anche dal thread r/quant.
+  metodologia ([[04_quant_metodologia/principles|04_quant_metodologia]] §7); cross-confermato anche dal thread r/quant.
 - **Autocorrelazione del segnale = proxy del turnover**: matcha la velocità di decadimento dell'IC
   col turnover per massimizzare il profitto netto.
 - **Vol-targeting** (scala la size per tenere σ annua ~15%) e **regime filter** (`MA20>MA100`,
@@ -80,8 +80,8 @@ safety-check, VPS 24/7, `trades.csv` tax-ready, MACD da candele grezze) · `clau
 
 ## Collegamenti
 - [[markov_regime_skill]] — video 1 della serie, già nel workspace (con i 3 fix della 2.0).
-- [[04_quant_metodologia]] §7 — disjoint/stride sampling (assorbito da qui).
-- [[05_portfolio_rischio]] — ortogonalità / Fundamental Law / vol-targeting.
+- [[04_quant_metodologia/principles|04_quant_metodologia]] §7 — disjoint/stride sampling (assorbito da qui).
+- [[05_portfolio_rischio/principles|05_portfolio_rischio]] — ortogonalità / Fundamental Law / vol-targeting.
 - [`_INTAKE.md`](../../../decisioni/_INTAKE.md) — stato di questa fonte (`parcheggiato/reference`).
 
 ## Fonti

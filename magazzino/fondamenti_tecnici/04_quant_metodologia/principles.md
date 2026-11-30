@@ -132,7 +132,7 @@ Riduce la probabilità di overfitting e produce set di parametri più robusti. I
 
 **Dominio di validità (mappa dei modelli).** Il walk-forward valida la **persistenza di un edge** su regimi già visti; **non** predice il **timing di un evento di coda inedito** (il 2008 non era nel walk-forward del 2007). Sono due domande diverse e non vanno confuse:
 - *"Questa strategia regge fuori campione / cambia regime?"* → sì, è il lavoro del walk-forward (e dell'holdout: vedi [[feedback_backtest_long_history_falsification|storico=laboratorio di falsificazione]]).
-- *"Sopravvivrò al prossimo crash?"* → **no backtest lo certifica**; è una questione di **posizionamento per la sopravvivenza** (hedge/optionality), non di predizione (vedi [[05_portfolio_rischio]] §Tail risk).
+- *"Sopravvivrò al prossimo crash?"* → **no backtest lo certifica**; è una questione di **posizionamento per la sopravvivenza** (hedge/optionality), non di predizione (vedi [[05_portfolio_rischio/principles|05_portfolio_rischio]] §Tail risk).
 
 Non è "il walk-forward è inutile" (falso, ci ha appena salvati sull'ORB): è che lo storico serve a **falsificare** un edge, non a promettere immunità dai tail. Domìni separati, entrambi necessari.
 
@@ -184,7 +184,7 @@ Il **CAGR** (crescita composta annua: il tasso costante che replica il valore fi
 
 - Benchmark di realtà: l'**S&P 500** ha un CAGR reale (inflation-adjusted) storico di **~7.5%/anno**. Un edge che implica CAGR molto sopra questo, sostenuto per anni, richiede prove straordinarie.
 - **Rule of 72**: anni per raddoppiare $\approx 72/\text{CAGR}\%$. A 7.5% → ~9.6 anni per il ×2, ~19 per il ×4, ~29 per il ×8. Modello mentale rapido per sentire se un claim di raddoppio è realistico.
-- Caveat: il CAGR **liscia la volatilità** e assume reinvestimento allo stesso tasso → misura crescita passata, non rischio né garanzia futura. Da leggere sempre col volatility drag e il drawdown accanto (vedi [[05_portfolio_rischio]]).
+- Caveat: il CAGR **liscia la volatilità** e assume reinvestimento allo stesso tasso → misura crescita passata, non rischio né garanzia futura. Da leggere sempre col volatility drag e il drawdown accanto (vedi [[05_portfolio_rischio/principles|05_portfolio_rischio]]).
 
 ### 9. Pre-mortem: le direzioni principali di rischio (il complemento qualitativo)
 
@@ -289,7 +289,7 @@ strumenti correlati non sono indipendenti.
 
 ## Collegamenti
 
-- [[03_regimi_macro]] — l'edge è condizionato al regime; un backtest "tutto in regime favorevole" è una forma di selection bias.
+- [[03_regimi_macro/principles|03_regimi_macro]] — l'edge è condizionato al regime; un backtest "tutto in regime favorevole" è una forma di selection bias.
 - [`06_stock_selection`](../06_stock_selection) — dove il survivorship bias morde di più (universo equity).
 - [`motore/core/quant_metrics.py`](../../../motore/core/quant_metrics.py) — implementazione dei rimedi: DSR, PBO via CSCV, CPCV (purging+embargo), walk-forward, Monte Carlo permutation, White's Reality Check, BCa bootstrap CI sul metric osservato (`bca_bootstrap_ci`).
 - [`motore/metodo/QUANT_REVIEW_PROTOCOL.md`](../../../motore/metodo/QUANT_REVIEW_PROTOCOL.md) — protocollo passo-passo che applica questa teoria.
@@ -300,5 +300,5 @@ strumenti correlati non sono indipendenti.
 ## Fonti
 
 - `_sorgenti/Quant backtest notes.txt` (~95 righe) — distillato fedele: i 3 bias cardinali, esempi (Sharpe ~3→crollo per look-ahead; MA (7,12) IS positivo / OOS ~ -1.8; aerei WWII per survivorship), walk-forward, costi secondari, metafora "scena del crimine".
-- `_sorgenti/Nuove nozioni teoriche 2026-07-16.txt` (Quant Guild) — tasselli distillati qui: **CAGR come BS-test + Rule of 72** (§8) e il **caveat sul dominio del walk-forward** (valida persistenza edge, non predice tail; §4). Il grosso del file (portfolio/rischio/tail) è distillato in [[05_portfolio_rischio]]. Tracciato in [`_INTAKE.md`](../../../decisioni/_INTAKE.md).
-- `_sorgenti/Appunti misti 2026-08-04.txt` — blocco 2 ("Understanding and Evaluating Risk in Financial Markets"). Distillato in §9: **direzioni principali di rischio / pre-mortem**, con esempio svolto sui segnali mentore. La tesi forte della fonte ("i modelli quantitativi non misurano il rischio forward") è **mappata come conflitto per domìni**, non assorbita: vedi [`DECISIONS.md`](../../../decisioni/DECISIONS.md) §Mappa dei modelli. Blocchi 1/3/4 dello stesso file: vedi [[08_asset_allocation_passiva]], [[03_regimi_macro]] e [`_INTAKE.md`](../../../decisioni/_INTAKE.md).
+- `_sorgenti/Nuove nozioni teoriche 2026-07-16.txt` (Quant Guild) — tasselli distillati qui: **CAGR come BS-test + Rule of 72** (§8) e il **caveat sul dominio del walk-forward** (valida persistenza edge, non predice tail; §4). Il grosso del file (portfolio/rischio/tail) è distillato in [[05_portfolio_rischio/principles|05_portfolio_rischio]]. Tracciato in [`_INTAKE.md`](../../../decisioni/_INTAKE.md).
+- `_sorgenti/Appunti misti 2026-08-04.txt` — blocco 2 ("Understanding and Evaluating Risk in Financial Markets"). Distillato in §9: **direzioni principali di rischio / pre-mortem**, con esempio svolto sui segnali mentore. La tesi forte della fonte ("i modelli quantitativi non misurano il rischio forward") è **mappata come conflitto per domìni**, non assorbita: vedi [`DECISIONS.md`](../../../decisioni/DECISIONS.md) §Mappa dei modelli. Blocchi 1/3/4 dello stesso file: vedi [[08_asset_allocation_passiva/principles|08_asset_allocation_passiva]], [[03_regimi_macro/principles|03_regimi_macro]] e [`_INTAKE.md`](../../../decisioni/_INTAKE.md).

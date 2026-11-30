@@ -257,7 +257,7 @@ I **decenni persi** (10+ anni a rendimento reale ~0 o negativo) sono reali e ric
 - **Velenoso fiscalmente per un PAC italiano**: ogni uscita/rientro realizza plus al **26%** + spread + whipsaw; il timing 200-MA è marginale-o-negativo **dopo costi e tasse** OOS.
 - **La fonte si auto-confuta**: giorni migliori e peggiori sono **clusterati** nei bear (90% dei 20 migliori sotto la MM200) → uscire ti fa perdere i rimbalzi. È un argomento *contro* il timing. **Misurato sui nostri dati il 13/10** (S&P 500 giornaliero 2012-2026): togliendo insieme i giorni migliori e i peggiori il risultato non cambia, quindi la statistica dei "giorni migliori persi" non dice nulla sul tempismo in generale; misura il costo di **vendere dopo il crollo**. Numeri nella [scheda](../../fonti/sorgenti/insight_da_yt/_triage/financial_freedom_101.md) §4.
 - **Non funziona nemmeno prima di costi e tasse.** Falsificazione indipendente (studio 2017): una regola di timing sul CAPE testata **1958-2015 non batte il buy&hold** — ~**0,5%/anno** di premio azionario lasciato sul tavolo e Sharpe sostanzialmente uguale (~0,37 entrambi), *prima* di considerare fiscalità e frizioni. Le tasse IT al 26% sono quindi il secondo chiodo, non il primo.
-- **Principio**: al rischio di coda/decennio perso si risponde con **posizionamento, non predizione** ([[05_portfolio_rischio]] §Tail risk, survival-over-prediction). Allocazione + buffer + glide-path + diversificazione geografica = posizionamento. Il pilastro passivo **è già** la risposta.
+- **Principio**: al rischio di coda/decennio perso si risponde con **posizionamento, non predizione** ([[05_portfolio_rischio/principles|05_portfolio_rischio]] §Tail risk, survival-over-prediction). Allocazione + buffer + glide-path + diversificazione geografica = posizionamento. Il pilastro passivo **è già** la risposta.
 
 **5. Take-away comportamentale = input personale (cat. A).** Scegli una quota azionaria che reggi *attraverso* un −50% / 10 anni piatti. Il decennio perso è lo stress-test mentale con cui tarare quel numero — non un motivo per fare 100% equity per default né per uscire nei ribassi.
 
@@ -290,9 +290,9 @@ Il dato citato dalla fonte (16 paesi, 1900-2011) va nella stessa direzione: rend
 
 ## Collegamenti
 
-- [[05_portfolio_rischio]] — decomposizione del rischio (idiosincratico, settoriale, sistematico), CAPM, beta: base teorica per capire perche la diversificazione tramite ETF funziona e dove si ferma.
-- [[06_stock_selection]] — selezione titoli come satellite opzionale rispetto al core ETF passivo.
-- [[07_data_sources]] — fonti dati per monitorare composizione e TER degli ETF nel tempo.
+- [[05_portfolio_rischio/principles|05_portfolio_rischio]] — decomposizione del rischio (idiosincratico, settoriale, sistematico), CAPM, beta: base teorica per capire perche la diversificazione tramite ETF funziona e dove si ferma.
+- [[06_stock_selection/principles|06_stock_selection]] — selezione titoli come satellite opzionale rispetto al core ETF passivo.
+- [[07_data_sources/reference|07_data_sources]] — fonti dati per monitorare composizione e TER degli ETF nel tempo.
 - [../../docs/INVESTING_PILLAR_PLAN.md](../../../esercizio/pac/INVESTING_PILLAR_PLAN.md) — piano dei due secchi (accumulo vs liquidita): il contesto operativo in cui applicare questi principi.
 - [../../docs/INVESTMENT_ALGO_DESIGN.md](../../dormienti/docs/INVESTMENT_ALGO_DESIGN.md) — design del sistema di investimento algoritmico che automatizza DCA e ribilanciamento.
 

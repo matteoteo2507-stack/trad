@@ -13,6 +13,63 @@
 
 ---
 
+## 2026-11-30 — Cassetta d'uscita dell'hub svuotata: **spazio di ricerca nel contatore** (`riapre_con`, `--spazio`) prima di I4, copier via `fonti`, wikilink ai moduli, Antifragile parcheggiato; 0 trial
+
+Sessione su `trad` dopo il rituale del 29/11 (pending dell'hub, sezione `trad`; healthcheck del 29/11). Ogni voce
+verificata sull'oggetto (file, contatore, commit), non sulla pending.
+
+1. **Spazio di ricerca residuo** (Matteo: **prima di I4**, in questa sessione). Il campo `riapre_con` deciso il 09/11
+   (voce 2026-11-09) non esisteva. Ora ogni famiglia CLOSED lo dichiara: `null` = la fonte non scrive una condizione
+   propria, valgono solo LIFECYCLE §7 e §7b (8 famiglie: nxt, opening_range, tsmom, meanrev_vol, seasonality_tom,
+   round_grid, meanrev_kichev, london_breakout); oppure condizioni e divieti (`non_riaprono`) alla lettera delle voci
+   di chiusura, con le righe G del backlog da comprare (7 famiglie). `--check` lo fa rispettare, `python -m
+   motore.core.trial_ledger --spazio` e' la vista unica (per grandezza: chi l'ha misurata, cosa la riapre, cosa non la
+   riapre; dati che riaprono qualcosa). Il campo **registra** condizioni gia' decise e non ne crea (LIFECYCLE §7).
+   Unico dato della sezione G che oggi riapre una famiglia: **G2** (journal del socio, Gump: gratis, in raccolta). I
+   futures CME a 1 minuto di I4 (in casa dall'11/11, un anno, licenza da chiarire) toccano le condizioni di `livelli`
+   (solo il low volume node, B5) e di `momentum_ultima_mezzora`, ma non sono una riga G e per `momentum_ultima_mezzora`
+   si sovrappongono alla finestra gia' vista (dati di scoperta, §7a). **Da decidere da Matteo**: (i) se quell'anno di
+   futures valga come "fonte dati nuova" per quelle due condizioni (oggi non e' deciso, e il campo lo dice); (ii) una
+   riga G per "volume e futures da borsa" con storico lungo, se la vuole come voce d'acquisto. `opening_range` resta
+   `null` (nessuna condizione propria), ma ha un divieto scritto dopo la chiusura: l'ORB condizionato al segno del GEX
+   e' una riapertura, e un esito del GEX non e' evidenza (2026-11-24 (7)). Gatekeeper: **BLOCCA** sulla prima versione (G7, cioe' il
+   book, messa dove la condizione chiede volume vero o futures; divieti omessi per trend_momentum, struttura,
+   forexgump_signals, livelli; questa voce mancante), corretto nello stesso diff; riserve applicate (fonte del campo
+   = 2026-11-09; secondo vincolo di `livelli` da 2026-08-22; vista senza "LIBERA" per la candela, che e' chiusa in
+   partenza in §H; `volatilita` APPROVATA marcata come stato della pre-registrazione; `decisioni/README.md`). Seconda
+   passata: **BLOCCA** su una frase che creava una condizione ("conta come fonte nuova solo con la potenza calcolata
+   prima"), tolta; divieti aggiunti per struttura (blocco per ogni disegno dopo N1, nessuna variante esplorativa),
+   momentum_ultima_mezzora (anno 2022, file europei, GEX) e forexgump_signals (backtest al prezzo postato, descrittive).
+   Terza passata, ristretta al delta: **PASSA**, senza riserve.
+   Le passate sono dello stesso modello e contano come una fonte sola: la corrispondenza alla lettera di `livelli` e
+   `struttura` la controlla anche Matteo. **Debito**: un divieto scritto in una voce successiva alla chiusura va portato
+   a mano in `riapre_con`; nessun codice controlla che il testo sia alla lettera.
+2. **Copier** (Matteo, su proposta di Claude, supera l'ok del 25/11): nessuna riga propria nel contatore.
+   `COPIER_EXECUTION_PREREGISTRATION.md` sta nelle `fonti` di `mentor_signals` dal 09/11: stessa fonte, stesso segnale;
+   una riga propria conterebbe due volte la famiglia. La riga dello stato atteso della mappa 01 accetta la
+   corrispondenza via `fonti` (14 pre-registrazioni su 14 il 30/11).
+3. **Wikilink ai moduli** (Matteo, 29/11 e 30/11): `[[NN_modulo]]` → `[[NN_modulo/principles|NN_modulo]]`, `07` →
+   `reference` (non ha `principles.md`); 98 link in 21 file fra `trad` e hub. Gli `aliases` del 27/09 restano ma non
+   risolvevano. Da verificare da Matteo in Obsidian.
+4. **Antifragile** (Taleb, scheda dell'hub): quattro buchi di metodo **parcheggiati, non gate**, ognuno col caso che lo
+   apre (riga in [`_INTAKE.md`](_INTAKE.md)): fragilita' ωB / tail vega, short gamma nascosto, 1/n con correlazione 1
+   nello stress, revisioni di Claude non indipendenti. La condizione della pending (volatilita' non interrotta) e'
+   caduta il 29/11 con la famiglia ferma. Se Matteo vuole la (19) nel metodo, si scrive in una voce nuova.
+5. **Registro delle previsioni**: il punto sul volume della voce 2026-10-25 (8) (MDE = 2,80 × dispersione / √n, domande
+   sullo stesso evento contano una, centinaia di domande) e la quota dell'hub (1 a trimestre) sono negli Aperti di
+   `projects/geopolitica.md` dell'hub.
+6. **Prop-lab** (mappa 14): le due righe aspettano i dati di Matteo (cosa manca nel repo del socio; regole verificate
+   con firm, data e pagine); restano nella pending dell'hub.
+7. **Dal healthcheck del 29/11**: riga I1 del backlog allineata a 2026-11-29 (2); `VOLATILITA_PREREGISTRATION.md`
+   `aggiornato` 2026-11-29 e `metrica_corrente` aggiornata (stato APPROVATA lasciato, come dice la (2));
+   `TSMOM_PREREGISTRATION.md` senza il rimando al piano sparito; voce arretrata del 14/11 nel registro delle modifiche
+   (un errore rende il controllo GUASTO, riprese sullo stesso commit).
+
+Mappa: [01-ciclo-di-vita-e-gate](mappa/01-ciclo-di-vita-e-gate.md); voci in `mappa/_modifiche.md` (da_rivedere).
+Nessuno stato, numero o verdetto cambiato; contatore: solo `riapre_con` e `aggiornato`.
+
+---
+
 ## 2026-11-29 (8) — Metodo: due regole dal debito di protocollo di I3 (Matteo approva); 0 trial
 
 Matteo approva le due proposte del gatekeeper della voce (7):

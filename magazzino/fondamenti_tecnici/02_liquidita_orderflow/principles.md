@@ -163,7 +163,7 @@ che perdono. Due conseguenze per noi:
 > Nota su evidenza: gran parte di questi concetti è **aneddotica/qualitativa** (educazione SMC retail, non studi peer-reviewed) — la narrazione "istituzionale" è un modello mentale utile, non una verità dimostrata. I livelli Fibonacci e premium/discount funzionano in larga parte per *self-fulfilling* (cfr. realismo in TRADING_PRINCIPLES §4). Triangola sempre con backtest + razionale prima di accendere capitale.
 
 ## Collegamenti
-- Fondamenti correlati: [[01_price_action]], [[03_regimi_macro]]
+- Fondamenti correlati: [[01_price_action/principles|01_price_action]], [[03_regimi_macro/principles|03_regimi_macro]]
 - Implementazioni nel repo: ../../strategies/confluence_levels/ (confluenza POC), ../../strategies/confluence_auto/ (detection S/D + POC algoritmica)
 - Riferimenti operativi: ../../TRADING_PRINCIPLES.md (§3 S/D freshness, §7 Volume Profile/POC)
   - **§3 (S/D freshness)** copre già il "consumo" delle zone S/D per esecuzione (fresh > tested) — qui la letteratura SMC aggiunge il *meccanismo*: l'OB è una zona S/D, l'absorption la valida, il 50%/MT ne misura il decadimento, e l'OB rotto diventa Breaker (cambio di polarità). Rimanda al §3 per la regola operativa "prediligi fresh / usa tested_3+ come target".

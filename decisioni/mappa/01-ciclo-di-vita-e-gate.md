@@ -189,6 +189,7 @@ righe 3-8). Il documento nasce il **04/08/2026**, dopo mesi in cui il loop girav
 python -m motore.core.trial_ledger                  # stato di ogni famiglia + verifica
 python -m motore.core.trial_ledger --futilita 250   # Sharpe minimo per famiglia, a 250 osservazioni
 python -m motore.core.trial_ledger --check          # solo verifica: exit 1 se un budget è sforato
+python -m motore.core.trial_ledger --spazio         # spazio di ricerca: per grandezza chi l'ha misurata e cosa la riapre
 ```
 
 Il gatekeeper si chiama da una sessione Claude aperta su `trad/`, con il suo nome: *"usa il
@@ -208,10 +209,11 @@ con file e riga per ogni rilievo.
 | Cosa | Valore atteso | Come si controlla | Chi |
 |---|---|---|---|
 | Contatore coerente | nessun problema | `python -m motore.core.trial_ledger --check` → exit 0 (il 02/10: exit 0) | Claude |
+| Ogni famiglia CLOSED dichiara cosa la riapre (`riapre_con`, dal 30/11) | sì: condizioni e divieti con fonte e righe G del backlog, o `null` = solo §7 e §7b | `--check` (`_verifica_riapre_con`); test in `motore/core/tests/test_trial_ledger_riapre.py` (il 30/11: 7 con condizione propria, 8 `null`; 13 test). Che il testo sia alla lettera della fonte lo controlla solo il gatekeeper | Claude |
 | Ogni famiglia CLOSED ha il motivo di chiusura | sì, o `null` dichiarato | `--check` lo controlla; il 04/11: 12 su 14 assegnati, 2 non ricostruibili (meanrev_vol, seasonality_tom) | Claude |
 | Trimestre del contatore | uguale al trimestre di calendario | campo `trimestre_corrente` di `decisioni/trial_ledger.json` contro la data di oggi (il 02/10: **Q3 invece di Q4**) | Claude |
 | Revisore indicato dai documenti di metodo | uno solo, ed è un agente che Claude Code carica | i riferimenti di `QUANT_REVIEW_PROTOCOL.md` e `STRATEGY_LIFECYCLE.md` §9 portano a `.claude/agents/` (il 02/10: **no**, portavano ad `agents/quant_reviewer.md`; il 13/10: **sì**, vecchio revisore ritirato) | Claude |
-| Ogni famiglia con una pre-registrazione ha la sua riga nel contatore | sì | confronto tra `magazzino/registro/documenti/*_PREREGISTRATION.md` e le voci del ledger | Claude |
+| Ogni famiglia con una pre-registrazione ha la sua riga nel contatore | sì: ogni `*_PREREGISTRATION.md` compare nelle `fonti` di una famiglia; una pre-registrazione di una famiglia gia' contata non ha una riga sua (COPIER_EXECUTION sta in `mentor_signals`: Matteo, 30/11) | per ogni file di `magazzino/registro/documenti/*_PREREGISTRATION.md`, il nome compare nelle `fonti` di `decisioni/trial_ledger.json` (il 30/11: 14 su 14) | Claude |
 | Ogni famiglia di strumenti ha errore di famiglia, quote e benchmark per sottofamiglia | sì | `--check` (`_verifica_strumenti`); test in `motore/core/tests/test_trial_ledger_strumenti.py` (l'11/11: 8 passano, nessuna famiglia ancora nel contatore) | Claude |
 | Un nodo uscito puo' cedere la sua quota solo con una rinuncia scritta (`quota_ceduta`, alfa 0; dal 28/11, ridisegno di `volatilita`) | si' | `--check` (`_verifica_strumenti`), test in `motore/core/tests/test_trial_ledger_strumenti.py` | Claude |
 | Il codice del ridisegno di `volatilita` e' fermo dal congelamento | si': ogni comando di `ridisegno.py` passa `verifica_catena` | i comandi stessi si fermano; test in `magazzino/registro/codice/volatilita/test_ridisegno.py` (il 28/11: 53 passano) | Claude |

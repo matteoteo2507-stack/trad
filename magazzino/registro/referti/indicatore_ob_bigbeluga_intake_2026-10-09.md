@@ -42,7 +42,7 @@ Tre pezzi, piu' un segnale.
 | 2. Ridisegna? | **il segnale no**: il pivot si usa solo dopo la conferma; nessun `request.security`, `varip` o `timenow`; i segnali richiedono `barstate.isconfirmed`. **Il disegno si'**: la zona parte dalla barra del minimo, 7 barre prima che si potesse conoscere | segnale causale, grafico ingannevole (§3) |
 | 3. Prezzi veri? | si', su candele normali | da chiedere: su che tipo di grafico lo guarda (con Heikin Ashi i riempimenti sono falsi) |
 | 4. Parametri scelti guardando il grafico? | sono i valori di default dell'autore (50; 3,5; 7; 50%) | da chiedere: li ha cambiati? Dopo aver guardato cosa? |
-| 5. Chi paga? | nessuna risposta nel codice. La narrativa e' quella degli order block ("ordini istituzionali lasciati nella zona"), aneddotica ([[02_liquidita_orderflow]]) | **pattern**: nessuna classe |
+| 5. Chi paga? | nessuna risposta nel codice. La narrativa e' quella degli order block ("ordini istituzionali lasciati nella zona"), aneddotica ([[02_liquidita_orderflow/principles|02_liquidita_orderflow]]) | **pattern**: nessuna classe |
 | 6. Quante varianti provate? | sconosciuto | da chiedere: quanti indicatori ha scorso nella libreria prima di questo |
 
 ## 3. Tre illusioni nel codice (perche' sul grafico sembra funzionare)

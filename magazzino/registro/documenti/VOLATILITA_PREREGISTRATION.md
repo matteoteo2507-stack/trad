@@ -2,9 +2,9 @@
 tipo: preregistrazione
 stato: APPROVATA
 approvata: "2026-11-13, Matteo in sessione, sul testo del commit 7dea1e3"
-aggiornato: 2026-11-20
+aggiornato: 2026-11-29
 decisione: "Matteo: gate degli strumenti e strada A (10-11/11); errore di famiglia 5% = 2,5% GARCH + 1,25% HMM + 1,25% premio di volatilita', holdout di due anni (11/11); orizzonte massimo 5 giorni, strumenti dei test piu' completi (11/11); varianti GARCH approvate, benchmark dell'HMM delegato a Claude secondo S4, premio di volatilita' a 30 giorni come definizione (13/11); dopo la prima G1: combinazione fissa nell'HMM, holdout non aperto se il controllo positivo fallisce, affermazioni per strumento, commit su branch nuovo (13/11). DECISIONS 2026-11-10, 2026-11-11, 2026-11-13"
-metrica_corrente: "passo 5 (20/11): i positivi GARCH e HMM falliscono, entrambi i nodi escono per la scelta dei parametri; con il premio uscito il 13/11 l'holdout resta sigillato. Famiglia in ridisegno su dati futuri, nessuna apertura prevista da questa pre-registrazione (DECISIONS 2026-11-20 (2))"
+metrica_corrente: "passo 5 (20/11): i positivi GARCH e HMM falliscono, entrambi i nodi escono per la scelta dei parametri; con il premio uscito il 13/11 l'holdout resta sigillato. Famiglia in ridisegno su dati futuri, nessuna apertura prevista da questa pre-registrazione (DECISIONS 2026-11-20 (2)). 29/11: il round 1 del ridisegno si chiude prima del forward (i nodi VIX e GARCH escono per potenza, D12) e la famiglia e' FERMA per scelta di Matteo; stato APPROVATA lasciato di proposito, holdout sigillato, quote riservate (DECISIONS 2026-11-29 e 2026-11-29 (2))"
 nota: "Famiglia di STRUMENTI (binario `strumenti`, STRATEGY_LIFECYCLE §8ter): niente trade, niente R, niente DSR. Verdetto sul blocco di holdout 2024-11-11 -> 2026-11-10, aperto una volta. Cinque passate G1 il 13/11: quattro BLOCCA corrette, la quinta PASSA CON RISERVE (riserva chiusa). APPROVATA da Matteo il 13/11: da qui ogni modifica di §1-§6 e' una deviazione (§10); i passi del §7 si registrano in aggiunte datate (§11)."
 ---
 
