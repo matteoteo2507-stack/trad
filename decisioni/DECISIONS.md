@@ -13,6 +13,44 @@
 
 ---
 
+## 2026-12-05 — Le scelte lasciate aperte dalla voce 2026-11-30 (Matteo): futures CME = **fonte dati nuova** per `livelli` e `momentum_ultima_mezzora`, riga **G10**; la (19) di Antifragile nel gatekeeper; 0 trial
+
+1. **Futures CME a 1 minuto come fonte nuova** (Matteo, "si" alla (i) della voce 2026-11-30, punto 1). L'anno in casa
+   dall'11/11 (`motore/data/prezzi/futures_1m/`, riga I4) **vale come fonte dati nuova** per la condizione di
+   riapertura di `livelli` (solo il low volume node, B5) e di `momentum_ultima_mezzora`. In `riapre_con` di entrambe:
+   la frase "non e' deciso" sostituita, `dati: ["G10"]`, fonte + questa voce. Cosa la decisione **non** cambia,
+   scritto perche' non venga letto come via libera:
+   - nessuna riapertura e' partita: una riapertura e' una pre-registrazione nuova della stessa famiglia (§7a), con
+     MDE calcolato prima, e i divieti `non_riaprono` restano tutti;
+   - la quota esterne 2026-Q4 e' piena (contatore, 05/12: 3 di 2-3, `momentum_ultima_mezzora` compresa): prima del
+     2027-Q1 non si pre-registra;
+   - per `momentum_ultima_mezzora` sono nuovi solo i mesi dopo `finestra_dati_fine` 2026-10-09 (circa uno, al 09-11/11);
+     il resto dell'anno e' gia' visto, cioe' dati di scoperta (§7a). Neanche lo storico della G10 prima del 06/2020 e'
+     nuovo per questa famiglia: e' il campione della fonte (futures fino a 05/2020, `nota_provenienza` del contatore), e
+     futures pre-2020 contro CFD post-2020 confondono strumento e periodo. Per questa famiglia la G10 vale solo per i
+     mesi dopo il 2026-10-09 (gatekeeper del 05/12);
+   - per `momentum_ultima_mezzora` la condizione chiede ancora un motivo dichiarato prima per cui il CFD nasconde
+     l'effetto: i futures da soli non bastano;
+   - la licenza dei futures dei soci e' ancora da chiarire (riga I4).
+2. **Riga G10 del backlog** (Matteo, "si" alla (ii)): futures CME con volume vero e storico lungo, voce d'acquisto coi
+   payout della prop (2026-11-07 e 2026-11-10), con l'MDE prima di comprare; costi e candidati nel catalogo del 27/11, in quarantena.
+3. **Revisioni di Claude non indipendenti** (Matteo, "si": la (19) di Antifragile entra nel metodo). Nel gatekeeper
+   (`.claude/agents/quant-gatekeeper.md`): le sue passate sullo stesso oggetto sono una fonte, non tante; caso
+   osservato, le tre passate del 30/11 su `riapre_con`. Il formato di output ha una sezione nuova, "Fonte di questa
+   revisione": numero della passata e punti da far verificare a una fonte indipendente (Matteo o esterna). E' una
+   regola di dichiarazione, non un gate: non blocca niente. Gli altri tre buchi di Antifragile restano parcheggiati
+   in [`_INTAKE.md`](_INTAKE.md).
+4. **Approvazione degli import** del registro epistemico dell'hub: verificata per effetto, il testo arriva espanso
+   nella sessione del 05/12.
+5. **Wikilink ai moduli** (voce 2026-11-30, punto 3): li verifica Matteo in Obsidian, aperto. Il rimedio degli
+   `aliases` del 27/09 era stato verificato sul testo e non sull'effetto: quarto incidente della voce di registro
+   dell'hub `regola-di-filtro-si-verifica-per-effetto` (Matteo, "si").
+
+Mappa: [01-ciclo-di-vita-e-gate](mappa/01-ciclo-di-vita-e-gate.md) e revisore; voci in `mappa/_modifiche.md`
+(da_rivedere). Nessuno stato, numero o verdetto cambiato; contatore: `riapre_con` di due famiglie e `aggiornato`.
+
+---
+
 ## 2026-11-30 — Cassetta d'uscita dell'hub svuotata: **spazio di ricerca nel contatore** (`riapre_con`, `--spazio`) prima di I4, copier via `fonti`, wikilink ai moduli, Antifragile parcheggiato; 0 trial
 
 Sessione su `trad` dopo il rituale del 29/11 (pending dell'hub, sezione `trad`; healthcheck del 29/11). Ogni voce

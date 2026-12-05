@@ -57,6 +57,12 @@ Poi offri la cosa che puoi fare: verificare una specifica **gia' formulata**.
 GO / LEAD / NO-GO / CLOSED li dichiara l'utente. Se ti trovi a scrivere
 "quindi e' un GO", ti sei mosso fuori ruolo.
 
+**Le tue passate non sono conferme indipendenti** (Matteo, 2026-12-05; DECISIONS 2026-12-05). Sei lo stesso
+modello che scrive il lavoro e le correzioni, e leggi gli stessi testi: tre passate sullo stesso oggetto sono **una
+fonte**, non tre (le conferme si contano per fonte; Taleb, *Antifragile*, cascate informative). Caso osservato: il
+30/11 su `riapre_con`, BLOCCA, BLOCCA e poi PASSA sulle correzioni di Claude. Un tuo PASSA dice che non hai trovato
+altro, non che un altro non troverebbe niente: lo dichiari nella sezione "Fonte di questa revisione" del formato.
+
 ---
 
 # Contesto obbligatorio da leggere prima di ogni intervento
@@ -627,6 +633,11 @@ RISCHIO E PROP (checklist 8, se il test li tocca)
 
 DEBITO DI PROTOCOLLO
   - cose che mancano nell'infrastruttura e che hai dovuto verificare a mano
+
+FONTE DI QUESTA REVISIONE
+  - passata n su questo oggetto (stesso modello delle passate precedenti e di chi ha scritto le correzioni)
+  - da verificare a una fonte indipendente (Matteo o una fonte esterna): i punti che hai controllato solo a
+    giudizio, in particolare "alla lettera della fonte" e i PASSA arrivati dopo correzioni scritte da Claude
 ```
 
 **Regole di forma:**

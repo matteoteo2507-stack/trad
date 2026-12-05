@@ -17,7 +17,7 @@ metodo: spiegazione
 È la **regola che decide quali idee ricevono capitale**, e soprattutto quali muoiono. Non trova
 strategie: le **rifiuta** finché non hanno superato una sequenza di controlli fissati in anticipo.
 Il gatekeeper la riassume con una frase di un quant esterno: *"l'edge non è il modello, è la
-macchina di rifiuto attorno al modello"* (`.claude/agents/quant-gatekeeper.md`, righe 26-29).
+macchina di rifiuto attorno al modello"* (`.claude/agents/quant-gatekeeper.md`, righe 28-31).
 
 È fatto di quattro pezzi:
 
@@ -70,7 +70,7 @@ righe 3-8). Il documento nasce il **04/08/2026**, dopo mesi in cui il loop girav
    contatore (`binario: "hub"`): se il campo manca, l'ipotesi finisce nella quota delle strategie. Il gatekeeper la controlla alla G1 (punto 10).
 2. **[G1] Pre-registrazione**, *prima* di guardare i dati: ipotesi, metriche e soglie numeriche,
    baseline random, **budget di tentativi**, divisione dei dati, costi, criteri di morte,
-   condizione di fill. Se manca anche una sola voce il gatekeeper blocca (gatekeeper, righe 77-98).
+   condizione di fill. Se manca anche una sola voce il gatekeeper blocca (gatekeeper, righe 85-115).
 3. **Backtest e rifinitura solo sul TRAIN** (~70% dei dati). Ogni rifinitura spende tentativi.
 4. **[G2] Holdout sigillato** (~30%): si apre **una volta per famiglia**, non per variante. Se lo
    guardi e poi rifinisci, è diventato train (§2).
@@ -117,6 +117,12 @@ righe 3-8). Il documento nasce il **04/08/2026**, dopo mesi in cui il loop girav
 - **Quattro domande in più, non bloccanti** (gatekeeper, Checklist 9, dal 13/10): crescita geometrica e Kelly,
   Sharpe sopra 2 come campanello, regime, contributo al book. Vengono dal primo revisore, ritirato quel giorno;
   finiscono fra le riserve e non cambiano nessun gate.
+- **Le passate del gatekeeper non sono conferme indipendenti** (dal 05/12, DECISIONS 2026-12-05; Taleb,
+  *Antifragile*, buco (19) in `_INTAKE.md`). Il gatekeeper è lo stesso modello che scrive il lavoro e le
+  correzioni: tre passate sullo stesso oggetto contano come **una fonte**. Ogni revisione chiude con la sezione
+  "Fonte di questa revisione": quale passata è, e cosa deve verificare una fonte indipendente (Matteo o esterna).
+  Non blocca niente: dice a Matteo dove un PASSA vale meno di quanto sembra. Caso che l'ha aperta: 30/11,
+  `riapre_con`, BLOCCA, BLOCCA, PASSA sulle correzioni di Claude.
 - **Strumenti** (§8ter, dall'11/11, DECISIONS 2026-11-10 e 2026-11-11): uno strumento produce una previsione,
   non trade, quindi niente baseline in R e niente DSR. Si confronta con benchmark semplici nominati prima
   (EWMA per la volatilita') con la perdita QLIKE sulla varianza realizzata, e con i test per molti modelli
@@ -226,9 +232,9 @@ con file e riga per ogni rilievo.
 - *Contatore che non esiste.* Fino al 19/09 il conteggio dei tentativi andava ricostruito a mano,
   proprio quando si è meno severi con se stessi. Il 14/08 una decisione ("lasciar correre il
   forward ORB") è stata citata per due settimane come se fosse stata eseguita, e non lo era
-  (`motore/core/trial_ledger.py`, righe 11-14).
+  (`motore/core/trial_ledger.py`, righe 11-15).
 - *Soglie superabili senza edge.* Il 14/08 tre soglie assolute sono passate 6 su 6 e 15 su 15;
-  solo il baseline random ha mostrato che erano garantite dalla costruzione (gatekeeper, righe 100-105).
+  solo il baseline random ha mostrato che erano garantite dalla costruzione (gatekeeper, righe 117-122).
 - *Due revisori* (trovato il 02/10, riparato il 13/10). `QUANT_REVIEW_PROTOCOL.md` e `STRATEGY_LIFECYCLE.md` §9
   chiamavano revisore `agents/quant_reviewer.md`, da invocare con `skills/quant-review/`: cartelle alla radice che
   Claude Code **non carica** (carica solo `.claude/`). Chi seguiva il protocollo alla lettera cercava uno strumento
