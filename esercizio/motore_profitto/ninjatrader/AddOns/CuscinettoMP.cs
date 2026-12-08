@@ -17,8 +17,8 @@ namespace NinjaTrader.NinjaScript.AddOns
 	{
 		public const double SaldoIniziale = 25000.0;   // conto Rapid 25k
 		public const double PerditaMassima = 1000.0;   // trailing di fine giornata
-		public const double Riferimento = 1000.0;      // cuscinetto a cui si rischia il 100%
-		public const double Minimo = 0.35;             // rischio minimo (35%)
+		public const double Riferimento = 1250.0;      // cuscinetto a cui si rischia il 100% (30/11: 1250; 27/11: 1500; prima 1000)
+		public const double Minimo = 0.25;             // rischio minimo (25%) (30/11: 0.25; 27/11: 0.20; prima 0.35)
 		private static readonly object blocco = new object();
 		private static bool caricato;
 		private static double picco = SaldoIniziale, ultimoSaldo;

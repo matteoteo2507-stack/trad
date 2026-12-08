@@ -13,6 +13,39 @@
 
 ---
 
+## 2026-12-08 — Conto CFD di Matteo: vale la configurazione dei soci del 07/12 (ponte NinjaTrader → MT5), adattata al 15k con **400 $ globali**; sostituisce il perimetro del 05/12; 0 trial
+
+1. **Decisione di Matteo (08/12).** Il pacchetto dei soci del 07/12 (`decisioni/Da distillare/Soci2/`) è la
+   configurazione del suo conto FundedNext 2-Step 15k e **sostituisce il perimetro del 05/12** (memoria: intraday
+   con filtro order flow, news NFP e copier Telegram; GROSSI e SPINTA solo futures). Ora i bot NinjaTrader girano sul
+   conto simulato Sim101 con i tick veri di GC e NQ, e i loro trade diventano trade CFD attraverso il ponte: GROSSI,
+   FADE, SPINTA, Nasdaq scalp e Livelli sì, regole intraday e NFP no. Matteo si fida del lavoro dei soci: le loro
+   stime (passa 99,8%, scelta sullo stesso anno) **restano dei soci**, non di `trad`, come il 23/11.
+2. **Le sue condizioni** (Matteo, 08/12, su opzioni proposte da Claude):
+   - **400 $ globali**: perdita chiusa di oggi + rischio aperto (perdita se scattano tutti gli stop) + rischio del trade
+     nuovo ≤ 400 $, su tutto il conto, giorno del server; i guadagni non allargano lo spazio. A −400 $ di risultato del
+     giorno (chiuso + aperto) si chiude tutto e si riparte il giorno dopo;
+   - un trade che sfora il tetto **riduce i lotti**; sotto il lotto minimo salta;
+   - l'EA `PortafoglioIntraday` sul conto **si spegne**: sul conto resta solo il ponte;
+   - NinjaTrader con i dati in tempo reale è già sul PC di MT5 (Matteo): niente VPS MetaQuotes.
+3. **Cosa è stato cambiato** (`esercizio/motore_profitto/`, README aggiornato): EA `PonteMT5.mq5` con
+   `LimitePerditaGiorno`, `ChiudeTuttoIlConto`, `ObiettivoPct`, `SaldoPartenza`, spenti a 0, quindi i preset dei soci
+   non cambiano comportamento (compilato con MetaEditor l'08/12: 0 errori, 0 avvisi; **non provato su un conto**);
+   preset `PonteMT5_FN15K` (rischi del CHALLENGE dei soci, limite 400, obiettivo 8% su 15.000, NFP 0, guardiano % 0,
+   petrolio `USOUSD`); AddOn `PonteMT5.cs` con un percorso di riserva: sul PC di Matteo il disco D: non esiste, e senza
+   `D:\motore_profitto\ponte\ponte_conti.txt` il ponte non seguiva nessun conto e non diceva niente (non compilato:
+   lo compila Matteo in NinjaTrader). Le strategie non sono state toccate. È un'eccezione alla regola 2 del README del
+   pacchetto (logica solo con l'accordo dei soci): riguarda l'esecuzione sul conto, non i segnali, ed è da comunicare
+   ai soci.
+4. **Non tenuto:** `PortafoglioIntradayNT.cs` del 07/12, che ha di nuovo i predefiniti di prima del 18/11 (la stessa
+   copia scartata il 23/11): resta quella del 20/11. Da segnalare ai soci.
+5. **Aperti per Matteo:** fase della prova (obiettivo 8% in fase 1, 5% in fase 2, 0 sul finanziato); prima prova a
+   mercato aperto con le righe di controllo del README; avvisare i soci delle due modifiche al ponte.
+
+Memoria: `project_conto_cfd_perimetro_2026_12_05` riscritta, `project_prop_matteo_fundednext_2026_11_22` aggiornata.
+
+---
+
 ## 2026-12-05 — Le scelte lasciate aperte dalla voce 2026-11-30 (Matteo): futures CME = **fonte dati nuova** per `livelli` e `momentum_ultima_mezzora`, riga **G10**; la (19) di Antifragile nel gatekeeper; 0 trial
 
 1. **Futures CME a 1 minuto come fonte nuova** (Matteo, "si" alla (i) della voce 2026-11-30, punto 1). L'anno in casa

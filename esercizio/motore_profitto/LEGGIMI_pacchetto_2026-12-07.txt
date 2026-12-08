@@ -1,0 +1,54 @@
+MOTORE PROFITTO - CONFIG NUOVA (07/12/2026)
+==========================================
+
+COSA E' CAMBIATO
+  - I bot NON fanno piu' trade sul futures: girano su NinjaTrader nel conto simulato Sim101,
+    leggono i tick veri del futures (GC/NQ) e i loro trade diventano SEGNALI per il CFD.
+  - Conto CFD: FundedNext Stellar 2-Step 25k su MT5 (simboli XAUUSD, NDX100, GER30, US30, SPX500).
+  - Su FundedNext gli EA richiedono l'EA Add-on (a pagamento). Il nostro conto NON ce l'ha:
+    i segnali arrivano su Telegram con lotti/stop/TP gia' calcolati e i trade si aprono A MANO.
+  - Con l'EA Add-on (o su un'altra prop/broker che permette EA) si usa il PONTE automatico (cartella 2_MT5).
+  - SPINTA aggiornata dal walk-forward mensile: Soglia z 2,5 (era 2,75), Target 5R (era 4R).
+  - Nuovi: NqGrossiNT (Nasdaq scalp) e OroLivelliStopRunNT (stop run sui livelli, +0,40R in test, in prova dal vivo).
+
+RISCHI SUL CFD (per trade, sul saldo)       CHALLENGE    FINANZIATO
+  ORO GROSSI   (OroOrderFlowNT)             0,50%        0,75%
+  ORO FADE     (OroOrderFlowNT)             0,50%        0,75%
+  ORO SPINTA   (OroSpintaNT, 1 al giorno)   0,75%        0,75%
+  NASDAQ SCALP (NqGrossiNT)                 0,75%        0,75%
+  ORO LIVELLI  (OroLivelliStopRunNT)        0,50%        0,50%
+  Regole intraday (PortafoglioIntradayNT)   spente sul CFD (abbassano la probabilita' di passare)
+  News NFP (dentro PortafoglioIntradayNT)   0,10 lotti   (ora spenta: strategia non caricata)
+  Freno giornaliero: a -2,5% nel giorno si smette (limite FundedNext 5%, totale 10%).
+  Simulazione 1 anno (conto 15k 2-Step, costi CFD): passa 99,8% (prudente 95%) in ~32 giorni di borsa.
+  ATTENZIONE: scelta sullo stesso anno su cui e' misurata -> dal vivo un po' peggio. Oro Livelli non era nella simulazione.
+
+1_NinjaTrader  (copiare in Documenti\NinjaTrader 8\bin\Custom\Strategies e \AddOns, poi NinjaScript Editor -> F5)
+  Strategia               Grafico                              Impostazioni
+  OroOrderFlowNT          GC 5 minuti, Tick Replay, 15 giorni  Conto Sim101, Usa cuscinetto NO
+  OroSpintaNT             stesso grafico GC 5 minuti           Conto Sim101, Usa cuscinetto NO, Soglia z 2,5, Target R 5
+  NqGrossiNT              NQ 3 minuti, Tick Replay, 15 giorni  Conto Sim101
+  OroLivelliStopRunNT     GC 1 minuto, Tick Replay             Conto Sim101
+  PortafoglioIntradayNT   MGC 5 minuti, 60 giorni (solo se serve la NFP)   Conto Sim101
+  Se Sim101 non compare: Strumenti -> Opzioni -> Generale -> spunta "Multi-fornitore", riavvia,
+  poi aggiungi la connessione del data feed (Connessioni -> configurare -> NinjaTrader).
+  Contratti degli ordini (proprieta' "Contratto"): aggiornarli al rollover (MGC 12-26 -> 02-27, MNQ 03-27).
+  Il rischio % dentro NinjaTrader conta poco: su Sim101 serve solo a generare il segnale.
+  AddOns: PonteMT5.cs (scrive i trade dei bot nel file letto da MT5 / dagli avvisi). Legge i conti da
+          D:\motore_profitto\ponte\ponte_conti.txt (una riga: Sim101). CuscinettoMP.cs serve solo ai bot (tenerlo).
+
+2_MT5  (PONTE AUTOMATICO - solo dove gli EA sono permessi)
+  Experts\PonteMT5.ex5 (+ sorgente .mq5) -> MQL5\Experts\MotoreProfitto
+  Presets\PonteMT5_CHALLENGE.set / _FINANZIATO.set -> MQL5\Presets
+  Trascinare PonteMT5 su UN solo grafico, Inputs -> Carica -> preset, Algo Trading verde.
+  MappaSimboli gia' impostata coi nomi FundedNext (MGC/GC=XAUUSD, MNQ/NQ=NDX100, MES/ES=SPX500).
+
+3_Avvisi_Telegram  (MODO MANUALE)
+  avvisi_manuali.py: legge i segnali dei bot e manda su Telegram
+     SIMBOLO / RISCHIO (lotti) / ENTRATA / STOP / TP / SEGNALE DA, poi SPOSTA STOP / CHIUDI META' / CHIUDI TUTTO.
+  Non manda ordini. Serve Python 3 con MetaTrader5 (pip install MetaTrader5) e MT5 aperto sul conto.
+  telegram.py: invio messaggi. Prima volta: creare un bot con @BotFather, scrivergli /start, poi
+     py telegram.py collega <TOKEN DEL VOSTRO BOT>   (ognuno usa il SUO bot, il token non va condiviso).
+  I percorsi nei file sono quelli del PC di un socio (D:\motore_profitto\...): cambiarli se servono altrove.
+
+NON INCLUSI (privati): token Telegram, sessioni Telegram, dati del conto, copiatore Remora.

@@ -1,78 +1,134 @@
 # motore_profitto — strategie dei soci in esercizio sulle prop
 
-Strategie che i soci hanno testato e tengono accese sui conti prop. Sono arrivate il 20-22/11/2026 e sono entrate in
-`esercizio/` il 23/11 per decisione di Matteo (DECISIONS 2026-11-23).
+Strategie che i soci hanno testato e tengono accese sui conti prop. Entrate in `esercizio/` il 23/11 (DECISIONS
+2026-11-23); dall'08/12 la configurazione è quella dei soci del 07/12 (ponte NinjaTrader → MT5), adattata al conto
+2-Step 15k di Matteo (DECISIONS 2026-12-08).
 
-⚠️ **Il verdetto è dei soci, non di `trad`.** I test e le probabilità di passare la prova scritti nei LEGGIMI sono stime
+⚠️ **Il verdetto è dei soci, non di `trad`.** I test e le probabilità di passare la prova scritti nel LEGGIMI sono stime
 dei soci su circa un anno di dati: `trad` non li ha verificati e non c'è nessun nullo di confronto. Per la divisione dei
 ruoli del 09/11, `trad` fa la teoria e i soci fanno i test. Lo stato vero di un conto si legge in MT5 o su NinjaTrader
 (regola 1 di [`esercizio/README.md`](../README.md)), non qui.
 
+## Come funziona (dal 07/12)
+
+```
+NinjaTrader, conto simulato Sim101          AddOn PonteMT5.cs              MT5, conto CFD
+tick veri dei futures GC / NQ   ──trade──►  scrive ogni evento in    ──►   EA PonteMT5.mq5 apre, sposta e chiude
+5 bot aprono trade simulati      simulati   ponte_mt5.csv (cartella        il trade sul CFD: lotti dal rischio %
+                                            comune di MT5)                 del bot, stop e target alla stessa distanza
+```
+
+I bot **non** fanno trade veri sui futures: il futures serve solo a leggere il flusso degli ordini. Su un conto che non
+ammette EA, al posto dell'EA si usa `guardiano_telegram/avvisi_manuali.py`, che manda su Telegram cosa aprire a mano.
+Il conto di Matteo ammette gli EA: lì gira l'EA.
+
 ## Cosa c'è
 
-| Percorso | Piattaforma | Cosa fa | Dove gira |
+| Percorso | Cosa fa | Dove gira |
+|---|---|---|
+| `ninjatrader/Strategies/OroOrderFlowNT.cs` | oro, GROSSI (scambi grossi netti, filtro POC, 2R) + FADE del range delle 09:30 NY (filtro delta e volatilità) | GC 5 min, Tick Replay, Sim101 |
+| `ninjatrader/Strategies/OroSpintaNT.cs` | oro, SPINTA: scambi grossi ≥ 20, z 2,5, stop a metà candela, target 5R, uscita a 60 min, 1 al giorno | stesso grafico GC 5 min |
+| `ninjatrader/Strategies/NqGrossiNT.cs` | Nasdaq, scalp sugli scambi grossi (z 4, target 1R, durata massima 30 min) | NQ 3 min, Tick Replay |
+| `ninjatrader/Strategies/OroLivelliStopRunNT.cs` | oro, rifiuto di uno stop run vicino a un livello (ieri, notte, value area, IB); **in prova dai soci** | GC 1 min, Tick Replay |
+| `ninjatrader/Strategies/PortafoglioIntradayNT.cs` | regole intraday + news NFP; sul CFD le regole sono spente e la NFP è spenta: **non serve caricarla** | — |
+| `ninjatrader/AddOns/PonteMT5.cs` | legge gli ordini dei bot sui conti di `ponte_conti.txt` e li scrive in `ponte_mt5.csv`. Solo lettura | NinjaTrader |
+| `ninjatrader/AddOns/CuscinettoMP.cs` | rischio ridotto vicino al limite del conto futures Rapid 25k; su Sim101 **spento** ("Usa cuscinetto" NO), ma va compilato perché i bot lo citano | NinjaTrader |
+| `ninjatrader/Indicators/*.cs` | solo grafica, nessun ordine | facoltativi |
+| `mt5/Experts/PonteMT5.mq5` | esegue sul CFD gli eventi del ponte; dall'08/12 anche limite in dollari e obiettivo (sotto) | MT5 |
+| `mt5/Presets/PonteMT5_FN15K.set` | **conto di Matteo** (sotto) | MT5 |
+| `mt5/Presets/PonteMT5_CHALLENGE.set`, `_FINANZIATO.set` | preset dei soci (25k, guardiano 2,5%, limite in dollari spento) | — |
+| `guardiano_telegram/avvisi_manuali.py` | modo manuale: segnali con lotti, stop e TP su Telegram, nessun ordine | solo senza EA |
+| `guardiano_telegram/guardiano_nt.py`, `telegram.py` | avvisi Telegram su NinjaTrader (eventi dei bot, connessione); nessun token incluso | facoltativo |
+| `news_eventi.csv` | calendario news (NFP, CPI, FOMC), orari di Atene, **fino al 09/12/2026**; serve solo con la NFP accesa | — |
+| `LEGGIMI_pacchetto_2026-12-07.txt` | istruzioni dei soci del 07/12 (rischi, grafici, simulazione) | — |
+
+**Non tenuti** (08/12): l'`.ex5` (si compila da `mt5/Experts/`); la copia di `PortafoglioIntradayNT.cs` del 07/12, che
+ha di nuovo i predefiniti di prima del 18/11 (regola 4 accesa, news `"124"`, stop 400): resta la versione del 20/11.
+**Tolti** (08/12): l'EA `PortafoglioIntraday.mq5` e i suoi cinque preset (le regole intraday sul CFD sono spente, e
+Matteo spegne l'EA sul conto), il LEGGIMI del 22/11 e quello di NinjaTrader del 20/11. Restano nella storia di git
+(commit `f1ba08e`).
+
+## Conto 2-Step 15k (MT5)
+
+Dati letti dal terminale il 23/11, in sola lettura: ora del server UTC+2 (Atene), conto hedging, leva effettiva circa
+1:25 su oro e indici, simboli `XAUUSD`, `NDX100`, `SPX500`, `GER30`, `USOUSD`.
+
+Il preset `PonteMT5_FN15K` è il CHALLENGE dei soci con queste differenze:
+
+| Parametro | CHALLENGE soci | FN15K | Perché |
 |---|---|---|---|
-| `mt5/Experts/PortafoglioIntraday.mq5` | MT5, CFD | regole intraday 1, 3, 4, 6, 7 e 8 (DAX, NAS100 due volte, fade sull'oro, SP500, petrolio WTI) + stop-and-reverse sull'oro alle news NFP, CPI e FOMC + guardiano giornaliero. Versione corretta del 20/11 | conto 2-Step 15k su MT5 (preset `BIL_FN15K`), acceso il 23/11 |
-| `mt5/Presets/*.set` | MT5 | `F25K` = FTMO 25k, `P25K` = PU Prime 25k, `BIL_` = versione bilanciata, `BIL_FN15K` = conto 2-Step 15k (sotto). File UTF-16 | — |
-| `ninjatrader/Strategies/OroOrderFlowNT.cs`, `OroSpintaNT.cs` | NinjaTrader 8, futures GC/MGC | segnali sugli scambi grossi dei futures dell'oro (GROSSI, FADE, SPINTA). Servono il volume dei futures: **sui CFD non si possono usare** | conto Futures Rapid 25k dei soci |
-| `ninjatrader/Strategies/PortafoglioIntradayNT.cs` | NinjaTrader 8, micro futures | versione futures del portafoglio MT5 (MNQ, MES, MCL, MGC) | conto Futures Rapid 25k dei soci |
-| `ninjatrader/AddOns/CuscinettoMP.cs` | NinjaTrader 8 | rischio ridotto quando ci si avvicina al limite di perdita; drawdown trailing di 1.000 $ **scritto nel codice** (solo Rapid 25k) | — |
-| `ninjatrader/Indicators/*.cs` | NinjaTrader 8 | solo grafica, nessun ordine | — |
-| `ninjatrader/LEGGIMI_ninjatrader.md` | — | istruzioni dei soci per NinjaTrader, aggiornate al 20/11 | — |
-| `LEGGIMI_pacchetto_2026-11-22.txt` | — | istruzioni dei soci per il pacchetto MT5 + NinjaTrader del 22/11 | — |
-| `news_eventi.csv` | entrambe | calendario delle news (1 NFP, 2 CPI, 4 FOMC), orari del server (Atene) fino al 09/12/2026 | MT5: `MQL5\Files\`; NinjaTrader: `Documenti\NinjaTrader 8\` |
-| `guardiano_telegram/` | Python | avvisi Telegram per NinjaTrader, solo lettura; nessun token incluso | facoltativo |
+| `RischiBot` | GROSSI e FADE 0,5%, SPINTA e Nasdaq 0,75%, Livelli 0,5% | uguale | % del saldo: su 15k fanno 75 $ e 112,5 $ a trade |
+| `LimitePerditaGiorno` | 0 (spento) | **400** | regola di Matteo (sotto) |
+| `ChiudeTuttoIlConto` | — | true | il limite vale per tutto il conto |
+| `GuardianoGiornoPct` | 2,5 | 0 | sostituito dal limite in dollari: una regola sola |
+| `LottiNFP` | 0,10 | 0 | la news non ha stop, quindi non sta nel limite; la NFP oggi è comunque spenta |
+| `ObiettivoPct`, `SaldoPartenza` | — | 8, 15000 | chiude e si ferma a fase 1 passata (16.200 $); **5 sul conto di fase 2**, 0 sul finanziato |
+| `MappaSimboli` petrolio | `USOIL` | `USOUSD` | nome del server FundedNext; il petrolio oggi non opera |
 
-**Non tenuti** (23/11): l'`.ex5` del pacchetto, perché non si può verificare da quale sorgente è stato compilato (l'EA
-si compila da `mt5/Experts/`), e la copia di `PortafoglioIntradayNT.cs` del 22/11. Era identica a quella tenuta tranne
-tre valori predefiniti fermi a prima del 18/11 (gruppo C `"14"`, news `"124"`, stop giorno 400 $).
+**Regola dei 400 $** (Matteo, 08/12): perdita chiusa di oggi + rischio aperto ≤ 400 $, su tutto il conto, giorno del
+server (dalla mezzanotte di Atene).
+- *Rischio aperto*: per ogni posizione, la perdita se scatta il suo stop, dal prezzo d'entrata. Uno stop già in pari o
+  in guadagno conta 0; il guadagno bloccato non crea spazio, e nemmeno i guadagni chiusi di oggi.
+- Un trade nuovo entra con i lotti del suo rischio %; se sfora lo spazio rimasto i lotti si **riducono**, sotto il
+  lotto minimo il trade **salta**.
+- Se il risultato di oggi (chiuso + aperto) arriva a −400 $, l'EA **chiude tutte le posizioni** e non apre fino al
+  giorno dopo. Con gli stop rispettati succede solo per slittamento o salto di prezzo: è la rete di sicurezza.
+- Una posizione senza stop sul conto (per esempio aperta a mano) blocca le entrate nuove: il suo rischio non si calcola.
 
-## Conto 2-Step 15k (MT5): come è configurato
+## Installazione sul PC di Matteo
 
-Dati letti dal terminale il 23/11, in sola lettura (pacchetto Python `MetaTrader5` agganciato al terminale già loggato,
-senza credenziali):
-- ora del server UTC+2, cioè Atene, come presume l'EA;
-- conto hedging, leva effettiva circa 1:25 su oro, indici e petrolio;
-- simboli `GER30` (è il DAX 40), `NDX100`, `SPX500`, `XAUUSD`, `USOUSD` (WTI; `UKOUSD` è il Brent);
-- margine delle news sull'oro a 0,36 lotti: circa 5.240 $.
+NinjaTrader e MT5 devono girare **sullo stesso PC**: il file passa dalla cartella comune di MT5. Niente VPS
+MetaQuotes. Il PC resta acceso nelle ore dei bot (08:20-16:00 New York, 14:20-22:00 in Italia).
 
-Il preset `BIL_FN15K` è il BIL con quattro valori cambiati:
-
-| Parametro | BIL 25k | 15k | Perché |
-|---|---|---|---|
-| `SR_Lotti` | 0,60 | 0,36 | lotti assoluti al saldo di partenza, riscalati a 15/25 |
-| `GS_SaldoPartenza` | 0 | 15000 | con 0 la base dei lotti delle news si azzera a ogni riavvio |
-| `GS_Obiettivo` | 0 | 8 | chiude e si ferma a fase 1 passata; **5 sul conto di fase 2** |
-| simboli | `.cash` (FTMO) | nomi del server FundedNext | — |
-
-Installazione: `.mq5` in `MQL5\Experts` (compilare con F7), `news_eventi.csv` in `MQL5\Files`, preset in
-`MQL5\Presets`. Grafico XAUUSD M5, carica il preset, Algo Trading acceso. Nella scheda Esperti devono comparire
-`PortafoglioIntraday avviato`, `News caricate: N` e `GUARDIANO: stop giorno 4.0%, obiettivo 8.0% su 15000.00`, senza
-righe `ATTENZIONE`.
+1. **MT5, prima di tutto:** togliere l'EA `PortafoglioIntraday` dal grafico (decisione dell'08/12).
+2. **NinjaTrader:** copiare `Strategies/` e `AddOns/` (e, se servono, `Indicators/`) in
+   `Documenti\NinjaTrader 8\bin\Custom\`, poi NinjaScript Editor → F5.
+3. Creare `Documenti\NinjaTrader 8\ponte_conti.txt` con una riga: `Sim101`. Se il conto Sim101 non compare: Strumenti →
+   Opzioni → Generale → "Multi-fornitore", riavviare, aggiungere la connessione del data feed.
+4. Grafici con Tick Replay e strategie sul conto Sim101, "Usa cuscinetto" NO:
+   `OroOrderFlowNT` e `OroSpintaNT` su GC 5 min (15 giorni); `NqGrossiNT` su NQ 3 min (15 giorni);
+   `OroLivelliStopRunNT` su GC 1 min. **Contratto degli ordini** alla scadenza in corso (MGC 02-27, MNQ 03-27).
+5. **MT5:** `PonteMT5.mq5` in `MQL5\Experts\MotoreProfitto`, compilare (F7); `PonteMT5_FN15K.set` in `MQL5\Presets`.
+   Trascinare PonteMT5 su **un solo** grafico, Inputs → Carica → `PonteMT5_FN15K`, Algo Trading verde.
+6. **Controllo:** nella scheda Esperti di MT5 `PonteMT5: avviato su conto ...` e
+   `limite giorno 400 $ (limite 400 - perso oggi 0 - rischio aperto 0 = spazio 400 $), obiettivo +8.0% su 15000 = 16200,
+   alla chiusura tutto il conto`; in `Documenti\NinjaTrader 8\ponte_nt.log` la riga `seguo il conto Sim101`.
 
 ## Regole
 
-1. **Una sola versione per file.** Un aggiornamento dei soci sostituisce il file qui. Il vecchio si cancella dopo un
-   `diff` che mostra cosa cambia; quello che cambia si scrive in `## Aggiornamenti` sotto.
-2. **Nessuna modifica alla logica senza accordo fra i soci** (LEGGIMI). Si cambiano solo le impostazioni di un conto,
-   in un preset con il nome del conto.
+1. **Una sola versione per file.** Un aggiornamento dei soci sostituisce il file qui dopo un `diff`; quello che cambia
+   si scrive in `## Aggiornamenti`.
+2. **Le strategie non si toccano senza accordo fra i soci** (LEGGIMI). Le impostazioni di un conto stanno in un preset
+   con il nome del conto. Eccezione dell'08/12, decisa da Matteo: limite in dollari e obiettivo nell'EA del ponte e
+   percorso di riserva nell'AddOn. Non toccano i segnali; nell'EA sono **spenti a 0**, quindi con i preset dei soci
+   l'EA fa quello che faceva. Da comunicare ai soci.
 3. **Repo pubblico**: niente nomi, numeri di conto, token o percorsi personali, nemmeno nei LEGGIMI.
-4. **Magic number**: 881001-881008 (regole), 20261401-20261403 (news), gli stessi di `PortafoglioUnico` e `Intraday4`.
-   Due di questi EA sullo stesso conto si chiudono le posizioni a vicenda.
+4. **Magic number** dell'EA: 990200. Con `ChiudeTuttoIlConto` = true, il limite chiude anche le posizioni di altri EA o
+   aperte a mano.
 
 ## Come si rompe
 
-- **Simbolo scritto male nel preset**: l'EA parte, scrive `ATTENZIONE: simbolo ... non trovato` e quella regola non
-  apre mai.
-- **Server con un altro fuso**: le sessioni di Londra e New York e le news si spostano. L'EA presume l'ora di Atene.
-- **`news_eventi.csv` mancante** (per esempio su una VPS nuova): le news restano spente e il registro dice
-  `news_eventi.csv non trovato`. Il calendario finisce il 09/12/2026 e va aggiornato prima.
-- **Cambio di contratto dei futures** (NinjaTrader): i nomi dei contratti nelle impostazioni vanno aggiornati a ogni
-  scadenza.
-- **Bot NinjaTrader su un conto diverso dal Rapid 25k**: il cuscinetto calcola il rischio sul drawdown sbagliato.
+- **`ponte_conti.txt` mancante o in un'altra cartella**: l'AddOn non segue nessun conto e MT5 non riceve niente. Dall'08/12
+  lo dice nell'Output di NinjaTrader e nel log (`NESSUN CONTO da seguire`). La cartella è `D:\motore_profitto\ponte\`
+  se esiste, altrimenti `Documenti\NinjaTrader 8\`.
+- **NinjaTrader chiuso o disconnesso con un trade aperto**: sul CFD restano stop e target, ma non arrivano le uscite a
+  tempo dei bot (13:30 NY, 60 o 30 minuti) né le chiusure. La posizione resta aperta finché tocca stop o target.
+- **MT5 chiuso mentre i bot lavorano**: gli eventi persi non tornano. Le entrate arrivate con più di 20 s di ritardo si
+  saltano; alla riapertura l'EA riparte dalla fine del file.
+- **Prezzi diversi fra futures e CFD**: stop e target stanno alla stessa distanza, ma il CFD può toccare lo stop quando
+  il futures non lo tocca, e viceversa. Lo spread di `XAUUSD` su FundedNext è più largo (mediana 0,38 $, misurata
+  02-04/12) di quello dei test dei soci.
+- **Lo stato di Sim101 filtra i segnali**: dopo due perdite di fila (anche di SPINTA) i bot dell'oro dimezzano, dopo due
+  perdite nel giorno si fermano, e il loro guardiano (400-490 $) misura l'equity di Sim101. Il conto CFD riceve i
+  segnali filtrati dalla storia del conto simulato.
+- **Il limite di 400 $ non è garantito al centesimo**: lo slittamento sugli stop e le commissioni di chiusura non sono
+  nel rischio aperto.
+- **Scadenza dei futures**: grafico e "Contratto per gli ordini" vanno aggiornati a ogni rollover.
+- **`news_eventi.csv`** finisce il 09/12/2026: serve solo se si riaccende la NFP.
 
 ## Aggiornamenti
 
 | Data | Cosa | Da dove |
 |---|---|---|
 | 2026-11-23 | ingresso: EA MT5 del 20/11, bot NinjaTrader del 20/11, preset `BIL_FN15K` | pacchetti dei soci del 20/11 e del 22/11 |
+| 2026-12-08 | configurazione del 07/12: ponte NinjaTrader → MT5 (`PonteMT5.cs`, `PonteMT5.mq5`, preset dei soci), bot nuovi `NqGrossiNT` e `OroLivelliStopRunNT`, `avvisi_manuali.py`; `OroSpintaNT` con z 2,5 (era 2,75) e target 5R (era 4R); `CuscinettoMP` con riferimento 1.250 $ (era 1.000) e minimo 25% (era 35%); `OroOrderFlowNT` e `telegram.py` identici. Adattamento al 15k: preset `PonteMT5_FN15K`, limite di 400 $ e obiettivo nell'EA, percorso di riserva nell'AddOn. EA `PortafoglioIntraday` tolto | pacchetto dei soci del 07/12 (`decisioni/Da distillare/Soci2/`) |
