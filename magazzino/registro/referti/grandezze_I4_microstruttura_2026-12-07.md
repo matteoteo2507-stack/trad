@@ -305,6 +305,50 @@ Scritta e messa nel commit prima di leggere i file. 0 trial: nessuna previsione,
 - **Lettura**: nessuna soglia, e' un descrittivo. L'uso e' dichiarato nel §9 (D4): aggiorna le avvertenze sul volume
   di tick di `livelli` v2 e del B3, e **non riapre ne' chiude nulla**.
 
+### D4 — esito (09/12)
+
+Calcolato dopo il commit della misura (`5758e3e`), sui file in casa, leggendo solo ora e volume. Correlazioni di
+Spearman; "destag." = dopo aver diviso per la mediana della fascia di 5 minuti (la misura che conta); "sessioni" = totali
+per sessione CME. Finestra comune 2025-11-13/14 → 2026-11-09/11; 67-71 mila barre di 5 minuti e 254-258 sessioni per
+coppia; nessuna barra CFD a volume zero.
+
+| futures | feed | CFD | grezzo | destag. | sessioni |
+|---|---|---|---|---|---|
+| ES | Dukascopy | SPX500 | 0,746 | 0,496 | 0,553 |
+| ES | MT5 | US500 | 0,532 | 0,523 | 0,438 |
+| NQ | Dukascopy | NAS100 | 0,575 | 0,398 | 0,372 |
+| NQ | MT5 | US100 | 0,547 | 0,359 | 0,347 |
+| YM | Dukascopy | DOW | 0,782 | 0,319 | 0,091 |
+| YM | MT5 | US30 | 0,786 | 0,554 | 0,543 |
+| RTY | Dukascopy | RUSSELL | 0,610 | 0,254 | 0,212 |
+| GC | Dukascopy | XAUUSD | 0,674 | 0,507 | 0,484 |
+| GC | MT5 | XAUUSD | 0,453 | 0,229 | −0,072 |
+| SI | Dukascopy | XAGUSD | 0,626 | 0,511 | 0,555 |
+| SI | MT5 | XAGUSD | 0,482 | 0,241 | −0,037 |
+| CL | Dukascopy | WTI | 0,759 | 0,573 | 0,581 |
+| CL | MT5 | XTIUSD | 0,746 | 0,614 | 0,580 |
+| 6E | Dukascopy | EURUSD | 0,769 | 0,558 | 0,794 |
+| 6E | MT5 | EURUSD | 0,784 | 0,582 | 0,784 |
+
+**Controllo di correttezza dell'allineamento** (non una misura nuova): su cinque coppie (ES e GC con tutti e due i
+feed, YM con Dukascopy) la correlazione destagionalizzata e' massima a ritardo 0 rispetto a ±5 e ±60 minuti: i fusi
+sono allineati.
+
+**Lettura** (descrittivo, senza soglia, come dichiarato):
+- il volume di tick dei CFD **non e' il volume**: dopo aver tolto la forma per orario condivide con il volume vero
+  un ordinamento parziale, con ρ fra **0,23 e 0,61** a 5 minuti; la forma per orario gonfia la correlazione grezza
+  (fino a 0,79);
+- il caso peggiore e' il feed **MT5 sui metalli** (oro 0,23, argento 0,24 a 5 minuti; sui totali di sessione circa
+  **zero**): proprio il feed del broker dei conti. Sui totali di sessione anche DOW Dukascopy (0,09) e RUSSELL (0,21)
+  sono deboli;
+- per `livelli` v2 (POC, VAH, VAL, VWAP su volume di tick, DECISIONS 2026-07-07) l'avvertenza "volume = proxy dei
+  tick" pesa: il profilo di volume costruito sui tick e' una misura rumorosa di quello vero, quindi quel test diceva
+  poco sui livelli **di volume vero**. **Non riapre ne' chiude nulla** (uso dichiarato): la riapertura dell'LVN ha gia'
+  le sue condizioni (G10, DECISIONS 2026-12-05). Per il B3 vale lo stesso: il suo gate guardava la relazione fra volume
+  e movimento, non la fedelta' al volume vero;
+- per chi usa il volume di tick sui CFD come segnale di flusso: al piu' una parte dell'informazione del volume vero, e
+  sui metalli MT5 quasi nessuna, almeno a livello di sessione.
+
 ## 10. Debito di protocollo emerso
 
 1. Il modulo 10 §2 mette il delta nella grandezza `volume` senza distinguere il segno dell'aggressore (D2).
