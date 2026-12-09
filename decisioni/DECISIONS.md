@@ -13,6 +13,38 @@
 
 ---
 
+## 2026-12-09 — I4 Microstruttura, passo 1 chiuso: si apre la **previsione del volume intraday** (strumenti); D4 (volume di tick contro volume vero) dichiarata prima; 0 trial
+
+Passo 1 di I4 ([referto](../magazzino/registro/referti/grandezze_I4_microstruttura_2026-12-07.md)): due passate del
+gatekeeper, tutte e due **BLOCCA** (la prima: strategie dei soci sul flusso firmato non elencate, flusso come filtro
+non smistato; la seconda: precedente dell'ADX citato al contrario), corrette nel referto. Le passate sono dello stesso
+modello: una fonte sola.
+
+**Smistamento** (referto §3 e §8): il volume come previsore della varianza va a `volatilita` (ferma; l'anno dei futures
+sta nel suo blocco sigillato); il Volume Profile e l'LVN sono una riapertura di `livelli`; l'ultima mezz'ora una
+riapertura di `momentum_ultima_mezzora`, fuori scala con 21-23 sessioni nuove (Sharpe annuo MDE ≈ 9,7 contro 1,73
+pubblicato); flusso firmato → rendimento e' una **strategia** (binario strategie, con una fonte o dall'hub); il flusso
+come **filtro** di una regola esistente e' una **riapertura** della famiglia della regola; il book richiede G7.
+
+**Decisioni di Matteo (09/12):**
+1. **D1**: i file vengono da download di NinjaTrader; si usano quelli in casa, licenza ancora da chiarire. I soci
+   dovrebbero aver provato GROSSI, FADE e SPINTA sui massimi 2 anni scaricabili (probabile, non verificato): l'anno in
+   casa e' **dato di scoperta** per flusso → rendimento e per i livelli sui contratti provati (l'oro di sicuro).
+   Classificazione dell'aggressore e grandi ordini: domanda aperta per i soci.
+2. **D2** (grandezza del flusso firmato): aperta; non serve alla famiglia che si apre.
+3. **D3**: si apre I4 sulla **previsione del volume intraday**, binario strumenti, volume senza segno in ingresso e
+   come bersaglio; **parente** di `livelli` per bersaglio, da dichiarare nel contatore al passo 3. Obiezione scritta
+   prima: misura un fatto noto. Prossimo: passo 2 (proprieta', perdita, benchmark, potenza).
+4. **D4**: controllo del volume di tick dei CFD contro il volume dei futures, misura dichiarata nel referto prima del
+   calcolo; legge solo il volume, anche nei file Dukascopy che contengono il blocco sigillato di `volatilita`
+   (dichiarato prima).
+5. Push del ramo: si'.
+
+Contatore non toccato (la voce nasce al passo 3); nessun cambio di architettura, mappa invariata. Debito di protocollo
+nel referto §10, non corretto in questa voce.
+
+---
+
 ## 2026-12-05 — Le scelte lasciate aperte dalla voce 2026-11-30 (Matteo): futures CME = **fonte dati nuova** per `livelli` e `momentum_ultima_mezzora`, riga **G10**; la (19) di Antifragile nel gatekeeper; 0 trial
 
 1. **Futures CME a 1 minuto come fonte nuova** (Matteo, "si" alla (i) della voce 2026-11-30, punto 1). L'anno in casa

@@ -266,6 +266,45 @@ lato dell'aggressore), fuori dalle finestre gia' viste dai soci; un disegno che 
   minuti, per SPX500 e oro. 0 trial, nessun rendimento; dopo D1. L'uso si dichiara prima: aggiorna le avvertenze di
   `livelli` v2 e del B3, e **non riapre ne' chiude nulla**.
 
+## Decisioni di Matteo (09/12)
+
+- **D1** (a) I file vengono da download di NinjaTrader; Matteo puo' scaricarli anche lui, ma sceglie di **usare quelli
+  in casa**. La licenza resta da chiarire come nel §6. (b) I soci **dovrebbero** aver provato le loro strategie sui
+  **massimi 2 anni** di futures scaricabili da NinjaTrader (Matteo, 09/12; probabile, non verificato): l'anno in casa
+  sta dentro la loro finestra. Quindi e' **dato di scoperta** (§7a) per flusso → rendimento e per i livelli sui
+  contratti che hanno provato: l'oro di sicuro, gli altri finche' non si sa. (c) Classificazione dell'aggressore e
+  definizione dei grandi ordini: **non note**, restano una domanda per i soci.
+- **D2**: Matteo non sa rispondere. Resta **aperta**: non serve alla famiglia che si apre, che usa solo il volume senza
+  segno (sotto).
+- **D3: si apre I4** sulla **previsione del volume intraday** (riga 7). Obiezione di Claude, scritta prima della scelta:
+  misura un fatto noto e serve a chi esegue ordini grandi. Costo: nessuna quota (binario strumenti), un round del
+  tetto di 3. Ingresso e bersaglio sono il volume senza segno; per ingresso la grandezza e' quella di `livelli`, per
+  bersaglio no. La famiglia nasce **parente** di `livelli` (distinta per bersaglio, LIFECYCLE §3) e lo dichiara nel
+  contatore quando ci entra (al passo 3, come I3). Vincoli da portare al passo 2: nessuna grandezza di varianza
+  sull'anno dei futures (sigillo di `volatilita`, riga 1); il volume dei soci non e' stato usato come bersaglio, quindi
+  per questa grandezza l'anno non risulta visto, salvo il controllo D4 qui sotto.
+- **D4: si fa**, sui file in casa, con la misura dichiarata sotto. Push del ramo: **si'** (Matteo, 09/12).
+
+### D4 — volume di tick dei CFD contro volume dei futures: misura dichiarata prima del calcolo (09/12)
+
+Scritta e messa nel commit prima di leggere i file. 0 trial: nessuna previsione, nessun rendimento.
+- **Cosa si legge**: solo la colonna del volume. Nessun prezzo, rendimento o varianza. I file Dukascopy
+  (`prezzi/volatilita_m5/`) contengono il blocco sigillato di `volatilita`: lo si dichiara qui, prima di leggerli
+  (LIFECYCLE §8ter, "Chi legge un blocco sigillato di B lo dichiara prima di leggerlo"). Il volume non e' la grandezza
+  sigillata.
+- **Coppie**: ES con SPX500 (Dukascopy) e US500 (MT5); NQ con NAS100 e US100; YM con DOW e US30; RTY con RUSSELL; GC
+  con XAUUSD (tutti e due i feed); SI con XAGUSD (tutti e due); CL con WTI e XTIUSD; 6E con EURUSD (tutti e due).
+  Quattordici coppie, **tutte riportate**, nessuna scelta dopo.
+- **Allineamento**: barre di 5 minuti all'ora d'inizio in ora di New York. Futures: le barre di 1 minuto si sommano;
+  un minuto senza barra vale volume 0 dentro la sessione. Dukascopy da UTC a New York con i cambi d'ora; MT5 meno 7
+  ore. Si tengono solo le barre presenti in tutti e due i feed della coppia, nella finestra comune.
+- **Misure**: (1) correlazione di Spearman sui volumi grezzi a 5 minuti; (2) la stessa dopo aver diviso ogni serie per
+  la propria mediana della stessa fascia di 5 minuti nella finestra comune: toglie la forma a U che le due serie hanno
+  per orario, che da sola gonfierebbe la (1) (la "spiegazione noiosa"); **e' la misura che conta**; (3) Spearman sui
+  totali per sessione CME. Si riportano anche n e la quota di barre CFD a volume zero.
+- **Lettura**: nessuna soglia, e' un descrittivo. L'uso e' dichiarato nel §9 (D4): aggiorna le avvertenze sul volume
+  di tick di `livelli` v2 e del B3, e **non riapre ne' chiude nulla**.
+
 ## 10. Debito di protocollo emerso
 
 1. Il modulo 10 §2 mette il delta nella grandezza `volume` senza distinguere il segno dell'aggressore (D2).
