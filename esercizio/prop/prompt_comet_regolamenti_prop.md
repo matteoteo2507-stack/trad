@@ -139,3 +139,56 @@ The5ers (High Stakes):
 9. Perdita giornaliera: su cosa si calcola, da quale livello si misura, il flottante conta?
 10. Expert Advisor su MT5 consentiti? Serve il codice sorgente? L'Italia e' ammessa?
 ```
+
+## D. FundedNext Stellar 2-Step CFD 15k, regole verificate per il conto di Matteo (13/12)
+
+Serve a portare `fundednext_stellar_2step` da `citato_senza_url` a verificato, nella misura del conto vero (15k, non
+100k), e a controllare il preset `PonteMT5_FN15K` (limite di 400 $ al giorno, obiettivo 8%). La risposta si appoggia in
+`decisioni/Da distillare/`. Le domande 9-11 riguardano il ponte: i trade nascono su un conto simulato NinjaTrader e
+un EA li esegue su MT5.
+
+```text
+Lavora SOLO sul sito ufficiale di FundedNext (fundednext.com e il suo help center). Niente forum, recensioni, YouTube
+o siti di affiliati. Programma: Stellar 2-Step, conto CFD da 15.000 $, piattaforma MT5.
+
+Per OGNI risposta dai: (a) la frase copiata alla lettera, (b) l'URL COMPLETO che inizia con https:// (non il nome
+della pagina), (c) la data di ultimo aggiornamento della pagina se c'e', altrimenti la data di oggi. Se una regola
+cambia con la dimensione del conto, riporta il valore per il 15k. Se non trovi, scrivi NON_TROVATO e l'elenco degli
+URL aperti. Se due pagine si contraddicono, riporta entrambe e scrivi CONTRADDIZIONE. Non dedurre e non fare calcoli
+tuoi: se la pagina ha un esempio numerico, copialo intero.
+
+PERDITE E OBIETTIVI
+1. Perdita giornaliera massima: percentuale; base (saldo iniziale, saldo o equity di inizio giornata, il maggiore dei
+   due?); il flottante conta? a che ora si azzera e in quale fuso (ora del server?). Copia l'esempio numerico.
+2. Perdita massima totale: percentuale; e' statica sul saldo iniziale o si sposta (trailing)? flottante incluso?
+3. Obiettivo di profitto della Fase 1 e della Fase 2. Conta il saldo chiuso o l'equity? Le posizioni devono essere
+   chiuse per passare?
+4. Giorni minimi di trading per fase: come si definisce un "giorno di trading" (un trade aperto, chiuso, o tenuto)?
+   C'e' un limite di tempo per fase?
+5. Esiste una regola di inattivita' (giorni senza trade -> conto chiuso)?
+
+STILE DI TRADING
+6. Notizie: cosa vale in valutazione e cosa sul conto finanziato (finestra di minuti, quota del profitto che conta,
+   trade vietati)? Quali notizie (elenco o calendario usato)?
+7. Posizioni tenute la notte e nel fine settimana: consentite in valutazione e sul finanziato?
+8. Consistency rule o "best day rule" sullo Stellar 2-Step: esiste? percentuale? in quale fase?
+
+EXPERT ADVISOR E COPIA DEI TRADE
+9. EA consentiti sul 15k? costo aggiuntivo? quali EA o strategie sono VIETATI (elenco completo: per esempio HFT,
+   arbitraggio di latenza, tick scalping, grid/martingala, "EA fatti per passare la challenge", EA di terzi)?
+10. Copy trading / trade copier: e' consentito copiare su questo conto trade generati altrove (da un altro conto,
+    da un'altra piattaforma, da un segnale)? Ci sono condizioni (stesso titolare, conti propri)? Testo esatto.
+11. Hedging fra conti diversi o fra piattaforme e uso dello stesso segnale su piu' conti: cosa dice il regolamento?
+
+STRUMENTI E CONDIZIONI
+12. Leva per categoria sul 15k: oro (XAUUSD), indici (NDX100, SPX500, GER30), petrolio (USOUSD). In particolare: la
+    leva sull'oro e' 1:10, 1:25 o altro, e da quale data?
+13. Limiti di lotti o di posizioni aperte, rischio massimo per trade, se esistono.
+
+PAGAMENTI
+14. Conto finanziato: profit split, primo prelievo dopo quanti giorni, frequenza dopo, rimborso della quota, prezzo
+    ordinario del 15k Stellar 2-Step.
+
+Formato finale: una tabella con colonne  numero | regola | valore per il 15k | frase alla lettera | URL | data.
+Poi l'elenco degli URL aperti.
+```
