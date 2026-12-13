@@ -61,8 +61,8 @@ namespace NinjaTrader.NinjaScript.Strategies
 				StartBehavior = StartBehavior.ImmediatelySubmit;
 				ContrattoOrdini = "MGC 12-26";
 				Rischio = 0.75; MaxIniziale = 10; MaxMicroConto = 15; StopGiornoDollari = 490; ContoVirtuale = 0;
-				SogliaContratti = 20; SogliaZ = 2.75; Finestra = 600;
-				FrazioneStop = 0.5; TargetR = 4.0; MinutiUscita = 60; UnoAlGiorno = true;
+				SogliaContratti = 20; SogliaZ = 2.5; Finestra = 600;   // 06/12 SogliaZ era 2.75 (walk-forward)
+				FrazioneStop = 0.5; TargetR = 5.0; MinutiUscita = 60; UnoAlGiorno = true;   // 06/12 TargetR era 4.0
 				DimezzaDopo = 2; FattoreRidotto = 0.5; RispettaBot = true; MaxRitardoSecondi = 0; UsaCuscinetto = true;   // 13/11: blocco spento, resta solo la misura del ritardo
 			}
 			else if (State == State.Configure)
@@ -394,13 +394,13 @@ namespace NinjaTrader.NinjaScript.Strategies
 
 		[NinjaScriptProperty][Range(1, 1000)][Display(Name = "Contratti per scambio grosso", Description = "Test: 20", Order = 0, GroupName = "2 Segnale")]
 		public int SogliaContratti { get; set; }
-		[NinjaScriptProperty][Range(0.5, 10.0)][Display(Name = "Soglia z", Description = "Test: 2,75", Order = 1, GroupName = "2 Segnale")]
+		[NinjaScriptProperty][Range(0.5, 10.0)][Display(Name = "Soglia z", Description = "06/12: 2,5 (prima 2,75)", Order = 1, GroupName = "2 Segnale")]
 		public double SogliaZ { get; set; }
 		[NinjaScriptProperty][Range(100, 10000)][Display(Name = "Candele per la deviazione (08:20-13:30)", Order = 2, GroupName = "2 Segnale")]
 		public int Finestra { get; set; }
 		[NinjaScriptProperty][Range(0.1, 1.0)][Display(Name = "Stop: frazione della candela", Description = "0,5 = a meta' tra entrata ed estremo della candela", Order = 3, GroupName = "2 Segnale")]
 		public double FrazioneStop { get; set; }
-		[NinjaScriptProperty][Range(0.5, 10.0)][Display(Name = "Target in R", Description = "4 = 4 volte lo stop", Order = 4, GroupName = "2 Segnale")]
+		[NinjaScriptProperty][Range(0.5, 10.0)][Display(Name = "Target in R", Description = "06/12: 5 (prima 4)", Order = 4, GroupName = "2 Segnale")]
 		public double TargetR { get; set; }
 		[NinjaScriptProperty][Range(5, 600)][Display(Name = "Uscita dopo (minuti)", Order = 5, GroupName = "2 Segnale")]
 		public int MinutiUscita { get; set; }
