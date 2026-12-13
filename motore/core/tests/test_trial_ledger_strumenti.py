@@ -3,7 +3,14 @@
 Una famiglia di strumenti non consuma quote trimestrali, divide il suo errore fra le sottofamiglie prima di ogni test
 e conta anche le varianti esplorative. Nessun dato vero: registri sintetici.
 """
+import itertools
+
 from motore.core.trial_ledger import verifica, tabella
+
+# Una grandezza diversa per ogni famiglia sintetica: questi test misurano le quote, non la parentela
+# (le famiglie sintetiche non sono fra le esenti del 21/11).
+_GR = itertools.cycle(("tendenza", "spostamento_media", "volume", "livelli", "candela", "tempo",
+                       "dipendenza_rendimenti"))
 
 BUDGET = {"round_rifinitura_per_famiglia": 3, "prereg_esterne_per_trimestre": 3,
           "prereg_esterne_per_trimestre_soglia_allarme": 2, "prereg_hub_per_trimestre": 1,
@@ -11,7 +18,7 @@ BUDGET = {"round_rifinitura_per_famiglia": 3, "prereg_esterne_per_trimestre": 3,
 
 
 def _vol(**kw):
-    f = {"id": "volatilita", "stato": "BOZZA", "binario": "strumenti", "fonti": ["x"], "round_rifinitura": 0,
+    f = {"id": "volatilita", "stato": "BOZZA", "binario": "strumenti", "fonti": ["x"], "round_rifinitura": 0, "grandezze": ["volatilita"],
          "alfa_famiglia": 0.05, "trial_cumulati": 0, "holdout_aperto": None, "holdout_inizio": "2024-11-01",
          "prereg_esterna_trimestre": "2026-Q4", "provenienza_ipotesi": "letteratura",
          "finestra_dati_fine": "2026-11-09",
@@ -27,7 +34,7 @@ def _dati(famiglie):
 
 
 def _strat(fid):
-    return {"id": fid, "stato": "CLOSED", "motivo_chiusura": "potenza", "round_rifinitura": 0, "fonti": ["x"],
+    return {"id": fid, "stato": "CLOSED", "motivo_chiusura": "potenza", "riapre_con": None, "round_rifinitura": 0, "fonti": ["x"], "grandezze": [next(_GR)],
             "prereg_esterna_trimestre": "2026-Q4", "provenienza_ipotesi": "umana_esterna",
             "finestra_dati_fine": "2026-10-01"}
 
@@ -76,3 +83,37 @@ def test_alfa_famiglia_mancante():
 def test_tabella_mostra_le_sottofamiglie():
     t = tabella(_dati([_vol()]))
     assert "garch" in t and "nessuna quota trimestrale" in t
+
+
+def test_quota_ceduta_con_alfa_zero_ammessa():
+    """Rinuncia scritta di un nodo uscito (ridisegno di volatilita', DECISIONS 2026-11-27 (2)): quota 0 ammessa solo
+    con `quota_ceduta`; la somma delle quote resta <= errore di famiglia."""
+    f = _vol()
+    f["sottofamiglie"][1].update(alfa=0, quota_ceduta="gex, DECISIONS 2026-11-27 (2)", uscita_prima_dell_apertura="x")
+    f["sottofamiglie"].append({"id": "gex", "alfa": 0.0125, "benchmark": "EWMA 0,94", "trial_cumulati": 0})
+    assert verifica(_dati([f]), registro={}) == []
+
+
+def test_alfa_zero_senza_quota_ceduta_rifiutata():
+    f = _vol()
+    f["sottofamiglie"][1]["alfa"] = 0
+    assert any("senza quota di errore" in p for p in verifica(_dati([f]), registro={}))
+
+
+def test_quota_ceduta_con_alfa_positivo_rifiutata():
+    f = _vol()
+    f["sottofamiglie"][1]["quota_ceduta"] = "gex"
+    assert any("quota_ceduta con alfa" in p for p in verifica(_dati([f]), registro={}))
+
+
+def test_quota_ceduta_senza_uscita_prima_rifiutata():
+    f = _vol()
+    f["sottofamiglie"][1].update(alfa=0, quota_ceduta="gex")
+    f["sottofamiglie"].append({"id": "gex", "alfa": 0.0125, "benchmark": "EWMA", "trial_cumulati": 0})
+    assert any("senza uscita_prima" in p for p in verifica(_dati([f]), registro={}))
+
+
+def test_quota_ceduta_a_sottofamiglia_inesistente_rifiutata():
+    f = _vol()
+    f["sottofamiglie"][1].update(alfa=0, quota_ceduta="gex", uscita_prima_dell_apertura="x")
+    assert any("che non esiste" in p for p in verifica(_dati([f]), registro={}))

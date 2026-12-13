@@ -26,6 +26,7 @@ CARTELLA = ROOT / "motore/data/prezzi/volatilita_m5"
 HOLDOUT_INIZIO = pd.Timestamp("2024-11-11")
 TAGLIO_UTC = pd.Timestamp("2024-11-10 00:00")
 HOLDOUT_APERTO = False
+SOLO_STIMA = False      # ridisegno (DECISIONS 2026-11-27 (2) punto 1): lettura oltre il taglio solo come finestra di stima; lo alza solo `ridisegno.solo_stima()`
 INIZIO = pd.Timestamp("2015-01-02")
 
 CALENDARI = {"SPX500": "XNYS", "NAS100": "XNYS", "DOW": "XNYS", "RUSSELL": "XNYS", "DAX": "XETR"}
@@ -38,7 +39,7 @@ BARRA = pd.Timedelta(minutes=5)
 def leggi_barre(nome: str, fino_a: pd.Timestamp | None = None, percorso: Path | None = None) -> pd.DataFrame:
     """Barre M5 fino a `fino_a` escluso (default: il taglio dello sviluppo). Si ferma al primo blocco oltre il taglio."""
     fino_a = TAGLIO_UTC if fino_a is None else pd.Timestamp(fino_a)
-    if fino_a > TAGLIO_UTC and not HOLDOUT_APERTO:
+    if fino_a > TAGLIO_UTC and not (HOLDOUT_APERTO or SOLO_STIMA):
         raise PermissionError("holdout sigillato: lettura oltre %s rifiutata" % TAGLIO_UTC)
     percorso = CARTELLA / f"{nome}_M5.csv" if percorso is None else percorso
     pezzi = []
@@ -125,7 +126,7 @@ def carica(nome: str, fino_a: pd.Timestamp | None = None) -> pd.DataFrame:
         df = giorni_indice(barre, CALENDARI[nome], fine=fine)
     else:
         df = giorni_24h(barre)
-    if not HOLDOUT_APERTO and (df.index >= HOLDOUT_INIZIO).any():
+    if not (HOLDOUT_APERTO or SOLO_STIMA) and (df.index >= HOLDOUT_INIZIO).any():
         raise AssertionError("un giorno dell'holdout e' entrato nello sviluppo")
     if nome == "RUSSELL":
         df = df.loc[df["barre"].gt(0).idxmax():]        # prima dell'agosto 2018 non ci sono dati
@@ -137,7 +138,7 @@ def carica(nome: str, fino_a: pd.Timestamp | None = None) -> pd.DataFrame:
 
 def carica_vix(fino_a: pd.Timestamp | None = None) -> pd.Series:
     fino_a = HOLDOUT_INIZIO if fino_a is None else pd.Timestamp(fino_a)
-    if fino_a > HOLDOUT_INIZIO and not HOLDOUT_APERTO:
+    if fino_a > HOLDOUT_INIZIO and not (HOLDOUT_APERTO or SOLO_STIMA):
         raise PermissionError("holdout sigillato")
     s = pd.read_csv(ROOT / "motore/data/cache/free/VIX_D1.csv", parse_dates=["time"]).set_index("time")["close"]
     return s.loc[:fino_a - pd.Timedelta(days=1)]

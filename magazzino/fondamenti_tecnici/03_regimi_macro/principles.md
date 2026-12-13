@@ -103,8 +103,8 @@ proprio gli strumenti che assorbono questi shock come gap e picchi di volatilit�
 > direzione né timing e non sono stati validati come edge. L'uso legittimo è **event-risk /
 > calendario** (ridurre o azzerare esposizione, allargare gli stop attesi, non fidarsi delle
 > assunzioni di mean-reversion intraday in quelle finestre) — coerente con
-> *survival-over-prediction* ([[05_portfolio_rischio]] §Tail risk). L'uso illegittimo è farne una
-> view direzionale sul pilastro passivo ([[08_asset_allocation_passiva]]).
+> *survival-over-prediction* ([[05_portfolio_rischio/principles|05_portfolio_rischio]] §Tail risk). L'uso illegittimo è farne una
+> view direzionale sul pilastro passivo ([[08_asset_allocation_passiva/principles|08_asset_allocation_passiva]]).
 
 **Yen carry trade → tassi USA → risk-off globale.** Il meccanismo: ci si finanzia in **JPY** a costo
 quasi nullo, si converte in dollari e si comprano asset USA (Treasury, azionario). Finché lo yen è
@@ -127,7 +127,7 @@ shock attingendo alle riserve non è illimitata.
 ## Collegamenti
 
 - [[markov_regime_skill]] — blueprint implementativo della skill Markov (modulo `regime.py`, HMM, PineScript). STATO: idea non committata.
-- [[06_stock_selection]] — dettaglio archetipi azienda A/B/C/D per quadrante Fed (curato da altro agente).
+- [[06_stock_selection/principles|06_stock_selection]] — dettaglio archetipi azienda A/B/C/D per quadrante Fed (curato da altro agente).
 - Classificatore deterministico in repo: [`../../core/regime.py`](../../../motore/core/regime.py), documentato in [`../../TRADING_PRINCIPLES.md`](../TRADING_PRINCIPLES.md) §1.
 - Caveat look-ahead della regime timeline: [`../../data/regime_timeline_gbpusd.csv`](../../../motore/data/regime_timeline_gbpusd.csv) e [`../../DECISIONS.md`](../../../decisioni/DECISIONS.md).
 - Priorità di workspace (agenti/strategie custom in fondo): [`../../DECISIONS.md`](../../../decisioni/DECISIONS.md).

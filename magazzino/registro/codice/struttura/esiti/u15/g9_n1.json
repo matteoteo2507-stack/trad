@@ -1,0 +1,139 @@
+{
+ "commit": "af63c0a64211d45501eafc110ff8b27865919c9a",
+ "versioni": {
+  "python": "3.12.10",
+  "numpy": "2.4.4",
+  "pandas": "3.0.2",
+  "scipy": "1.17.1",
+  "exchange_calendars": "4.13.2",
+  "arch": "8.0.0"
+ },
+ "modo": "n1",
+ "seme": 20261161,
+ "repliche": 500,
+ "universo": [
+  "SPX500",
+  "NAS100",
+  "DOW",
+  "RUSSELL",
+  "DAX",
+  "XAUUSD",
+  "XAGUSD",
+  "WTI",
+  "NATGAS",
+  "EURUSD",
+  "USDJPY",
+  "GBPUSD",
+  "AUDUSD",
+  "COPPER",
+  "BTCUSD"
+ ],
+ "sedute": 1948,
+ "n_holdout": 450,
+ "risultato": {
+  "repliche": 500,
+  "non_valide": 0,
+  "scatti_pavimento_pca": 0,
+  "colonne": {
+   "contrazione_h1": {
+    "delta": [
+     -3.567,
+     -2.594,
+     -2.066,
+     -1.551,
+     -0.892
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 500,
+    "mediana_decisione": -2.066
+   },
+   "contrazione_h5": {
+    "delta": [
+     -3.529,
+     -2.554,
+     -1.982,
+     -1.375,
+     -0.587
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 500,
+    "mediana_decisione": -1.982
+   },
+   "pca_h1": {
+    "delta": [
+     -1.026,
+     -0.693,
+     -0.49,
+     -0.278,
+     0.111
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 0,
+    "mediana_decisione": -0.49
+   },
+   "pca_h5": {
+    "delta": [
+     -1.182,
+     -0.772,
+     -0.506,
+     -0.265,
+     0.202
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 0,
+    "mediana_decisione": -0.506
+   },
+   "blocchi_h1": {
+    "delta": [
+     -1.589,
+     -1.293,
+     -1.087,
+     -0.87,
+     -0.58
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 0,
+    "mediana_decisione": -1.087
+   },
+   "blocchi_h5": {
+    "delta": [
+     -1.769,
+     -1.37,
+     -1.123,
+     -0.843,
+     -0.51
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 0,
+    "mediana_decisione": -1.123
+   },
+   "combinazione_h1": {
+    "delta": [
+     -2.055,
+     -1.62,
+     -1.321,
+     -1.046,
+     -0.716
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 434,
+    "mediana_decisione": -1.321
+   },
+   "combinazione_h5": {
+    "delta": [
+     -2.113,
+     -1.668,
+     -1.296,
+     -0.976,
+     -0.594
+    ],
+    "campione_insufficiente": 0,
+    "guardia_sincrono": 488,
+    "mediana_decisione": -1.296
+   }
+  },
+  "orizzonti_decaduti": [],
+  "esito": "RIFIUTA"
+ },
+ "esito": "RIFIUTA"
+}

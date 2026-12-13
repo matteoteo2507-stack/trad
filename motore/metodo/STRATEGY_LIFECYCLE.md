@@ -110,9 +110,43 @@ ogni giro. Si dichiara nella pre-registrazione e si aggiorna nel report.
 | Cambio di **parametro** dopo aver visto l'esito | **Sì**, uno per variante |
 | Cambio di **asset o timeframe** dopo aver visto l'esito | **Sì**, uno per combinazione |
 | Passaggio a un **indicatore diverso che misura la stessa grandezza** (RSI → Stocastico, media mobile → Donchian; le grandezze in [10_indicatori_tecnici §2](../../magazzino/fondamenti_tecnici/10_indicatori_tecnici/principles.md)) | **Sì**, ed e' un trial **della stessa famiglia**: non ne apre una nuova (dal 2026-10-08, DECISIONS 2026-10-08 (3)). Un **meccanismo economico** diverso resta una nuova ipotesi (ultima riga della tabella), con parentela dichiarata e senza usare come holdout i dati della famiglia simile (primo caso: DECISIONS 2026-10-09) |
-| Un'ipotesi nuova tratta dalla **stessa teoria** di una famiglia esistente (es. un altro evento previsto dallo stesso modello geopolitico) | **Sì**, ed e' un trial **della stessa famiglia** (dal 2026-10-25, DECISIONS 2026-10-25 (8)): stessa teoria = stessa famiglia, come stessa grandezza = stessa famiglia. Una teoria con un **meccanismo diverso** apre una famiglia nuova |
+| Un'ipotesi nuova tratta dalla **stessa teoria** di una famiglia esistente (es. un altro evento previsto dallo stesso modello geopolitico) | **Sì**, ed e' un trial **della stessa famiglia** (dal 2026-10-25, DECISIONS 2026-10-25 (8)): stessa teoria = stessa famiglia, come stessa grandezza = stessa famiglia. Una teoria con un **meccanismo diverso** apre una famiglia nuova. **Contrasto con la grandezza** (stessa teoria, proprieta' prevista diversa): decide Matteo caso per caso in DECISIONS; primo caso il GEX, sottofamiglia di `volatilita` con parentela verso `momentum_ultima_mezzora`, senza valere come evidenza per riaprirla (DECISIONS 2026-11-24 (7)) |
 | Aggiunta di un **filtro** | **Sì** — ed è il più pericoloso (vedi §4) |
 | **Nuova ipotesi** con razionale economico indipendente | **Sì**, ma apre una **nuova pre-registrazione** |
+
+> **Come si legge "stessa grandezza"** (dal 2026-11-21, DECISIONS 2026-11-21 e 2026-11-21 (2)). Due letture, da fare
+> entrambe prima di aprire una famiglia:
+> - **ingresso**: cosa legge l'indicatore dal prezzo (le sei grandezze del
+>   [modulo 10 §2](../../magazzino/fondamenti_tecnici/10_indicatori_tecnici/principles.md), il tempo, la dipendenza fra
+>   i rendimenti contemporanei, con le esclusioni scritte nel modulo 10 §2); e' la lettura della regola dell'08/10;
+> - **bersaglio**: cosa prevede lo strumento. Stesso bersaglio con un'altra perdita = variante della stessa famiglia
+>   (per la direzione, "lo stato Bull persiste" e "il segno passato guadagna" prevedono entrambi il rendimento futuro);
+>   bersaglio diverso = grandezza diversa (la volatilita' prevista come varianza, contro le strategie che la usavano per
+>   un rendimento).
+>
+> Se le due letture concordano si applica l'esito; se divergono **decide Matteo** in DECISIONS (primo caso: la forza
+> dell'ADX, rimasta tendenza il 21/11).
+>
+> **Nel contatore** (DECISIONS 2026-11-21 (3)). Ogni famiglia dichiara nel campo `grandezze` le grandezze della sua
+> **domanda primaria**: quelle lette dalle regole primarie e dal bersaglio; filtri e ingressi fissi vanno nelle note.
+> Una famiglia che condivide una grandezza con un'altra o e' una **riapertura** di quella, e allora si fa sulla **stessa
+> voce** del contatore (§7a: trial sommati, quota del binario d'origine, un round, binario invariato), o e' una famiglia
+> **parente** (distinta per bersaglio o per meccanismo) e lo dichiara nel campo `parentela` (tipo `parente`) con la
+> fonte in DECISIONS o in una pre-registrazione: senza, `--check` fallisce, e `riapertura` verso un'altra voce e' un
+> errore. Esenti le 14 famiglie CLOSED al 21/11 (`ESENTI_PARENTELA` nel codice); una famiglia nuova che poi si chiude
+> conserva l'obbligo. Il codice non vede la storia: che una riapertura non cambi binario lo controlla il gatekeeper.
+> `segnale_esterno` (segnali
+> copiati da terzi) e' un'**etichetta**, non una grandezza: non conta fra le grandezze condivise ed e' vietata ai binari
+> `strumenti` e `hub`.
+>
+> **Grandezze composte.** Quando il bersaglio e' prodotto di due grandezze (covarianza = correlazione × volatilita' ×
+> volatilita'), un confronto appartiene alla famiglia della parte che cambia: se tutte le previsioni confrontate,
+> benchmark compreso, usano **lo stesso ingresso fisso** per una parte e differiscono solo nell'altra, e' un trial della
+> famiglia dell'altra; se differiscono in entrambe, **conta in tutte e due e procede** nella famiglia che lo
+> pre-registra (Matteo, 21/11), anche se l'altra e' CLOSED o in ridisegno. Restano i vincoli sui dati dell'altra
+> famiglia (il suo holdout, i dati futuri di un ridisegno, il §7a sulla storia gia' vista). L'ingresso fisso si dichiara
+> prima di ogni dato e non e' una variante (primo caso: I3, volatilita' EWMA 0,94 come ingresso fisso, DECISIONS
+> 2026-11-21 (2)).
 
 > **Regola di futilità (stop matematico).** Dato il numero cumulato di trial, esiste uno Sharpe
 > minimo sotto il quale il DSR non può essere significativo. Se il **migliore** risultato osservato
@@ -310,6 +344,17 @@ Si riapre **solo** con **evidenza esterna nuova**:
 Un indicatore diverso che misura la **stessa grandezza** non e' evidenza esterna nuova: appartiene alla stessa famiglia
 (§3, dal 2026-10-08). Lo stesso vale per un'altra ipotesi tratta dalla **stessa teoria** (§3, dal 2026-10-25).
 
+⚠️ **Eccezione decisa da Matteo il 2026-11-21, da rivedere al rituale**: un confronto di **grandezze composte** che
+cambia entrambe le parti conta anche nella famiglia CLOSED e procede nella famiglia che lo pre-registra, senza §7 (§3,
+"Grandezze composte"; restano i vincoli sui dati della famiglia chiusa). Non e' una riapertura: dove si registra quel
+trial, se consuma un round della famiglia chiusa e quale conteggio usa il DSR non sono ancora scritti e si decidono a
+mano (DECISIONS 2026-11-21 (3)).
+
+**Dove sta scritto cosa riapre una famiglia** (dal 2026-11-30): campo `riapre_con` del contatore, con le condizioni
+e i divieti (`non_riaprono`, per intero) alla lettera della fonte, e le righe della sezione G del backlog da comprare; `null` = la fonte non ne scrive una
+propria, valgono solo questo paragrafo e il §7b. Vista d'insieme: `python -m motore.core.trial_ledger --spazio`.
+Il campo registra condizioni gia' decise: non ne crea, e una condizione nuova si scrive prima in DECISIONS.
+
 Qualunque altra riapertura è il bias di conferma che si ripresenta col cappello. *Precedente
 vincolante: la ricerca livelli è CHIUSA — non riproporre "testiamo i livelli".*
 
@@ -320,6 +365,12 @@ Quando il §7 e' soddisfatto, la riapertura:
 - **somma** i suoi trial a quelli gia' spesi: il contatore non riparte da zero, e il DSR usa il cumulato;
 - **consuma una quota** del trimestre, quella del suo binario (strategie o hub);
 - **non puo' validarsi sui dati che hanno generato l'idea**: i dati gia' guardati restano dati di scoperta.
+- **non cambia binario** (Matteo, 21/11): una famiglia CLOSED del binario strategie o hub riproposta come
+  **strumento** (§8ter) resta la stessa famiglia e una riapertura. Servono il §7 e la quota del binario d'origine, e si
+  consuma un round; il binario `strumenti`, che non ha quota, non e' una via d'ingresso per le famiglie chiuse
+  (DECISIONS 2026-11-21 (2)). Cosa controlla il codice (§3, DECISIONS 2026-11-21 (3)): vieta la riapertura da un'altra
+  voce; per le 14 famiglie CLOSED al 21/11 controlla che il binario resti `strategie` e che i trial non scendano sotto
+  quelli di allora. Per le famiglie successive il binario invariato lo controlla il gatekeeper sul diff del contatore.
 
 ### 7b. Forward di una famiglia CLOSED (dal 2026-11-04)
 
@@ -539,6 +590,41 @@ famiglia e' la somma di confermativi ed esplorativi; `holdout_inizio` si scrive 
 Senza quota, il freno al numero di famiglie e' "stessa grandezza = stessa famiglia" (§3): si controlla **prima** di
 aprirne una.
 
+**Procedura per una famiglia di strumenti** (dal 2026-11-21; i primi casi sono I2 e I3 del backlog §I). Fra un passo
+e l'altro decide Matteo; ogni passo finisce con un referto, una revisione del gatekeeper e un commit.
+1. **Controllo delle grandezze** (§3, Checklist 10 punto 8), prima di qualunque dato: candidato per candidato, la
+   grandezza per ingresso e per bersaglio, le famiglie esistenti, le misure gia' calcolate sulla stessa grandezza
+   (dati gia' visti). Esito: famiglia nuova, trial di una famiglia esistente (se e' CLOSED, una **riapertura**: §7 e
+   §7a), o fuori perimetro.
+2. **Proprieta' e potenza**, prima di ogni dato: la **classe** si dichiara, e per una misura di rischio vale "nessuna"
+   (come la volatilita', modulo 10 §2); "chi paga" e limite all'arbitraggio (modulo 09) si cercano solo per una
+   sottofamiglia di **premio**. Poi bersaglio, perdita e benchmark (sotto, "Bersaglio diverso dalla varianza"), l'MDE
+   coi dati in casa e i dati acquistabili che mancano (regola d'acquisto, backlog §G).
+3. **Bozza di pre-registrazione** e passate G1 del gatekeeper, fino all'approvazione di Matteo. Nessun test prima.
+
+**Bersaglio diverso dalla varianza** (dal 2026-11-21). G1-G3 sotto sono scritti per la volatilita'. Per una famiglia
+con un altro bersaglio (per esempio la correlazione, I3), **Matteo decide al passo 2, prima della bozza**: la misura
+realizzata del bersaglio, la perdita primaria e i benchmark. Restano fissi i principi di G1-G3: misura realizzata col
+proxy meno rumoroso disponibile; perdita primaria che ordina i modelli come il bersaglio vero quando il proxy e'
+rumoroso ma non distorto (per la varianza QLIKE e MSE, Patton 2011); benchmark semplici nominati prima, compreso uno
+senza parametri stimati. Le regole scritte per la varianza si leggono cosi': **G6** e' l'MDE sul differenziale della
+perdita primaria decisa al passo 2 (non della QLIKE); **G7** solo se lo strumento promette le code del suo bersaglio;
+**G9** e' un controllo positivo e negativo su un processo simulato noto **per quel bersaglio**, dichiarato al passo 2
+(non un GARCH contro un EWMA). G4, G5 (se la perdita lo consente), G8, holdout, conteggio, varianti e sottofamiglie
+valgono senza cambiamenti.
+
+**Ingresso fisso da un'altra famiglia** (Matteo, 21/11). Una famiglia A usa come ingresso fisso l'uscita di una
+famiglia B (§3, grandezze composte). Se B e' in ridisegno su dati futuri (come `volatilita`, DECISIONS 2026-11-20 (2)),
+la regola dei dati futuri per i soci vale anche per `trad`, con la stessa decorrenza e le stesse conseguenze:
+- **decorrenza**: dal giorno della pre-registrazione del ridisegno di B fino alla fine del test che quella fissa;
+- **cosa non si riporta**: in quel periodo A non riporta risultati **per modello** di B (le diagnostiche dell'ingresso
+  fisso: calibrazione, residui, livello della varianza) calcolati sui **dati del test di B**;
+- **prima della decorrenza**: le diagnostiche di B gia' calcolate da A su dati precedenti si dichiarano alla
+  pre-registrazione del ridisegno, fra le informazioni gia' ricevute;
+- **se succede lo stesso**: Matteo registra in DECISIONS quali strumenti e orizzonti di B tocca il risultato (non il
+  numero), e quelle coppie escono dal test di B.
+Chi legge un blocco sigillato di B lo dichiara prima di leggerlo.
+
 **Gate statistico**
 - **G1 Bersaglio**: la varianza all'orizzonte dichiarato, misurata con la varianza realizzata da barre a 5 minuti
   (indici, DAX, oro da M1, futures da M1); per l'FX da barre H1, dichiarata come misura piu' rumorosa. Sessione o
@@ -596,6 +682,31 @@ aprirne una.
   elencate sono post-esito.
 - **P5** Ogni deviazione dalla pre-registrazione va in una tabella con la giustificazione; una deviazione grande rende
   esplorativo l'intero test.
+- **P6 Costo di un cambio** (Matteo, 21/11; DECISIONS 2026-11-21 (7)). Le scelte di **misura e di disegno** sono prese
+  insieme da Matteo e Claude e sono rivedibili; il costo dipende da cosa si e' visto.
+  (1) Prima del commit di congelamento, e se nessun dato o risultato gia' visto (elencato fra i "dati gia' visti")
+  riguarda la scelta: **gratis**, con una voce in DECISIONS.
+  (2) Dopo il commit, o dopo dati che non contengono perdite ne' differenziali (conteggi del controllo di struttura,
+  testo delle fonti): **deviazione** nella tabella P5, con il motivo e la risposta scritta al test del §4 ("l'avrei
+  fatta con qualunque esito?"). 0 trial se la risposta e' si'; non rende esplorativo il test.
+  (3) Dopo perdite o differenziali sui dati reali, comprese le dispersioni e le simulazioni calibrate sui dati reali
+  (G9): ammessi solo i cambi **elencati prima** come condizionati a quell'uscita; ogni altro cambio e' una **variante
+  contata** (C1, C3) ed **esplorativa** (P1-P3): niente verdetto, niente holdout. Vale anche per le scelte fatte **per la
+  prima volta** dopo quell'uscita, salvo quelle che il referto del passo 2 rinvia in modo esplicito a dopo un'uscita
+  dichiarata (per I3: le scelte del passo 3 dopo la sola dispersione HAC).
+  (4) Dopo l'apertura dell'holdout: nessuna scelta (H5).
+  (5) **Cambi elencati con una condizione verificabile prima del test** (Matteo, 29/11; DECISIONS 2026-11-29 (8)):
+  se un cambio elencato al punto 3 dipende da una condizione che si puo' controllare senza perdite ne' differenziali
+  (per esempio una giustificazione da trovare sul testo delle fonti), la condizione si verifica **prima del commit di
+  congelamento** e l'esito si scrive nel testo congelato. Se non e' soddisfatta, il cambio si toglie dalla lista prima
+  della corsa (costo del punto 1 o 2), e il testo congelato dice cosa succede al suo posto. Un cambio con la condizione
+  non verificata non si congela. *(Origine: I3, dove la fonte per il bersaglio alternativo mancava gia' il 27/11 e il
+  cambio e' rimasto in lista fino al G9; DECISIONS 2026-11-29 (7).)*
+  **Regole di protezione** (holdout, sigilli, dati futuri, decorrenze, budget, e le **guardie che nascondono un
+  risultato**, come "non stampare media e segno" o "non riportare la diagonale") e **verdetti** non sono scelte:
+  cambiano solo con il §7 o con una decisione di metodo di Matteo che dichiari cosa ha visto. *(Testo precisato il
+  21/11 dopo la quarta passata del gatekeeper sul passo 2 di I3: le prime scelte dopo un'uscita e le guardie; DECISIONS
+  2026-11-21 (8). Si cita come "P6 del §8ter": la sigla P6 indica anche un campo della scheda d'ingresso dall'hub, §8.)*
 
 **Sottofamiglie**
 - **S1** La pre-registrazione di famiglia le elenca tutte. La teoria senza previsioni testate (per la volatilita':

@@ -28,16 +28,19 @@ Uso
     python -m motore.core.trial_ledger              # stato + verifica
     python -m motore.core.trial_ledger --futilita 250   # soglia di futilita' a 250 osservazioni
     python -m motore.core.trial_ledger --check      # solo verifica, exit 1 se qualcosa non torna
+    python -m motore.core.trial_ledger --spazio     # spazio di ricerca: grandezze, chi le ha misurate, cosa le riapre
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 from math import sqrt
 from typing import Optional
 
-__all__ = ["load", "famiglia", "futility_sharpe", "verifica", "tabella", "MOTIVI_CHIUSURA"]
+__all__ = ["load", "famiglia", "futility_sharpe", "verifica", "tabella", "MOTIVI_CHIUSURA", "GRANDEZZE",
+           "NON_GRANDEZZE", "grandezze_condivise", "spazio", "righe_dati_backlog", "CAMPI_RIAPRE"]
 
 ROOT = next(str(p) for p in Path(__file__).resolve().parents if (p / "pyproject.toml").exists())
 LEDGER = os.path.join(ROOT, "decisioni", "trial_ledger.json")
@@ -46,6 +49,39 @@ Z95 = 1.6448536269514722          # Phi^-1(0.95)
 GAMMA = 0.5772156649              # Eulero-Mascheroni
 # Perche' una famiglia e' chiusa (LIFECYCLE §5, DECISIONS 2026-11-04). None = le fonti non lo dicono.
 MOTIVI_CHIUSURA = ("refutata", "potenza", "criterio", "metodo")
+# Grandezze della DOMANDA PRIMARIA di una famiglia: lette dalle sue regole primarie e dal suo bersaglio; filtri e
+# ingressi fissi vanno nelle note (LIFECYCLE §3; DECISIONS 2026-11-21 (2) e (3)). Le sei del modulo 10 §2, il tempo
+# come condizionamento e la dipendenza fra i rendimenti contemporanei (I3).
+GRANDEZZE = ("tendenza", "spostamento_media", "volatilita", "volume", "livelli", "candela", "tempo",
+             "dipendenza_rendimenti", "segnale_esterno")
+# Etichetta, non grandezza (DECISIONS 2026-11-21 (3)): la famiglia esegue la decisione di un terzo (segnali copiati).
+# Non conta fra le grandezze condivise (due fonti diverse non sono la stessa famiglia) ed e' vietata per i binari
+# `strumenti` e `hub`, perche' non diventi una via per sfuggire al controllo.
+NON_GRANDEZZE = ("segnale_esterno",)
+# Verso un'ALTRA famiglia esiste solo `parente` (famiglia distinta per bersaglio o meccanismo, con la fonte). Una
+# riapertura non e' una parentela: per il §7a si fa sulla STESSA voce del contatore (trial sommati, quota del binario
+# d'origine, un round, binario invariato), quindi `riapertura` verso un altro id e' un errore (G1 del 21/11, B1).
+TIPI_PARENTELA = ("parente",)
+# Le famiglie CLOSED alla data della regola (DECISIONS 2026-11-21 (3)): esenti dall'obbligo di parentela. Ogni altra
+# famiglia, anche se poi si chiude, conserva l'obbligo (la relazione dichiarata non si perde alla chiusura).
+# Trial congelati al 21/11 (None = non ricostruibili): tutte stavano sul binario `strategie`. Una loro riapertura si fa
+# sulla stessa voce (§7a), quindi il binario non puo' cambiare e i trial non possono scendere sotto questi valori:
+# il controllo non ha bisogno di storia (terza passata del gatekeeper, 21/11).
+CONGELATE_21_11 = {"livelli": 384, "nxt": 2, "opening_range": None, "tsmom": 8, "meanrev_vol": 6, "seasonality_tom": 4,
+                   "round_grid": 1, "trend_momentum": None, "meanrev_kichev": 0, "mentor_signals": 1,
+                   "london_breakout": None, "forexgump_signals": 1, "mr_indici_rsi2": 1, "momentum_ultima_mezzora": 1}
+ESENTI_PARENTELA = tuple(CONGELATE_21_11)
+DECISIONS_MD = os.path.join(ROOT, "decisioni", "DECISIONS.md")
+BACKLOG_MD = os.path.join(ROOT, "decisioni", "BACKLOG_RICERCA.md")
+# Cosa riapre una famiglia CLOSED (DECISIONS 2026-11-09; fatto il 30/11, DECISIONS 2026-11-30). `riapre_con`:
+#   null = le fonti non scrivono una condizione propria: valgono solo la regola generale (LIFECYCLE §7, evidenza
+#          esterna nuova) e il forward della stessa regola a 0 trial (§7b);
+#   {"condizioni": [...], "non_riaprono": [...], "dati": ["G2", ...], "fonte": "DECISIONS AAAA-MM-GG ..."} = condizioni
+#          e divieti scritti per quella famiglia, alla lettera della fonte (i divieti per intero: sono le porte
+#          laterali chiuse, sez.7); `dati` = righe della sezione G del backlog che servono (vuoto se nessun dato da
+#          comprare la riapre; i dati gia' in casa si scrivono nella condizione). Serve a scegliere quali dati comprare
+#          per primi (DECISIONS 2026-11-07).
+CAMPI_RIAPRE = ("condizioni", "non_riaprono", "dati", "fonte")
 
 
 def load(path: str = LEDGER) -> dict:
@@ -223,6 +259,7 @@ def verifica(dati: Optional[dict] = None, registro: Optional[dict] = None) -> li
     dati = dati or load()
     b = dati["budget"]
     problemi = _verifica_prop_lab(dati, registro_prop_lab() if registro is None else registro)
+    problemi += _verifica_id_e_congelate(dati)
 
     for f in dati["famiglie"]:
         eti = "%-16s" % f["id"]
@@ -252,6 +289,20 @@ def verifica(dati: Optional[dict] = None, registro: Optional[dict] = None) -> li
                 problemi.append("%s motivo_chiusura '%s' sconosciuto" % (eti, f["motivo_chiusura"]))
         elif f.get("motivo_chiusura") is not None:
             problemi.append("%s ha un motivo_chiusura ma non e' CLOSED" % eti)
+        problemi += _verifica_riapre_con(f, eti)
+        gr = f.get("grandezze")
+        if not gr:
+            problemi.append("%s grandezze non dichiarate: senza, 'stessa grandezza = stessa famiglia' non si "
+                            "controlla (ammesse: %s)" % (eti, ", ".join(GRANDEZZE)))
+        else:
+            ignote = [g for g in gr if g not in GRANDEZZE]
+            if ignote:
+                problemi.append("%s grandezza sconosciuta %s (ammesse: %s; una nuova si decide in DECISIONS)"
+                                % (eti, ignote, ", ".join(GRANDEZZE)))
+            if f.get("binario") in ("strumenti", "hub") and any(g in NON_GRANDEZZE for g in gr):
+                problemi.append("%s binario %s con l'etichetta %s: e' riservata ai segnali copiati da terzi"
+                                % (eti, f["binario"], "/".join(NON_GRANDEZZE)))
+        problemi += _verifica_parentela(f, eti, dati)
         problemi += _contaminazione(f, eti, b.get("llm_knowledge_cutoff"))
 
     # quota di pre-registrazioni del trimestre: due budget separati (strategie esterne, hub)
@@ -281,7 +332,8 @@ BINARI = ("strategie", "hub", "strumenti")
 def _verifica_strumenti(f: dict) -> list:
     """Una famiglia di strumenti divide il suo errore fra le sottofamiglie PRIMA di ogni test (LIFECYCLE §8ter, S2).
 
-    Controlla: errore di famiglia dichiarato; ogni sottofamiglia con id, quota di errore e benchmark; somma delle
+    Controlla: errore di famiglia dichiarato; ogni sottofamiglia con id, quota di errore e benchmark (quota 0 solo con
+    `quota_ceduta`, la rinuncia scritta di un nodo uscito, dal 2026-11-28); somma delle
     quote <= errore di famiglia; trial della famiglia = somma dei trial confermativi ed esplorativi delle sottofamiglie
     (le varianti nate dopo un esito si contano anche se non danno verdetto, P2); data d'inizio dell'holdout fissata
     prima di aprirlo (H1)."""
@@ -297,7 +349,16 @@ def _verifica_strumenti(f: dict) -> list:
     somma_alfa, somma_trial = 0.0, 0
     for s in sotto:
         sid = s.get("id", "?")
-        if not isinstance(s.get("alfa"), (int, float)) or s["alfa"] <= 0:
+        ceduta = s.get("quota_ceduta")
+        if ceduta and s.get("alfa") != 0:
+            out.append("%s sottofamiglia %s: quota_ceduta con alfa diverso da 0" % (eti, sid))
+        elif ceduta:                               # rinuncia scritta (DECISIONS 2026-11-27 (2)): solo un nodo uscito
+            if not s.get("uscita_prima_dell_apertura"):       # prima dell'apertura, verso una sottofamiglia esistente
+                out.append("%s sottofamiglia %s: quota_ceduta senza uscita_prima_dell_apertura" % (eti, sid))
+            ricevente = str(ceduta).split()[0].strip(",;:")
+            if ricevente not in {x.get("id") for x in sotto}:
+                out.append("%s sottofamiglia %s: quota_ceduta a %s, che non esiste" % (eti, sid, ricevente))
+        elif not isinstance(s.get("alfa"), (int, float)) or s["alfa"] <= 0:
             out.append("%s sottofamiglia %s senza quota di errore (alfa)" % (eti, sid))
         else:
             somma_alfa += s["alfa"]
@@ -313,6 +374,217 @@ def _verifica_strumenti(f: dict) -> list:
     if f.get("holdout_aperto") and not f.get("holdout_inizio"):
         out.append("%s strumenti: holdout aperto senza holdout_inizio dichiarato prima (H1)" % eti)
     return out
+
+
+def _intestazioni_decisions() -> set:
+    try:
+        with open(DECISIONS_MD, encoding="utf-8") as fh:
+            return set(re.findall(r"^## (\d{4}-\d{2}-\d{2})", fh.read(), flags=re.M))
+    except OSError:
+        return set()
+
+
+def _fonte_mancante(fonte: str) -> list:
+    """La fonte di una parentela deve esistere: ogni data citata e' una voce di DECISIONS, ogni pre-registrazione
+    citata e' un file del repo (terza passata del gatekeeper, 21/11)."""
+    out = []
+    date = re.findall(r"\d{4}-\d{2}-\d{2}", fonte)
+    if "DECISIONS" in fonte:
+        voci = _intestazioni_decisions()
+        out += ["DECISIONS non ha una voce del %s" % d for d in date if d not in voci]
+    for path in re.findall(r"[\w./-]*_PREREGISTRATION\.md", fonte):
+        if not os.path.exists(os.path.join(ROOT, path)):
+            out.append("pre-registrazione %s non trovata nel repo" % path)
+    return out
+
+
+def righe_dati_backlog(path: str = BACKLOG_MD) -> dict:
+    """Righe della sezione G del backlog (dati mancanti): {"G7": "Tick + book (order flow)", ...}."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            testo = fh.read()
+    except OSError:
+        return {}
+    return {m.group(1): m.group(2).replace("*", "").strip()
+            for m in re.finditer(r"^\| \*\*(G\d+)\*\* \| ([^|]*)\|", testo, flags=re.M)}
+
+
+def _verifica_riapre_con(f: dict, eti: str, righe_g: Optional[dict] = None) -> list:
+    """Ogni famiglia CLOSED dichiara cosa la riapre (`riapre_con`, anche null); le altre non lo dichiarano."""
+    out = []
+    if f.get("stato") != "CLOSED":
+        if f.get("riapre_con") is not None:
+            out.append("%s ha un riapre_con ma non e' CLOSED" % eti)
+        return out
+    if "riapre_con" not in f:
+        return ["%s CLOSED senza riapre_con (null se le fonti non scrivono una condizione propria: valgono solo "
+                "LIFECYCLE sez.7 e 7b)" % eti]
+    r = f["riapre_con"]
+    if r is None:
+        return out
+    if not isinstance(r, dict) or set(r) != set(CAMPI_RIAPRE):
+        return ["%s riapre_con: servono esattamente i campi %s" % (eti, ", ".join(CAMPI_RIAPRE))]
+    cond = r["condizioni"]
+    if not isinstance(cond, list) or not cond or not all(isinstance(c, str) and c.strip() for c in cond):
+        out.append("%s riapre_con: condizioni vuote (se la fonte non ne scrive, il campo vale null)" % eti)
+    nr = r["non_riaprono"]
+    if not isinstance(nr, list) or not all(isinstance(c, str) and c.strip() for c in nr):
+        out.append("%s riapre_con: non_riaprono deve essere una lista di frasi (vuota se la fonte non ne scrive)" % eti)
+    fonte = r["fonte"]
+    if not isinstance(fonte, str) or not fonte.strip():
+        out.append("%s riapre_con senza fonte: una condizione non scritta in una fonte e' inventata" % eti)
+    else:
+        out += ["%s riapre_con: %s" % (eti, m) for m in _fonte_mancante(fonte)]
+    dati = r["dati"]
+    if not isinstance(dati, list):
+        out.append("%s riapre_con: dati deve essere una lista (vuota se nessun dato la riapre)" % eti)
+    else:
+        righe_g = righe_dati_backlog() if righe_g is None else righe_g
+        ignote = [d for d in dati if d not in righe_g]
+        if ignote:
+            out.append("%s riapre_con: dati %s non sono righe della sezione G del backlog" % (eti, ignote))
+    return out
+
+
+def spazio(dati: Optional[dict] = None, righe_g: Optional[dict] = None) -> str:
+    """Vista unica dello spazio di ricerca: per grandezza, chi l'ha gia' misurata e cosa la riapre; poi i dati che
+    riaprirebbero qualcosa (per scegliere cosa comprare). Le strade chiuse in partenza stanno in BACKLOG §H."""
+    dati = dati or load()
+    righe_g = righe_dati_backlog() if righe_g is None else righe_g
+    fam = dati["famiglie"]
+    out = ["SPAZIO DI RICERCA - contatore aggiornato %s (LIFECYCLE sez.3 e 7)" % dati.get("aggiornato"), "=" * 96]
+    for g in [x for x in GRANDEZZE if x not in NON_GRANDEZZE] + list(NON_GRANDEZZE):
+        chi = [f for f in fam if g in (f.get("grandezze") or [])]
+        etichetta = g + (" (etichetta, non grandezza)" if g in NON_GRANDEZZE else "")
+        if not chi:
+            out.append("%-22s nessuna famiglia nel contatore (prima di cercarci: BACKLOG sez.H, chiuse in partenza)"
+                       % etichetta)
+            continue
+        out.append(etichetta)
+        for f in sorted(chi, key=lambda x: (x["stato"] == "CLOSED", x["id"])):
+            if f["stato"] != "CLOSED":
+                out.append("  %-24s %s (stato della pre-registrazione; se e' ferma o in corso lo dice l'ultima voce "
+                           "di DECISIONS)" % (f["id"], f["stato"]))
+                continue
+            r = f.get("riapre_con")
+            cosa = ("solo sez.7/7b" if r is None else
+                    "; ".join(r["condizioni"]) + (" [dati: %s]" % ", ".join(r["dati"]) if r["dati"] else ""))
+            out.append("  %-24s CLOSED %-9s riapre: %s" % (f["id"], f.get("motivo_chiusura") or "?", cosa))
+            if r is not None and r["non_riaprono"]:
+                out.append("  %-24s %-16s NON la riaprono: %s" % ("", "", "; ".join(r["non_riaprono"])))
+    out.append("")
+    out.append("DATI DA RACCOGLIERE O COMPRARE CHE RIAPRIREBBERO UNA FAMIGLIA (sezione G del backlog; MDE calcolato "
+               "prima):")
+    per_dato = {}
+    for f in fam:
+        r = f.get("riapre_con") if f["stato"] == "CLOSED" else None
+        for d in (r or {}).get("dati", []):
+            per_dato.setdefault(d, []).append(f["id"])
+    if not per_dato:
+        out.append("  nessuno")
+    for d in sorted(per_dato, key=lambda x: int(x[1:])):
+        out.append("  %-4s %-40s -> %s" % (d, righe_g.get(d, "?")[:40], ", ".join(per_dato[d])))
+    solo = [f["id"] for f in fam if f["stato"] == "CLOSED" and f.get("riapre_con") is None]
+    if solo:
+        out.append("")
+        out.append("senza condizione propria (solo evidenza esterna nuova, sez.7, o forward della stessa regola, "
+                   "sez.7b): %s" % ", ".join(solo))
+    out.append("")
+    out.append("non letto da qui: le strade chiuse in partenza (BACKLOG_RICERCA sez.H) e le idee in coda (sez.I)")
+    return "\n".join(out)
+
+
+def _verifica_id_e_congelate(dati: dict) -> list:
+    """Id unici (l'esenzione dalla parentela si decide per id); le famiglie congelate al 21/11 esistono, restano sul
+    binario `strategie` e non scendono sotto i trial di allora (§7a: una riapertura sta sulla stessa voce e somma)."""
+    out = []
+    visti = set()
+    for f in dati["famiglie"]:
+        if f["id"] in visti:
+            out.append("%-16s id ripetuto nel contatore: ogni famiglia ha una voce sola" % f["id"])
+        visti.add(f["id"])
+    per_id = {f["id"]: f for f in dati["famiglie"]}
+    for fid, trial in CONGELATE_21_11.items():
+        f = per_id.get(fid)
+        if f is None:
+            continue                     # registri sintetici dei test: la famiglia non c'e'
+        eti = "%-16s" % fid
+        if f.get("binario", "strategie") != "strategie":
+            out.append("%s binario cambiato in '%s': una riapertura non cambia binario (sez.7a)" % (eti, f["binario"]))
+        tc = f.get("trial_cumulati")
+        if trial is not None and (tc is None or tc < trial):
+            out.append("%s trial_cumulati %s sotto i %d del 21/11: una riapertura somma, non riparte (sez.7a)"
+                       % (eti, tc, trial))
+    return out
+
+
+def _verifica_parentela(f: dict, eti: str, dati: dict) -> list:
+    """Una famiglia che condivide una grandezza con un'altra dichiara la relazione (DECISIONS 2026-11-21 (3), LIFECYCLE
+    §3 e §7a): voce `parentela` = [{"famiglia", "tipo": "parente", "fonte"}], con la fonte in DECISIONS o in una
+    pre-registrazione. Senza, `--check` fallisce. Cosa controlla davvero: che la relazione sia dichiarata, verso una
+    famiglia esistente e diversa che condivide almeno una grandezza, con una fonte che nomina DECISIONS o una
+    pre-registrazione. NON puo' controllare che una riapertura sia fatta sulla stessa voce senza cambiare binario: non
+    c'e' storia nel contatore (debito, DECISIONS 2026-11-21 (3)). Esenti le famiglie in ESENTI_PARENTELA."""
+    out = []
+    par = f.get("parentela")
+    if par is None:
+        par = []
+    if not isinstance(par, list) or not all(isinstance(p, dict) for p in par):
+        return ["%s parentela malformata: serve una lista di {famiglia, tipo, fonte}" % eti]
+    ids = {x["id"] for x in dati["famiglie"]}
+    gr_di = {x["id"]: {g for g in x.get("grandezze") or [] if g not in NON_GRANDEZZE} for x in dati["famiglie"]}
+    mie = gr_di.get(f["id"], set())
+    dichiarate = set()
+    for p in par:
+        altra = p.get("famiglia")
+        if not isinstance(altra, str):
+            out.append("%s parentela malformata: 'famiglia' deve essere l'id di una famiglia (stringa)" % eti)
+            continue
+        if altra == f["id"]:
+            out.append("%s parentela verso se stessa" % eti)
+        elif altra not in ids:
+            out.append("%s parentela con '%s': famiglia inesistente nel contatore" % (eti, altra))
+        elif not (mie & gr_di[altra]):
+            out.append("%s parentela con %s, che non condivide nessuna grandezza" % (eti, altra))
+        if p.get("tipo") == "riapertura":
+            out.append("%s 'riapertura' di %s da un'altra voce: per il sez.7a una riapertura si fa sulla STESSA voce "
+                       "(trial sommati, quota del binario d'origine, un round, binario invariato)" % (eti, altra))
+        elif p.get("tipo") not in TIPI_PARENTELA:
+            out.append("%s parentela con %s: tipo '%s' (ammessi: %s)"
+                       % (eti, altra, p.get("tipo"), ", ".join(TIPI_PARENTELA)))
+        fonte = str(p.get("fonte") or "")
+        if "DECISIONS" not in fonte and "PREREGISTRATION" not in fonte:
+            out.append("%s parentela con %s: la fonte deve nominare DECISIONS o una pre-registrazione" % (eti, altra))
+        else:
+            out += ["%s parentela con %s: %s" % (eti, altra, m) for m in _fonte_mancante(fonte)]
+        dichiarate.add(altra)
+    if f["id"] in ESENTI_PARENTELA:
+        return out
+    for g, fam in sorted(grandezze_condivise(dati).items()):
+        if g not in mie:
+            continue
+        for altra in fam:
+            if altra != f["id"] and altra not in dichiarate:
+                out.append("%s condivide '%s' con %s senza parentela dichiarata: o e' una riapertura (sez.7a, sulla "
+                           "voce di %s) o una famiglia parente con fonte in DECISIONS" % (eti, g, altra, altra))
+                dichiarate.add(altra)
+    return out
+
+
+def grandezze_condivise(dati: dict) -> dict:
+    """{grandezza: [id, ...]} per le grandezze dichiarate da piu' di una famiglia.
+
+    Non e' un errore: le famiglie nate prima della regola del 2026-10-08 (3) restano come sono, e Matteo puo' tenerne
+    due sulla stessa grandezza (DECISIONS 2026-11-21 (3): `tsmom` e `trend_momentum`). Serve a vedere, prima di aprire
+    una famiglia, quali esistono gia' sulla stessa grandezza; una famiglia CLOSED riproposta come strumento resta una
+    riapertura (LIFECYCLE §7a)."""
+    per = {}
+    for f in dati["famiglie"]:
+        for g in dict.fromkeys(f.get("grandezze") or []):      # una grandezza ripetuta conta una volta
+            if g in NON_GRANDEZZE:                              # i segnali copiati non sono una grandezza comune
+                continue
+            per.setdefault(g, []).append(f["id"])
+    return {g: ids for g, ids in per.items() if len(ids) > 1}
 
 
 def _stato_esterne(dati: dict) -> str:
@@ -361,6 +633,11 @@ def tabella(dati: Optional[dict] = None) -> str:
     righe.append(_stato_esterne(dati))
     righe.append("strumenti: nessuna quota trimestrale, solo il tetto dei round (LIFECYCLE sez.8ter); famiglie: %s"
                  % (", ".join(f["id"] for f in strum) or "nessuna"))
+    cond = grandezze_condivise(dati)
+    if cond:
+        righe.append("grandezze con piu' famiglie (LIFECYCLE sez.3; prima di aprirne una, una riapertura e' sez.7a):")
+        for g in sorted(cond):
+            righe.append("  %-20s %s" % (g, ", ".join(cond[g])))
     nd = [f["id"] for f in dati["famiglie"]
           if f.get("provenienza_ipotesi") == "non_dichiarata"]
     if nd:
@@ -386,7 +663,10 @@ def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     dati = load()
     solo_check = "--check" in argv
-    if not solo_check:
+    if "--spazio" in argv:
+        print(spazio(dati))
+        print()
+    elif not solo_check:
         print(tabella(dati))
         print()
 

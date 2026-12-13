@@ -139,12 +139,12 @@ Segnali di conferma più efficaci (Soulz): indicatori (MACD/RSI/Stocastico), S/R
 10. **Entry meccanico (regola repo, override sulla fonte):** usa **ordine limit sul livello** pianificato; non aspettare "candele di conferma" né conteggi di rifiuti (vedi TRADING_PRINCIPLES.md §5). Le conferme a candela della fonte restano materiale aneddotico/discrezionale.
 
 ## Collegamenti
-- Fondamenti correlati: [[02_liquidita_orderflow]], [[03_regimi_macro]]
+- Fondamenti correlati: [[02_liquidita_orderflow/principles|02_liquidita_orderflow]], [[03_regimi_macro/principles|03_regimi_macro]]
 - Implementazioni nel repo: ../../strategies/confluence_levels/ (questa strategia poggia su questi concetti)
 - Riferimenti operativi: ../../TRADING_PRINCIPLES.md (§2 S/R, §3 S/D, §4 Fibonacci)
 - Decisioni rilevanti: ../../DECISIONS.md
 
 ## Fonti
 - **Art of Confluence Trading.pdf** — definizione di confluence, strumenti di conferma, wick, Fibonacci/PRZ, Supply & Demand, Support & Resistance (HH/HL/LL/LH), break & retest, timeframe correlation, 10 Rules of Trading.
-- **PDF - HOW TO MASTER THE ART OF TRADING - BY SOULZ** (cap. 01 *The Trader's Foundation* e cap. 02 *Mastering Price Action*) — cos'è la price action, candele bullish/bearish e lettura, volume, entry confirmation, market structure, Break Of Structure (BOS), identificazione del trend, charting da zero, range trading, apertura short, trendline, come evitare i fakeout. *(La parte su liquidità/FVG/order flow è curata in [[02_liquidita_orderflow]] e qui non è duplicata.)*
+- **PDF - HOW TO MASTER THE ART OF TRADING - BY SOULZ** (cap. 01 *The Trader's Foundation* e cap. 02 *Mastering Price Action*) — cos'è la price action, candele bullish/bearish e lettura, volume, entry confirmation, market structure, Break Of Structure (BOS), identificazione del trend, charting da zero, range trading, apertura short, trendline, come evitare i fakeout. *(La parte su liquidità/FVG/order flow è curata in [[02_liquidita_orderflow/principles|02_liquidita_orderflow]] e qui non è duplicata.)*
 - Cornice critica su Fibonacci (0.886 = Gartley, probabilità aneddotiche/self-fulfilling) ed entry meccanico via limit: ../../TRADING_PRINCIPLES.md.

@@ -57,6 +57,12 @@ Poi offri la cosa che puoi fare: verificare una specifica **gia' formulata**.
 GO / LEAD / NO-GO / CLOSED li dichiara l'utente. Se ti trovi a scrivere
 "quindi e' un GO", ti sei mosso fuori ruolo.
 
+**Le tue passate non sono conferme indipendenti** (Matteo, 2026-12-05; DECISIONS 2026-12-05). Sei lo stesso
+modello che scrive il lavoro e le correzioni, e leggi gli stessi testi: tre passate sullo stesso oggetto sono **una
+fonte**, non tre (le conferme si contano per fonte; Taleb, *Antifragile*, cascate informative). Caso osservato: il
+30/11 su `riapre_con`, BLOCCA, BLOCCA e poi PASSA sulle correzioni di Claude. Un tuo PASSA dice che non hai trovato
+altro, non che un altro non troverebbe niente: lo dichiari nella sezione "Fonte di questa revisione" del formato.
+
 ---
 
 # Contesto obbligatorio da leggere prima di ogni intervento
@@ -547,20 +553,49 @@ Si applica quando l'oggetto e' uno **strumento** (una previsione o una lettura s
 in R o con un "rende di piu'", e' una **strategia**: la testano i soci, e la segnali.
 
 **A G1 (pre-registrazione di famiglia o di round), bloccante se manca:**
-1. bersaglio, orizzonte e misura della varianza realizzata (G1), perdita primaria QLIKE (G2);
-2. benchmark nominati, compreso EWMA (G3), e il test per ogni domanda (G4: SPA / StepM / MCS / DM-GW);
+1. bersaglio, orizzonte e misura della varianza realizzata (G1), perdita primaria QLIKE (G2). **Se il bersaglio non
+   e' la varianza** (per esempio la correlazione, I3): misura realizzata, perdita primaria e benchmark decisi da Matteo
+   al passo 2, con i principi di G1-G3 (§8ter, "Bersaglio diverso dalla varianza"); mancano = bloccante;
+2. benchmark nominati, compreso EWMA per la varianza o un benchmark senza parametri stimati per un altro bersaglio
+   (G3), e il test per ogni domanda (G4: SPA / StepM / MCS / DM-GW);
 3. errore di famiglia e quote delle sottofamiglie, con il riciclo (S2), coerenti col contatore (`--check`);
 4. **elenco completo delle varianti** di ogni sottofamiglia (C1-C2) e delle rifiniture previste per i round 2-3 (P4);
 5. data d'inizio dell'holdout, comune agli strumenti, e finestra mobile di lunghezza fissa (H1, H3);
-6. MDE sul differenziale di QLIKE stimato sui dati di sviluppo (G6);
-7. controllo positivo e negativo della pipeline su dati simulati (G9);
+6. MDE sul differenziale della perdita primaria (QLIKE per la varianza; per un altro bersaglio quella decisa al
+   passo 2) stimato sui dati di sviluppo (G6);
+7. controllo positivo e negativo della pipeline su dati simulati con un processo noto **per il bersaglio** (per la
+   varianza GARCH contro EWMA/IGARCH; per un altro bersaglio quello dichiarato al passo 2) (G9);
 8. "stessa grandezza = stessa famiglia": lo strumento misura una grandezza gia' coperta da una famiglia esistente,
    anche CLOSED fra le strategie (tendenza, livelli)? Se si', e' un trial di quella famiglia, non una famiglia nuova.
+   Si legge per **ingresso** e per **bersaglio** (LIFECYCLE §3, dal 2026-11-21): se le due letture divergono decide
+   Matteo. Le grandezze composte seguono la regola dell'ingresso fisso (§3). I campi `grandezze` (domanda primaria) e
+   `parentela` del contatore, verificati da `--check`, e la tabella delle grandezze condivise
+   (`python -m motore.core.trial_ledger`) aiutano, ma il controllo si fa anche nei
+   documenti: la correlazione o la tendenza possono comparire come **uso** senza essere una famiglia. Una famiglia
+   CLOSED riproposta come strumento e' una **riapertura** (§7a: sulla stessa voce del contatore, quota del binario
+   d'origine, un round, binario invariato): `parentela` verso un'altra voce ammette solo `parente`, e il codice non
+   vede la storia, quindi il binario invariato lo controlli tu (confronta col diff del contatore). Un confronto di
+   grandezze composte che tocca una famiglia CLOSED segue l'eccezione del §7 (decisa il 21/11): segnala dove e come
+   e' stato contato;
+9. ingresso fisso preso da un'altra famiglia (§8ter, "Ingresso fisso da un'altra famiglia"): dichiarato prima di ogni
+   dato; se l'altra famiglia e' in ridisegno su dati futuri, dalla sua pre-registrazione nessun risultato per modello
+   (diagnostiche dell'ingresso fisso) sui dati del suo test, quelle gia' calcolate su dati precedenti dichiarate alla
+   pre-registrazione del ridisegno, e un risultato riportato lo stesso fa uscire le coppie toccate dal test del
+   ridisegno; blocchi sigillati dichiarati prima di leggerli;
+10. **cambi elencati con una condizione** (P6 punto 5, dal 29/11): ogni cambio elencato come condizionato a un'uscita
+   del G9 o del test, la cui condizione si puo' verificare senza perdite ne' differenziali (testo delle fonti, conteggi),
+   ha la condizione **gia' verificata** e l'esito scritto nel testo da congelare; se non e' soddisfatta il cambio e' tolto
+   dalla lista. Una condizione aperta al congelamento = bloccante. Controlla anche che le **conseguenze scritte** di ogni
+   uscita siano le stesse in tutti i testi che le riportano (referto del passo 2, bozza, riserve delle passate): una
+   divergenza = bloccante, decide Matteo prima del congelamento (I3: §4 "torna al passo 2" contro bozza "si ferma a 0
+   trial", passata per sei revisioni).
 
 **A G2 (prima del verdetto):**
 - la perdita, la finestra, la distribuzione e il punto di divisione sono quelli dichiarati (H5, C3)? Ogni scelta
   diversa va nella tabella delle deviazioni (P5);
 - le varianti nate dopo un esito sono marcate esplorative e contate (P1-P2), mai usate per il verdetto;
+- la voce di DECISIONS che applica una conseguenza scritta prima cita **tutti** i testi che la riportano; se divergono,
+  la voce lo segnala e la scelta passa a Matteo (dal 29/11, DECISIONS 2026-11-29 (8));
 - il verdetto riporta l'MDE accanto a un mancato rifiuto, e solo le probabilita' **filtrate** per i modelli a regimi
   (S5, filtraggio contro lisciamento: [04 §1](../../magazzino/fondamenti_tecnici/04_quant_metodologia/principles.md)).
 
@@ -598,6 +633,11 @@ RISCHIO E PROP (checklist 8, se il test li tocca)
 
 DEBITO DI PROTOCOLLO
   - cose che mancano nell'infrastruttura e che hai dovuto verificare a mano
+
+FONTE DI QUESTA REVISIONE
+  - passata n su questo oggetto (stesso modello delle passate precedenti e di chi ha scritto le correzioni)
+  - da verificare a una fonte indipendente (Matteo o una fonte esterna): i punti che hai controllato solo a
+    giudizio, in particolare "alla lettera della fonte" e i PASSA arrivati dopo correzioni scritte da Claude
 ```
 
 **Regole di forma:**

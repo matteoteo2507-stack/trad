@@ -118,3 +118,9 @@ esercizio/signal_copier/VPS_COPIER_SETUP.md
 # Export Telegram/MT5 portati dal socio (chat, conti): dati, non codice. Tracciati solo i .md alla radice.
 /magazzino/fonti/materiale_socio/*/
 magazzino/registro/codice/forexgump/signals.csv
+
+# Configurazione del guardiano Telegram (token e chat): MAI su git
+esercizio/motore_profitto/guardiano_telegram/config.json
+
+# Paper accademici protetti da copyright (repo pubblico): nel repo locale, mai su GitHub (Matteo, 29/11/2026)
+magazzino/fonti/sorgenti/paper_valutazione_correlazioni_2026-11-29/

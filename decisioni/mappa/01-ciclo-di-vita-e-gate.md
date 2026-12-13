@@ -17,7 +17,7 @@ metodo: spiegazione
 È la **regola che decide quali idee ricevono capitale**, e soprattutto quali muoiono. Non trova
 strategie: le **rifiuta** finché non hanno superato una sequenza di controlli fissati in anticipo.
 Il gatekeeper la riassume con una frase di un quant esterno: *"l'edge non è il modello, è la
-macchina di rifiuto attorno al modello"* (`.claude/agents/quant-gatekeeper.md`, righe 26-29).
+macchina di rifiuto attorno al modello"* (`.claude/agents/quant-gatekeeper.md`, righe 28-31).
 
 È fatto di quattro pezzi:
 
@@ -70,7 +70,7 @@ righe 3-8). Il documento nasce il **04/08/2026**, dopo mesi in cui il loop girav
    contatore (`binario: "hub"`): se il campo manca, l'ipotesi finisce nella quota delle strategie. Il gatekeeper la controlla alla G1 (punto 10).
 2. **[G1] Pre-registrazione**, *prima* di guardare i dati: ipotesi, metriche e soglie numeriche,
    baseline random, **budget di tentativi**, divisione dei dati, costi, criteri di morte,
-   condizione di fill. Se manca anche una sola voce il gatekeeper blocca (gatekeeper, righe 77-98).
+   condizione di fill. Se manca anche una sola voce il gatekeeper blocca (gatekeeper, righe 85-115).
 3. **Backtest e rifinitura solo sul TRAIN** (~70% dei dati). Ogni rifinitura spende tentativi.
 4. **[G2] Holdout sigillato** (~30%): si apre **una volta per famiglia**, non per variante. Se lo
    guardi e poi rifinisci, è diventato train (§2).
@@ -117,6 +117,12 @@ righe 3-8). Il documento nasce il **04/08/2026**, dopo mesi in cui il loop girav
 - **Quattro domande in più, non bloccanti** (gatekeeper, Checklist 9, dal 13/10): crescita geometrica e Kelly,
   Sharpe sopra 2 come campanello, regime, contributo al book. Vengono dal primo revisore, ritirato quel giorno;
   finiscono fra le riserve e non cambiano nessun gate.
+- **Le passate del gatekeeper non sono conferme indipendenti** (dal 05/12, DECISIONS 2026-12-05; Taleb,
+  *Antifragile*, buco (19) in `_INTAKE.md`). Il gatekeeper è lo stesso modello che scrive il lavoro e le
+  correzioni: tre passate sullo stesso oggetto contano come **una fonte**. Ogni revisione chiude con la sezione
+  "Fonte di questa revisione": quale passata è, e cosa deve verificare una fonte indipendente (Matteo o esterna).
+  Non blocca niente: dice a Matteo dove un PASSA vale meno di quanto sembra. Caso che l'ha aperta: 30/11,
+  `riapre_con`, BLOCCA, BLOCCA, PASSA sulle correzioni di Claude.
 - **Strumenti** (§8ter, dall'11/11, DECISIONS 2026-11-10 e 2026-11-11): uno strumento produce una previsione,
   non trade, quindi niente baseline in R e niente DSR. Si confronta con benchmark semplici nominati prima
   (EWMA per la volatilita') con la perdita QLIKE sulla varianza realizzata, e con i test per molti modelli
@@ -125,6 +131,63 @@ righe 3-8). Il documento nasce il **04/08/2026**, dopo mesi in cui il loop girav
   (volatilita': 5% = 2,5% GARCH + 1,25% HMM + 1,25% premio di volatilita'); le varianti nate dopo un esito si
   contano ma restano esplorative. Holdout: un blocco finale di calendario comune, per la volatilita' di due
   anni, aperto una volta. Il gatekeeper lo controlla con la Checklist 10.
+  **Dal 21/11** (DECISIONS 2026-11-21 (2), dopo i controlli di I2 e I3):
+  - *Procedura in tre passi* (§8ter): (1) controllo delle grandezze prima di ogni dato; (2) proprieta', bersaglio,
+    perdita, benchmark e potenza, con la classe dichiarata ("nessuna" per una misura di rischio; "chi paga" solo per
+    un premio); (3) bozza di pre-registrazione e G1. Fra un passo e l'altro decide Matteo.
+  - *"Stessa grandezza" in due letture* (§3): per **ingresso** (cosa legge l'indicatore) e per **bersaglio** (cosa
+    prevede); se divergono decide Matteo. Lo stesso quando **la teoria** e la grandezza danno esiti diversi (stessa
+    teoria, proprieta' prevista diversa): primo caso il GEX, in `volatilita` con parentela verso H1, senza valere come
+    evidenza per riaprirla (DECISIONS 2026-11-24 (7)). *Grandezze composte*: un confronto appartiene alla famiglia della parte che
+    cambia, con l'altra parte come **ingresso fisso** dichiarato prima (covarianza = correlazione × volatilita').
+  - *Bersaglio diverso dalla varianza*: misura, perdita e benchmark li decide Matteo al passo 2; restano i principi di G1-G3.
+  - *Ingresso fisso da un'altra famiglia*: nessun risultato per modello dell'altra famiglia sui dati del suo test;
+    se e' in ridisegno su dati futuri, la regola dei dati futuri vale anche per `trad`.
+  - *Riapertura come strumento* (§7a): una famiglia CLOSED fra le strategie non cambia binario; resta una riapertura,
+    con quota del binario d'origine e un round.
+  - *Campi `grandezze` e `parentela` nel contatore* (DECISIONS 2026-11-21 (3)): ogni famiglia dichiara le grandezze
+    della sua **domanda primaria** (filtri e ingressi fissi nelle note); una famiglia che ne condivide una con un'altra
+    o e' una riapertura, e allora si fa sulla stessa voce (§7a), o dichiara la `parentela` di tipo `parente` con la
+    fonte (che deve esistere: voce di DECISIONS o file di pre-registrazione), altrimenti `--check` fallisce. Esenti solo
+    le 14 famiglie CLOSED al 21/11, con trial e binario **congelati** (`CONGELATE_21_11`): se una cambia binario o
+    scende sotto i trial di allora, `--check` fallisce. Id ripetuti = errore. Per le famiglie nate dopo, che una
+    riapertura non cambi binario lo controlla il gatekeeper sul diff del contatore.
+    `segnale_esterno` e' un'etichetta per i segnali copiati, fuori dalla tabella delle grandezze condivise e vietata
+    agli strumenti e all'hub. Primo caso: `volatilita` dichiara la parentela con `trend_momentum` (gradiente di
+    volatilita', altro bersaglio).
+  - *Grandezze composte che cambiano in entrambe le parti* (Matteo): il confronto conta in tutte e due le famiglie e
+    procede, ma i vincoli sui dati dell'altra famiglia restano.
+  - *P6, costo di un cambio* (§8ter, DECISIONS 2026-11-21 (7)): le scelte di misura e di disegno sono prese insieme e
+    rivedibili; cambiarle e' gratis prima del commit di congelamento (se nessun dato gia' visto le riguarda), una
+    deviazione dichiarata dopo il commit o dopo soli conteggi, una variante contata ed esplorativa dopo perdite o
+    differenziali (salvo i cambi previsti prima), vietato dopo l'holdout. Vale anche per le scelte fatte per la prima
+    volta dopo un'uscita, salvo quelle rinviate in modo esplicito dal referto del passo 2. Regole di protezione (anche
+    le guardie che nascondono un risultato) e verdetti non sono scelte. *Come si rompe*: se un cambio dopo le perdite viene scritto come "deviazione", il verdetto resta
+    confermativo senza esserlo; il gatekeeper lo controlla con la tabella delle deviazioni.
+    *Punto 5* (29/11, DECISIONS 2026-11-29 (8)): un cambio previsto "solo se" una condizione controllabile senza
+    perdite (una fonte, un conteggio) si verifica **prima** del congelamento; se la condizione manca, il cambio esce
+    dalla lista e il testo congelato dice cosa succede al suo posto. *Perche'*: in I3 la fonte mancava gia' il 27/11, il
+    cambio e' rimasto in lista e dopo N1 due testi dicevano cose diverse (torna al passo 2 / si ferma). *Come si rompe*:
+    una conseguenza scritta in piu' testi che diverge; il gatekeeper lo blocca a G1 (Checklist 10 punto 10) e a G2
+    controlla che la voce di DECISIONS citi tutti i testi.
+  - *Codice congelato di un ridisegno* (primo caso: `volatilita`, round 1, 28/11;
+    `magazzino/registro/codice/volatilita/ridisegno.py`). Cosa fa: porta un test forward dai dati di sviluppo al
+    verdetto in sette comandi a ordine obbligato (dispersione → dimensione → iniettata → processo → effetto → g9 →
+    verdetto), ognuno scrive il suo esito una volta sola in `esiti/ridisegno_*.json`. Perche': ogni numero deve venire
+    dal codice approvato, e un controllo non si rifa' finche' non piace. Come: la costante `COMMIT_CONGELAMENTO` (scritta
+    nel commit dopo il congelamento; finche' e' vuota nessun comando parte) e `verifica_catena`, che confronta con git il
+    commit di ogni comando e di ogni esito letto col congelamento, commit per commit e fusioni comprese: ammessi solo
+    esiti nuovi scritti una volta (e committati prima del comando dopo), la data d'inizio del forward scritta una
+    volta e non retrodatata, i file nuovi del loader del forward e il contatore (con `trial_ledger.verifica`); il
+    controllo guarda solo i file che il calcolo importa (cartella, `motore/core/verifiche.py`, contatore). Prima di ogni comando:
+    versioni delle librerie, sha256 dei dati, contatore coi trial gia' registrati. Fuori escono solo deviazioni,
+    frequenze, MDE e conteggi (chiavi ammesse), mai medie o segni dei differenziali veri. Un nodo esce prima del forward
+    se fallisce dimensione, controllo iniettato (+0,05 sui differenziali veri a media zero), G9, oppure se l'MDE reale o la
+    potenza simulata dicono che due anni non bastano (D12, D14, D16), o se il processo dei positivi non si stima (D17). *Come si rompe*: un cambio al codice dopo il congelamento
+    ferma ogni comando (e' voluto: serve un congelamento nuovo); un esito cancellato a mano si puo' riscrivere, ma la
+    storia di git lo mostra.
+  *Come si rompe*: se una grandezza viene assegnata male nel contatore, la tabella mostra un quadro falso: il campo
+  aiuta, ma il controllo si fa anche nei documenti, dove una grandezza puo' comparire come uso senza essere una famiglia.
 
 ## Come si lancia
 
@@ -132,6 +195,7 @@ righe 3-8). Il documento nasce il **04/08/2026**, dopo mesi in cui il loop girav
 python -m motore.core.trial_ledger                  # stato di ogni famiglia + verifica
 python -m motore.core.trial_ledger --futilita 250   # Sharpe minimo per famiglia, a 250 osservazioni
 python -m motore.core.trial_ledger --check          # solo verifica: exit 1 se un budget è sforato
+python -m motore.core.trial_ledger --spazio         # spazio di ricerca: per grandezza chi l'ha misurata e cosa la riapre
 ```
 
 Il gatekeeper si chiama da una sessione Claude aperta su `trad/`, con il suo nome: *"usa il
@@ -151,11 +215,15 @@ con file e riga per ogni rilievo.
 | Cosa | Valore atteso | Come si controlla | Chi |
 |---|---|---|---|
 | Contatore coerente | nessun problema | `python -m motore.core.trial_ledger --check` → exit 0 (il 02/10: exit 0) | Claude |
+| Ogni famiglia CLOSED dichiara cosa la riapre (`riapre_con`, dal 30/11) | sì: condizioni e divieti con fonte e righe G del backlog, o `null` = solo §7 e §7b | `--check` (`_verifica_riapre_con`); test in `motore/core/tests/test_trial_ledger_riapre.py` (il 30/11: 7 con condizione propria, 8 `null`; 13 test). Che il testo sia alla lettera della fonte lo controlla solo il gatekeeper | Claude |
 | Ogni famiglia CLOSED ha il motivo di chiusura | sì, o `null` dichiarato | `--check` lo controlla; il 04/11: 12 su 14 assegnati, 2 non ricostruibili (meanrev_vol, seasonality_tom) | Claude |
 | Trimestre del contatore | uguale al trimestre di calendario | campo `trimestre_corrente` di `decisioni/trial_ledger.json` contro la data di oggi (il 02/10: **Q3 invece di Q4**) | Claude |
 | Revisore indicato dai documenti di metodo | uno solo, ed è un agente che Claude Code carica | i riferimenti di `QUANT_REVIEW_PROTOCOL.md` e `STRATEGY_LIFECYCLE.md` §9 portano a `.claude/agents/` (il 02/10: **no**, portavano ad `agents/quant_reviewer.md`; il 13/10: **sì**, vecchio revisore ritirato) | Claude |
-| Ogni famiglia con una pre-registrazione ha la sua riga nel contatore | sì | confronto tra `magazzino/registro/documenti/*_PREREGISTRATION.md` e le voci del ledger | Claude |
+| Ogni famiglia con una pre-registrazione ha la sua riga nel contatore | sì: ogni `*_PREREGISTRATION.md` compare nelle `fonti` di una famiglia; una pre-registrazione di una famiglia gia' contata non ha una riga sua (COPIER_EXECUTION sta in `mentor_signals`: Matteo, 30/11) | per ogni file di `magazzino/registro/documenti/*_PREREGISTRATION.md`, il nome compare nelle `fonti` di `decisioni/trial_ledger.json` (il 30/11: 14 su 14) | Claude |
 | Ogni famiglia di strumenti ha errore di famiglia, quote e benchmark per sottofamiglia | sì | `--check` (`_verifica_strumenti`); test in `motore/core/tests/test_trial_ledger_strumenti.py` (l'11/11: 8 passano, nessuna famiglia ancora nel contatore) | Claude |
+| Un nodo uscito puo' cedere la sua quota solo con una rinuncia scritta (`quota_ceduta`, alfa 0; dal 28/11, ridisegno di `volatilita`) | si' | `--check` (`_verifica_strumenti`), test in `motore/core/tests/test_trial_ledger_strumenti.py` | Claude |
+| Il codice del ridisegno di `volatilita` e' fermo dal congelamento | si': ogni comando di `ridisegno.py` passa `verifica_catena` | i comandi stessi si fermano; test in `magazzino/registro/codice/volatilita/test_ridisegno.py` (il 28/11: 53 passano) | Claude |
+| Ogni famiglia dichiara le sue grandezze | sì | `--check` (campo `grandezze`); test in `motore/core/tests/test_trial_ledger_grandezze.py` (il 21/11: 15 famiglie su 15; passano i 41 test dei quattro file del contatore e i 14 di prop-lab `test_core.py`) | Claude |
 | Ogni ipotesi arrivata dall'hub ha la scheda d'ingresso | sì | la nota di intake in `magazzino/registro/referti/` riporta P1-P6 o il punto in cui si e' fermata (il 25/10: prima prova, insider + geopolitica, fermata a P5 e alla domanda 6) | Claude |
 
 ## Come si rompe
@@ -164,9 +232,9 @@ con file e riga per ogni rilievo.
 - *Contatore che non esiste.* Fino al 19/09 il conteggio dei tentativi andava ricostruito a mano,
   proprio quando si è meno severi con se stessi. Il 14/08 una decisione ("lasciar correre il
   forward ORB") è stata citata per due settimane come se fosse stata eseguita, e non lo era
-  (`motore/core/trial_ledger.py`, righe 11-14).
+  (`motore/core/trial_ledger.py`, righe 11-15).
 - *Soglie superabili senza edge.* Il 14/08 tre soglie assolute sono passate 6 su 6 e 15 su 15;
-  solo il baseline random ha mostrato che erano garantite dalla costruzione (gatekeeper, righe 100-105).
+  solo il baseline random ha mostrato che erano garantite dalla costruzione (gatekeeper, righe 117-122).
 - *Due revisori* (trovato il 02/10, riparato il 13/10). `QUANT_REVIEW_PROTOCOL.md` e `STRATEGY_LIFECYCLE.md` §9
   chiamavano revisore `agents/quant_reviewer.md`, da invocare con `skills/quant-review/`: cartelle alla radice che
   Claude Code **non carica** (carica solo `.claude/`). Chi seguiva il protocollo alla lettera cercava uno strumento

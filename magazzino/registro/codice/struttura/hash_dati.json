@@ -1,0 +1,41 @@
+{
+  "nota": "sha256 e byte degli 8 strumenti nuovi di I3, registrati una volta sola dopo lo scarico (referto del passo 2, requisiti del commit (1), punto 2).",
+  "commit": "1db96c47b5cbe13909824bb2c19a595d5e270525",
+  "versioni": {
+    "python": "3.12.10",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scipy": "1.17.1",
+    "exchange_calendars": "4.13.2"
+  },
+  "percorsi": {
+    "BUND": "motore/data/prezzi/struttura_m5/BUND_M5.csv",
+    "USTBOND": "motore/data/prezzi/struttura_m5/USTBOND_M5.csv",
+    "USDJPY": "motore/data/prezzi/struttura_m5/USDJPY_M5.csv",
+    "GBPUSD": "motore/data/prezzi/struttura_m5/GBPUSD_M5.csv",
+    "AUDUSD": "motore/data/prezzi/struttura_m5/AUDUSD_M5.csv",
+    "COPPER": "motore/data/prezzi/struttura_m5/COPPER_M5.csv",
+    "NATGAS": "motore/data/prezzi/struttura_m5/NATGAS_M5.csv",
+    "BTCUSD": "motore/data/prezzi/struttura_m5/BTCUSD_M5.csv"
+  },
+  "byte": {
+    "BUND": 25600867,
+    "USTBOND": 30386444,
+    "USDJPY": 69229765,
+    "GBPUSD": 69791052,
+    "AUDUSD": 69729817,
+    "COPPER": 53142214,
+    "NATGAS": 50358715,
+    "BTCUSD": 56787899
+  },
+  "sha256": {
+    "BUND": "1e53212d804a7ded083c1fc9a5d55c9e637d3d1109f563c76dad9e1476f6257b",
+    "USTBOND": "d2d42023e2ded44d8376398bf1b028d3bef5d060766fb87297ae0adfc9fcd0b2",
+    "USDJPY": "3932169e18d4a83ca4fa3153298c15ba1cafb975577ead071cc1cebfe82f6782",
+    "GBPUSD": "d4d152a52636fd34cee039c31c4c1f76c4c0fda0bcf0e596fdac15bf537828a8",
+    "AUDUSD": "b31483cca29b5bfffc39d1db2ab9df395e11acc5b1b9d48acce8da14a1be0a8e",
+    "COPPER": "e6a9e2304c4bc0d5d2a46980750c3995bff981f9cfb87c663c3306cdff4a8735",
+    "NATGAS": "250a2004a41f6ca02a4f09a501e6de717a4366080644e274a9d290e74f803441",
+    "BTCUSD": "cb03037f30eea93d10be544a2e470c29535ff429c71568f948eeb5da67816401"
+  }
+}

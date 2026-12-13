@@ -2,9 +2,9 @@
 tipo: preregistrazione
 stato: APPROVATA
 approvata: "2026-11-13, Matteo in sessione, sul testo del commit 7dea1e3"
-aggiornato: 2026-11-20
+aggiornato: 2026-11-29
 decisione: "Matteo: gate degli strumenti e strada A (10-11/11); errore di famiglia 5% = 2,5% GARCH + 1,25% HMM + 1,25% premio di volatilita', holdout di due anni (11/11); orizzonte massimo 5 giorni, strumenti dei test piu' completi (11/11); varianti GARCH approvate, benchmark dell'HMM delegato a Claude secondo S4, premio di volatilita' a 30 giorni come definizione (13/11); dopo la prima G1: combinazione fissa nell'HMM, holdout non aperto se il controllo positivo fallisce, affermazioni per strumento, commit su branch nuovo (13/11). DECISIONS 2026-11-10, 2026-11-11, 2026-11-13"
-metrica_corrente: "passo 5 (20/11): i positivi GARCH e HMM falliscono, entrambi i nodi escono per la scelta dei parametri; con il premio uscito il 13/11 l'holdout resta sigillato. Famiglia in ridisegno su dati futuri, nessuna apertura prevista da questa pre-registrazione (DECISIONS 2026-11-20 (2))"
+metrica_corrente: "passo 5 (20/11): i positivi GARCH e HMM falliscono, entrambi i nodi escono per la scelta dei parametri; con il premio uscito il 13/11 l'holdout resta sigillato. Famiglia in ridisegno su dati futuri, nessuna apertura prevista da questa pre-registrazione (DECISIONS 2026-11-20 (2)). 29/11: il round 1 del ridisegno si chiude prima del forward (i nodi VIX e GARCH escono per potenza, D12) e la famiglia e' FERMA per scelta di Matteo; stato APPROVATA lasciato di proposito, holdout sigillato, quote riservate (DECISIONS 2026-11-29 e 2026-11-29 (2))"
 nota: "Famiglia di STRUMENTI (binario `strumenti`, STRATEGY_LIFECYCLE §8ter): niente trade, niente R, niente DSR. Verdetto sul blocco di holdout 2024-11-11 -> 2026-11-10, aperto una volta. Cinque passate G1 il 13/11: quattro BLOCCA corrette, la quinta PASSA CON RISERVE (riserva chiusa). APPROVATA da Matteo il 13/11: da qui ogni modifica di §1-§6 e' una deviazione (§10); i passi del §7 si registrano in aggiunte datate (§11)."
 ---
 
@@ -730,3 +730,13 @@ La scelta "GJR sugli indici" esce ai soci come opzione esplorativa nel pacchetto
 P1-P2), 10 serie gia' contate fra le 54 GARCH, nessun trial in piu'. Il codice del pacchetto riproduce `modelli.py` sui
 nove strumenti di sviluppo ([`esiti/pacchetto_ewma_v1.json`](../codice/volatilita/esiti/pacchetto_ewma_v1.json),
 script `verifica_pacchetto.py`). Trial: 126, invariati.
+
+### 2026-11-27 — Orario del VIX: il premio del §3 conteneva 15 minuti di look-ahead; nessun effetto sugli esiti
+
+Trovato nel passo 2 del ridisegno ([referto](../referti/proprieta_volatilita_ridisegno_2026-11-27.md), D9, confermato
+dal gatekeeper). Il VIX di chiusura e' fissato alle 16:15 New York (13:15 nelle sedute ridotte); il giorno XNYS del §3
+chiude con la barra delle 15:55, cioe' alle 16:00. Nel premio del §3 la RV su (t, t + 30 giorni] parte dalle 16:00 e
+IV_t alle 16:15: i 15 minuti dopo le 16:00 stanno nella RV e sono gia' nel VIX. **Nessun effetto sugli esiti**: il nodo
+del premio e' uscito il 13/11 prima di ogni test, e l'unico uso della serie e' la forma (asimmetria e curtosi,
+`esiti/descrittivo_premio.json`), su cui 15 minuti in una somma di circa 21 giorni sono trascurabili. Il ridisegno non
+usa piu' il VIX di t per bersagli che partono alle 16:00 di t. 0 trial.

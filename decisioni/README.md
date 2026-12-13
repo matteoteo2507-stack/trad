@@ -16,7 +16,7 @@ farne, e qui sta lo stato di tutto cio' che e' stato deciso.
 
 - **Un file si colloca per tipo, non per stato.** Un verdetto o una riapertura non spostano file: lo stato vive nel
   frontmatter delle pre-registrazioni e nel contatore.
-- **Da fare** (DECISIONS 2026-11-09): il campo `riapre_con` nel contatore, cioe' i dati o la condizione che
-  riaprirebbero una famiglia chiusa, e un indice unico generato invece che scritto a mano.
+- **Fatto il 30/11** (DECISIONS 2026-11-09 e 2026-11-30): il campo `riapre_con` nel contatore, cioe' i dati o la
+  condizione che riaprirebbero una famiglia chiusa, e la vista generata `python -m motore.core.trial_ledger --spazio`.
 - **Il gatekeeper** (`.claude/agents/quant-gatekeeper.md`) legge contatore e pre-registrazioni prima di ogni test e
   prima di ogni verdetto.

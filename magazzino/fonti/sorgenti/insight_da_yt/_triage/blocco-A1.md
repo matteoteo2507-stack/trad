@@ -168,7 +168,7 @@ pre-registrazione possibile: non e' una questione di budget, e' che **non e' mis
 Percorso dichiarato: **27.000 $ → oltre 50 M$** (~1.852x in ~10 anni = **112%/anno composto**);
 trade da 7 M$ e ~10 M$ nel 2025; 1,5 M$ in 15 minuti su GME.
 
-Applicando il BS-test di [[04_quant_metodologia]] §8 ai suoi stessi numeri del gap up short
+Applicando il BS-test di [[04_quant_metodologia/principles|04_quant_metodologia]] §8 ai suoi stessi numeri del gap up short
 (win 75%, reward medio 26%, rischio medio 7%): **E[R] = +2,54R per trade**, ~60 trade/anno
 → **+152R/anno**. Cioe' i numeri dichiarati sono **internamente coerenti** con il risultato
 dichiarato.
@@ -240,7 +240,7 @@ primo killer silenzioso. Noi non abbiamo nulla di equivalente: e' una formalizza
 gradi A e B sono enunciati due volte in modo leggermente incoerente; sopra e' riportata la lettura
 piu' coerente.)*
 
-**2. I 5 perche' come POST-mortem.** Il nostro [[04_quant_metodologia]] §9 ha un **pre-mortem**
+**2. I 5 perche' come POST-mortem.** Il nostro [[04_quant_metodologia/principles|04_quant_metodologia]] §9 ha un **pre-mortem**
 (le direzioni di rischio scritte prima del capitale) ma **niente di sistematico per diagnosticare
 gli errori dopo**. Serve ora: il copier va verso il live e il forward del fade e' in corso, e gli
 errori che arriveranno sono di **esecuzione** (segnali saltati, fill in ritardo, stop spostati) —

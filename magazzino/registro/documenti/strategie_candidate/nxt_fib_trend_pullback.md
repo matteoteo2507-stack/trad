@@ -11,7 +11,7 @@ aggiornato: 2026-09-17
 
 > ⚠️ **Stato attuale:** continuazione **NO-GO** (17/07; E[R] rimisurato −0,118 dall'audit A5 del 18/09). Il sottoprodotto FADE ("positivo, robusto" nella tabella sotto) è **KILL dal 2026-09-17**: era fill fantasma. Stato canonico: [NXT_FADE_FORWARD_PREREGISTRATION](../NXT_FADE_FORWARD_PREREGISTRATION.md).
 
-> **STATO: in valutazione — esperimento ridotto pre-registrato.** Strategia usata da alcuni ex-soci dell'utente, spiegata in un video da uno di loro. Questo file contiene (1) il triage onesto, (2) la **pre-registrazione** dell'esperimento ridotto — regole fissate *prima* di vedere i risultati — e (3) il verdetto a valle. Motore: [`magazzino/registro/codice/nxt/backtest.py`](../../codice/nxt/backtest.py). Metodologia allineata a [[04_quant_metodologia]] e alla ricerca livelli [[project_level_research_v1_null_2026_07_06]].
+> **STATO: in valutazione — esperimento ridotto pre-registrato.** Strategia usata da alcuni ex-soci dell'utente, spiegata in un video da uno di loro. Questo file contiene (1) il triage onesto, (2) la **pre-registrazione** dell'esperimento ridotto — regole fissate *prima* di vedere i risultati — e (3) il verdetto a valle. Motore: [`magazzino/registro/codice/nxt/backtest.py`](../../codice/nxt/backtest.py). Metodologia allineata a [[04_quant_metodologia/principles|04_quant_metodologia]] e alla ricerca livelli [[project_level_research_v1_null_2026_07_06]].
 
 ## 1. Triage: cos'è, tolto il marketing
 
@@ -19,11 +19,11 @@ Sotto Fibonacci + Elliott, la sostanza è **trend-continuation su pullback**: in
 
 **Tre red flag pregiudiziali** (motivano il rigore, non un pre-verdetto):
 
-1. **Le statistiche dichiarate falliscono il BS-test** ([[04_quant_metodologia]] §8). A 1:3 il break-even è 25% di win rate; loro dichiarano 60-70%. Aspettativa implicita: `0.65×3 − 0.35×1 = +1.6R/trade` (a 60% → +1.4R). Un'aspettativa simile composta possiederebbe il mondo. Win-rate alto **e** RR alto non convivono nel retail: il claim è quasi certamente in-sample/cherry-picked (10 trade non sono un campione).
+1. **Le statistiche dichiarate falliscono il BS-test** ([[04_quant_metodologia/principles|04_quant_metodologia]] §8). A 1:3 il break-even è 25% di win rate; loro dichiarano 60-70%. Aspettativa implicita: `0.65×3 − 0.35×1 = +1.6R/trade` (a 60% → +1.4R). Un'aspettativa simile composta possiederebbe il mondo. Win-rate alto **e** RR alto non convivono nel retail: il claim è quasi certamente in-sample/cherry-picked (10 trade non sono un campione).
 2. **"Meccanico" ma di fatto discrezionale** → look-ahead da manuale. "Swing significativo" per quale regola? Il conteggio Elliott "giusto" si trova col senno di poi. I caveat del video ("serve disciplina", "non tutte le sequenze sono valide") sono la scappatoia infalsificabile.
 3. **Il meccanismo l'abbiamo già falsificato**: NXT è una strategia **level-reaction** (entri perché il prezzo "reagisce" a una zona Fib). La ricerca livelli v1+v2+v3 (384 trial pre-registrati) ha concluso NULL — i livelli, incluse le zone tipo-Fib, non battono il random su nessun TF. Vedi [[project_level_research_v1_null_2026_07_06]].
 
-**L'unico kernel potenzialmente reale non è Fib: è il momentum/trend-continuation** (edge strutturalmente ancorato, evidenza ~200y — vedi [[05_portfolio_rischio]]). L'esperimento serve a separare la sostanza (momentum) dalla decorazione (Fib).
+**L'unico kernel potenzialmente reale non è Fib: è il momentum/trend-continuation** (edge strutturalmente ancorato, evidenza ~200y — vedi [[05_portfolio_rischio/principles|05_portfolio_rischio]]). L'esperimento serve a separare la sostanza (momentum) dalla decorazione (Fib).
 
 ## 2. Pre-registrazione dell'esperimento ridotto
 
@@ -52,7 +52,7 @@ Riduco la sequenza 0/A/B/C ambigua al **primitivo Fib-pullback** inequivocabile 
 - **H3 — stazionarietà/OOS**: le stat reggono sul **test set** e non solo su un sotto-periodo? Break per anno.
 
 ### 2.4 Metriche e gate (pre-registrati)
-- **Primaria**: `E[R]/trade` con **BCa 95% CI** ([`bca_bootstrap_ci`](../../../../motore/core/quant_metrics.py)). **Decidi sul lower-bound**, non sul valore centrale (regola d'oro [[04_quant_metodologia]]).
+- **Primaria**: `E[R]/trade` con **BCa 95% CI** ([`bca_bootstrap_ci`](../../../../motore/core/quant_metrics.py)). **Decidi sul lower-bound**, non sul valore centrale (regola d'oro [[04_quant_metodologia/principles|04_quant_metodologia]]).
 - **Win rate** riportato esplicitamente per confrontarlo col claim 60-70%.
 - **Differenza reale-vs-random / reale-vs-naive** con CI cluster-bootstrap (lower-bound > 0 per rivendicare edge del Fib).
 - **Risoluzione intrabar**: bound **pessimistico** (SL prima di TP nella stessa barra) e ottimistico; il verdetto usa il pessimistico.
@@ -104,7 +104,7 @@ Diagnosi del §3: lo stop a 0.786 vive dentro il rumore del ritracciamento. Due 
 
 ## Collegamenti
 - [`magazzino/registro/codice/nxt/backtest.py`](../../codice/nxt/backtest.py) — motore.
-- [[04_quant_metodologia]] — bias, BS-test, gate; [[05_portfolio_rischio]] — momentum come edge ancorato.
+- [[04_quant_metodologia/principles|04_quant_metodologia]] — bias, BS-test, gate; [[05_portfolio_rischio/principles|05_portfolio_rischio]] — momentum come edge ancorato.
 - [[project_level_research_v1_null_2026_07_06]] — precedente NULL sul meccanismo level-reaction.
 - [[project_veltrix_bot_eval_2026_06_12]] — nello stesso giro, claim gonfiati (53% vs 80-90%): "gli ex-soci lo usano" ≠ evidenza di profitto.
 - [`../_INTAKE.md`](../../../../decisioni/_INTAKE.md) — registro intake.

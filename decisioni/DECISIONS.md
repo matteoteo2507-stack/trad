@@ -6,8 +6,1096 @@
 > aggiorna questo file con una nuova voce (non si riscrive la storia).
 >
 > Formato: ogni voce = *data · decisione · razionale · link*. Ordine: dal più recente.
+> Una voce che **applica una conseguenza scritta prima** cita tutti i testi che la riportano; se divergono, lo dice e
+> la scelta passa a Matteo, senza sceglierne uno in silenzio (dal 2026-11-29 (8)).
 > Questo file rispecchia nel repo le decisioni che vivono anche nella memoria di lavoro
 > (`memoria/trad/`, nell'hub), così sono visibili sfogliando il workspace e su GitHub.
+
+---
+
+## 2026-12-09 — I4 Microstruttura, passo 1 chiuso: si apre la **previsione del volume intraday** (strumenti); D4 (volume di tick contro volume vero) dichiarata prima; 0 trial
+
+Passo 1 di I4 ([referto](../magazzino/registro/referti/grandezze_I4_microstruttura_2026-12-07.md)): due passate del
+gatekeeper, tutte e due **BLOCCA** (la prima: strategie dei soci sul flusso firmato non elencate, flusso come filtro
+non smistato; la seconda: precedente dell'ADX citato al contrario), corrette nel referto. Le passate sono dello stesso
+modello: una fonte sola.
+
+**Smistamento** (referto §3 e §8): il volume come previsore della varianza va a `volatilita` (ferma; l'anno dei futures
+sta nel suo blocco sigillato); il Volume Profile e l'LVN sono una riapertura di `livelli`; l'ultima mezz'ora una
+riapertura di `momentum_ultima_mezzora`, fuori scala con 21-23 sessioni nuove (Sharpe annuo MDE ≈ 9,7 contro 1,73
+pubblicato); flusso firmato → rendimento e' una **strategia** (binario strategie, con una fonte o dall'hub); il flusso
+come **filtro** di una regola esistente e' una **riapertura** della famiglia della regola; il book richiede G7.
+
+**Decisioni di Matteo (09/12):**
+1. **D1**: i file vengono da download di NinjaTrader; si usano quelli in casa, licenza ancora da chiarire. I soci
+   dovrebbero aver provato GROSSI, FADE e SPINTA sui massimi 2 anni scaricabili (probabile, non verificato): l'anno in
+   casa e' **dato di scoperta** per flusso → rendimento e per i livelli sui contratti provati (l'oro di sicuro).
+   Classificazione dell'aggressore e grandi ordini: domanda aperta per i soci.
+2. **D2** (grandezza del flusso firmato): aperta; non serve alla famiglia che si apre.
+3. **D3**: si apre I4 sulla **previsione del volume intraday**, binario strumenti, volume senza segno in ingresso e
+   come bersaglio; **parente** di `livelli` per bersaglio, da dichiarare nel contatore al passo 3. Obiezione scritta
+   prima: misura un fatto noto. Prossimo: passo 2 (proprieta', perdita, benchmark, potenza).
+4. **D4**: controllo del volume di tick dei CFD contro il volume dei futures, misura dichiarata nel referto prima del
+   calcolo; legge solo il volume, anche nei file Dukascopy che contengono il blocco sigillato di `volatilita`
+   (dichiarato prima).
+5. Push del ramo: si'.
+
+Contatore non toccato (la voce nasce al passo 3); nessun cambio di architettura, mappa invariata. Debito di protocollo
+nel referto §10, non corretto in questa voce.
+
+---
+
+## 2026-12-05 — Le scelte lasciate aperte dalla voce 2026-11-30 (Matteo): futures CME = **fonte dati nuova** per `livelli` e `momentum_ultima_mezzora`, riga **G10**; la (19) di Antifragile nel gatekeeper; 0 trial
+
+1. **Futures CME a 1 minuto come fonte nuova** (Matteo, "si" alla (i) della voce 2026-11-30, punto 1). L'anno in casa
+   dall'11/11 (`motore/data/prezzi/futures_1m/`, riga I4) **vale come fonte dati nuova** per la condizione di
+   riapertura di `livelli` (solo il low volume node, B5) e di `momentum_ultima_mezzora`. In `riapre_con` di entrambe:
+   la frase "non e' deciso" sostituita, `dati: ["G10"]`, fonte + questa voce. Cosa la decisione **non** cambia,
+   scritto perche' non venga letto come via libera:
+   - nessuna riapertura e' partita: una riapertura e' una pre-registrazione nuova della stessa famiglia (§7a), con
+     MDE calcolato prima, e i divieti `non_riaprono` restano tutti;
+   - la quota esterne 2026-Q4 e' piena (contatore, 05/12: 3 di 2-3, `momentum_ultima_mezzora` compresa): prima del
+     2027-Q1 non si pre-registra;
+   - per `momentum_ultima_mezzora` sono nuovi solo i mesi dopo `finestra_dati_fine` 2026-10-09 (circa uno, al 09-11/11);
+     il resto dell'anno e' gia' visto, cioe' dati di scoperta (§7a). Neanche lo storico della G10 prima del 06/2020 e'
+     nuovo per questa famiglia: e' il campione della fonte (futures fino a 05/2020, `nota_provenienza` del contatore), e
+     futures pre-2020 contro CFD post-2020 confondono strumento e periodo. Per questa famiglia la G10 vale solo per i
+     mesi dopo il 2026-10-09 (gatekeeper del 05/12);
+   - per `momentum_ultima_mezzora` la condizione chiede ancora un motivo dichiarato prima per cui il CFD nasconde
+     l'effetto: i futures da soli non bastano;
+   - la licenza dei futures dei soci e' ancora da chiarire (riga I4).
+2. **Riga G10 del backlog** (Matteo, "si" alla (ii)): futures CME con volume vero e storico lungo, voce d'acquisto coi
+   payout della prop (2026-11-07 e 2026-11-10), con l'MDE prima di comprare; costi e candidati nel catalogo del 27/11, in quarantena.
+3. **Revisioni di Claude non indipendenti** (Matteo, "si": la (19) di Antifragile entra nel metodo). Nel gatekeeper
+   (`.claude/agents/quant-gatekeeper.md`): le sue passate sullo stesso oggetto sono una fonte, non tante; caso
+   osservato, le tre passate del 30/11 su `riapre_con`. Il formato di output ha una sezione nuova, "Fonte di questa
+   revisione": numero della passata e punti da far verificare a una fonte indipendente (Matteo o esterna). E' una
+   regola di dichiarazione, non un gate: non blocca niente. Gli altri tre buchi di Antifragile restano parcheggiati
+   in [`_INTAKE.md`](_INTAKE.md).
+4. **Approvazione degli import** del registro epistemico dell'hub: verificata per effetto, il testo arriva espanso
+   nella sessione del 05/12.
+5. **Wikilink ai moduli** (voce 2026-11-30, punto 3): li verifica Matteo in Obsidian, aperto. Il rimedio degli
+   `aliases` del 27/09 era stato verificato sul testo e non sull'effetto: quarto incidente della voce di registro
+   dell'hub `regola-di-filtro-si-verifica-per-effetto` (Matteo, "si").
+
+Mappa: [01-ciclo-di-vita-e-gate](mappa/01-ciclo-di-vita-e-gate.md) e revisore; voci in `mappa/_modifiche.md`
+(da_rivedere). Nessuno stato, numero o verdetto cambiato; contatore: `riapre_con` di due famiglie e `aggiornato`.
+
+---
+
+## 2026-11-30 — Cassetta d'uscita dell'hub svuotata: **spazio di ricerca nel contatore** (`riapre_con`, `--spazio`) prima di I4, copier via `fonti`, wikilink ai moduli, Antifragile parcheggiato; 0 trial
+
+Sessione su `trad` dopo il rituale del 29/11 (pending dell'hub, sezione `trad`; healthcheck del 29/11). Ogni voce
+verificata sull'oggetto (file, contatore, commit), non sulla pending.
+
+1. **Spazio di ricerca residuo** (Matteo: **prima di I4**, in questa sessione). Il campo `riapre_con` deciso il 09/11
+   (voce 2026-11-09) non esisteva. Ora ogni famiglia CLOSED lo dichiara: `null` = la fonte non scrive una condizione
+   propria, valgono solo LIFECYCLE §7 e §7b (8 famiglie: nxt, opening_range, tsmom, meanrev_vol, seasonality_tom,
+   round_grid, meanrev_kichev, london_breakout); oppure condizioni e divieti (`non_riaprono`) alla lettera delle voci
+   di chiusura, con le righe G del backlog da comprare (7 famiglie). `--check` lo fa rispettare, `python -m
+   motore.core.trial_ledger --spazio` e' la vista unica (per grandezza: chi l'ha misurata, cosa la riapre, cosa non la
+   riapre; dati che riaprono qualcosa). Il campo **registra** condizioni gia' decise e non ne crea (LIFECYCLE §7).
+   Unico dato della sezione G che oggi riapre una famiglia: **G2** (journal del socio, Gump: gratis, in raccolta). I
+   futures CME a 1 minuto di I4 (in casa dall'11/11, un anno, licenza da chiarire) toccano le condizioni di `livelli`
+   (solo il low volume node, B5) e di `momentum_ultima_mezzora`, ma non sono una riga G e per `momentum_ultima_mezzora`
+   si sovrappongono alla finestra gia' vista (dati di scoperta, §7a). **Da decidere da Matteo**: (i) se quell'anno di
+   futures valga come "fonte dati nuova" per quelle due condizioni (oggi non e' deciso, e il campo lo dice); (ii) una
+   riga G per "volume e futures da borsa" con storico lungo, se la vuole come voce d'acquisto. `opening_range` resta
+   `null` (nessuna condizione propria), ma ha un divieto scritto dopo la chiusura: l'ORB condizionato al segno del GEX
+   e' una riapertura, e un esito del GEX non e' evidenza (2026-11-24 (7)). Gatekeeper: **BLOCCA** sulla prima versione (G7, cioe' il
+   book, messa dove la condizione chiede volume vero o futures; divieti omessi per trend_momentum, struttura,
+   forexgump_signals, livelli; questa voce mancante), corretto nello stesso diff; riserve applicate (fonte del campo
+   = 2026-11-09; secondo vincolo di `livelli` da 2026-08-22; vista senza "LIBERA" per la candela, che e' chiusa in
+   partenza in §H; `volatilita` APPROVATA marcata come stato della pre-registrazione; `decisioni/README.md`). Seconda
+   passata: **BLOCCA** su una frase che creava una condizione ("conta come fonte nuova solo con la potenza calcolata
+   prima"), tolta; divieti aggiunti per struttura (blocco per ogni disegno dopo N1, nessuna variante esplorativa),
+   momentum_ultima_mezzora (anno 2022, file europei, GEX) e forexgump_signals (backtest al prezzo postato, descrittive).
+   Terza passata, ristretta al delta: **PASSA**, senza riserve.
+   Le passate sono dello stesso modello e contano come una fonte sola: la corrispondenza alla lettera di `livelli` e
+   `struttura` la controlla anche Matteo. **Debito**: un divieto scritto in una voce successiva alla chiusura va portato
+   a mano in `riapre_con`; nessun codice controlla che il testo sia alla lettera.
+2. **Copier** (Matteo, su proposta di Claude, supera l'ok del 25/11): nessuna riga propria nel contatore.
+   `COPIER_EXECUTION_PREREGISTRATION.md` sta nelle `fonti` di `mentor_signals` dal 09/11: stessa fonte, stesso segnale;
+   una riga propria conterebbe due volte la famiglia. La riga dello stato atteso della mappa 01 accetta la
+   corrispondenza via `fonti` (14 pre-registrazioni su 14 il 30/11).
+3. **Wikilink ai moduli** (Matteo, 29/11 e 30/11): `[[NN_modulo]]` → `[[NN_modulo/principles|NN_modulo]]`, `07` →
+   `reference` (non ha `principles.md`); 98 link in 21 file fra `trad` e hub. Gli `aliases` del 27/09 restano ma non
+   risolvevano. Da verificare da Matteo in Obsidian.
+4. **Antifragile** (Taleb, scheda dell'hub): quattro buchi di metodo **parcheggiati, non gate**, ognuno col caso che lo
+   apre (riga in [`_INTAKE.md`](_INTAKE.md)): fragilita' ωB / tail vega, short gamma nascosto, 1/n con correlazione 1
+   nello stress, revisioni di Claude non indipendenti. La condizione della pending (volatilita' non interrotta) e'
+   caduta il 29/11 con la famiglia ferma. Se Matteo vuole la (19) nel metodo, si scrive in una voce nuova.
+5. **Registro delle previsioni**: il punto sul volume della voce 2026-10-25 (8) (MDE = 2,80 × dispersione / √n, domande
+   sullo stesso evento contano una, centinaia di domande) e la quota dell'hub (1 a trimestre) sono negli Aperti di
+   `projects/geopolitica.md` dell'hub.
+6. **Prop-lab** (mappa 14): le due righe aspettano i dati di Matteo (cosa manca nel repo del socio; regole verificate
+   con firm, data e pagine); restano nella pending dell'hub.
+7. **Dal healthcheck del 29/11**: riga I1 del backlog allineata a 2026-11-29 (2); `VOLATILITA_PREREGISTRATION.md`
+   `aggiornato` 2026-11-29 e `metrica_corrente` aggiornata (stato APPROVATA lasciato, come dice la (2));
+   `TSMOM_PREREGISTRATION.md` senza il rimando al piano sparito; voce arretrata del 14/11 nel registro delle modifiche
+   (un errore rende il controllo GUASTO, riprese sullo stesso commit).
+
+Mappa: [01-ciclo-di-vita-e-gate](mappa/01-ciclo-di-vita-e-gate.md); voci in `mappa/_modifiche.md` (da_rivedere).
+Nessuno stato, numero o verdetto cambiato; contatore: solo `riapre_con` e `aggiornato`.
+
+---
+
+## 2026-11-29 (8) — Metodo: due regole dal debito di protocollo di I3 (Matteo approva); 0 trial
+
+Matteo approva le due proposte del gatekeeper della voce (7):
+1. **Cambi elencati con una condizione verificabile prima del test**: la condizione si verifica prima del commit di
+   congelamento e l'esito si scrive nel testo congelato; se manca, il cambio si toglie dalla lista prima della corsa.
+   Nuovo punto (5) di P6 in [STRATEGY_LIFECYCLE §8ter](../motore/metodo/STRATEGY_LIFECYCLE.md); punto 10 della
+   Checklist 10 del gatekeeper (bloccante a G1), che controlla anche che le conseguenze scritte siano le stesse in
+   tutti i testi.
+2. **Conseguenze scritte in piu' testi**: la voce di DECISIONS che le applica li cita tutti; una divergenza si segnala e
+   decide Matteo. Riga nel formato in testa a questo file; controllo a G2 nella Checklist 10.
+Valgono per tutte le famiglie, compreso un eventuale ridisegno di `volatilita` e una riapertura di `struttura`. Mappa:
+[01-ciclo-di-vita-e-gate](mappa/01-ciclo-di-vita-e-gate.md), voce in `mappa/_modifiche.md` (da_rivedere).
+
+---
+
+## 2026-11-29 (7) — I3 `struttura`: **CLOSED prima del test**, motivo `criterio` (Matteo); 0 trial; holdout mai usato
+
+**Divergenza della voce (6)**: prevale la bozza del passo 3 approvata nella voce (3) ("altrimenti I3 si ferma a 0
+trial"), per tre ragioni: e' piu' recente del §4; e' il testo a cui lo statuto del passo 2 rinviava le conseguenze di
+tutte le uscite del G9; e' stata scritta dopo la verifica delle fonti del 27/11. La riserva 1 della diciassettesima
+passata, nel testo congelato, la ripete. La voce (5) citava solo il §4 ("ritorno al passo 2") ed e' superata da questa.
+
+**Esito**: N1 in RIFIUTA (`esiti/u15/g9_n1.json`, commit `788a866`: mediane di δ fino a −2,07 contro soglia −0,5) e
+giustificazione della Stein su R non trovata nelle fonti (voce (6)): **I3 si ferma a 0 trial** e la famiglia si chiude.
+**Non e' un NON DIMOSTRATO ne' una refutazione**: nessuna perdita dei candidati e' stata calcolata, la proprieta' non e'
+stata misurata. Il G9 ha mostrato che il bersaglio Σ (rendimenti standardizzati con l'EWMA) non separa la dinamica di
+correlazione dall'errore di scala dell'EWMA: senza N1, nell'holdout la contrazione avrebbe battuto l'EWMA per circa 2
+errori standard **senza dinamica**. Il G9 ha fermato un falso positivo prima che costasse un trial.
+
+**Contatore**: `struttura` CLOSED, `motivo_chiusura: criterio`; trial 0, round 0, i 4 trial del round 1 non si scrivono,
+`holdout_aperto` null. Il blocco 2024-11-11 → 2026-11-10 non e' stato usato per perdite e **non si usa per nessun disegno
+scelto dopo N1** (P6 del §8ter punto 3, P3; come la volatilita'). Nessuna variante esplorativa sui dati gia' visti. Per
+"stessa grandezza = stessa famiglia" ogni lavoro futuro sulla previsione della dipendenza fra rendimenti e' una
+riapertura di `struttura`, non una famiglia nuova.
+
+**Riapertura** (§7 e §7a: stessa famiglia, pre-registrazione nuova, un round), solo in uno di due casi, scritti ora:
+(a) una fonte pubblicata, letta sul testo con la pagina, che giustifichi una perdita robusta contro una correlazione
+realizzata o contro una covarianza standardizzata con volatilita' previste sbagliate (anche uno dei cinque paper non
+accessibili); trovata ora **non** riattiva il cambio elencato del §4, che scadeva "prima del G9";
+(b) un bersaglio e una perdita dichiarati prima di dati **forward** successivi alla pre-registrazione, con G9 rifatto per
+intero (compreso un N1 sul bersaglio nuovo) e potenza misurata prima di raccogliere (dispersione sullo sviluppo e
+rapporto effetto/MDE del controllo positivo, che non e' mai partito, con una regola d'uscita del tipo D12 della
+volatilita'); circa 2 anni di forward per circa 450 origini h5. Candidato piu' pulito, lettura in quarantena: la
+correlazione realizzata dichiarando come bersaglio la sua attesa E[R_t] a 30 minuti (la Stein ordina rispetto a quella).
+In nessun caso si conferma sul blocco o sullo sviluppo.
+
+**Debito di protocollo** (proposte del gatekeeper, **da confermare da Matteo**, non ancora in vigore): (1) un cambio
+elencato con una condizione verificabile prima del test va verificato e registrato nel testo congelato; se non e'
+disponibile si toglie dalla lista prima della corsa (qui bastava una deviazione a costo P6 punto 2 il 27/11, quando la
+verifica delle fonti non l'aveva trovata: la divergenza e' passata da sei passate senza segnalazione); (2) quando una
+conseguenza scritta compare in piu' testi, la voce di DECISIONS li cita tutti. Gatekeeper: BLOCCA solo le strade
+confermative su dati gia' visti e la riattivazione del §4 con fonti trovate dopo; la chiusura non ha bloccanti. Dettagli
+nel [referto di I3](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione "Chiusura".
+
+---
+
+## 2026-11-29 (6) — I3: seconda verifica delle fonti, **nessuna giustificazione** della Stein sulla correlazione realizzata; il bersaglio R non entra; 0 trial
+
+Sei paper letti per intero ([referto delle fonti](../magazzino/registro/referti/paper_valutazione_correlazioni_2026-11-29.md),
+PDF fuori da git per copyright, regola nuova in `.gitignore`); cinque non accessibili. Nessuno giustifica una perdita
+robusta contro una correlazione realizzata (Patton-Sheppard nota 9: "is not generally unbiased"; Buccheri-Reno'-Vocalelli
+Remark 3: con un solo proxy distorto il DM "cannot be performed"). La condizione del cambio elencato al §4 non e'
+soddisfatta: il bersaglio R non entra, il positivo non parte, i 4 trial non si scrivono, holdout chiuso e mai usato.
+**Divergenza segnalata**: il §4 (21/11) dice "si torna al passo 2", la bozza del passo 3 approvata il 29/11 dice "I3 si
+ferma a 0 trial"; per P6 del §8ter punto 3 ogni bersaglio o perdita nuovi sarebbero ora esplorativi. Lettura al
+gatekeeper, scelta a Matteo. Dettagli nel
+[referto di I3](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione "Seconda verifica delle fonti".
+
+---
+
+## 2026-11-29 (5) — I3: G9 sul codice congelato, N2 ripetuta PASSA, **N1 RIFIUTA**; positivo non lanciato; decisione a Matteo; 0 trial
+
+Sul congelamento `f24eb67`: la ripetizione di N2 sui candidati passa (mediane di δ fra −0,20 e −0,01); **N1 rifiuta**
+(mediane fino a −2,07 per la contrazione, −1,32 per la combinazione, −1,09 per i blocchi; PCA −0,49 / −0,51): con la
+volatilita' che l'EWMA sbaglia giorno per giorno, il bersaglio Σ premia le previsioni contratte senza dinamica di
+correlazione. Conseguenza scritta prima (§4): passaggio al bersaglio alternativo (correlazione realizzata) solo con la
+giustificazione della Stein su R trovata sul testo, altrimenti ritorno al passo 2; la verifica delle fonti del 27/11 non
+l'ha trovata. Il positivo non parte. I 4 trial non si scrivono. Dettagli e numeri nel
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione "G9 sul codice congelato".
+
+---
+
+## 2026-11-29 (4) — I3: **questo commit e' il congelamento** del passo 3 (sostituisce `58be897`); 0 trial
+
+La diciassettesima passata del gatekeeper ha bloccato `58be897` come congelamento (ancora riscrivibile, `motore/core/
+verifiche.py` non coperto); corretto in `1f44fb1`, diciottesima passata PASSA CON RISERVE. **Questo commit e' il commit
+di congelamento** del codice di I3: i `*.py` di I3 e `motore/core/verifiche.py` sono identici a `1f44fb1`; l'approvazione
+di Matteo della voce 2026-11-29 (3) vale per questo commit. Il commit successivo aggiunge **solo**
+`magazzino/registro/codice/struttura/congelamento.txt` con l'hash di questo commit (genitore = questo commit), poi parte
+`g9.py n2`. Scansione dei diff per il repo pubblico fatta prima di questo commit: dopo non si riscrive piu' la storia.
+
+---
+
+## 2026-11-29 (3) — I3: pre-registrazione del passo 3 **approvata da Matteo**; commit di congelamento; 0 trial
+
+Matteo approva la pre-registrazione del passo 3 cosi' com'e' nel
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md) (sezioni dalla "Bozza del passo 3" alla
+"Sedicesima passata"): universo di 15, quattro candidati (contrazione, PCA, blocchi, combinazione), StepM studentizzato su
+8 colonne, holdout 2024-11-11 / 2026-11-10 aperto **una volta dopo il round 1**, G9 in ordine (ripetizione di N2, N1,
+positivo DCC con soglia 80%) con le conseguenze scritte, verdetto in `verdetto.py`. **Questo commit e' il commit di
+congelamento** del codice di I3 (identico, nei `*.py`, a `ddbed84`): il suo hash si scrive in
+`magazzino/registro/codice/struttura/congelamento.txt` nel commit successivo, dopo la passata del gatekeeper, e solo
+allora parte `g9.py n2`. Da qui ogni cambio di scelta segue P5/P6 e nessun `*.py` di I3 cambia prima del verdetto (la
+guardia lo impedisce). Contatore: `struttura` APPROVATA, 0 trial; i 4 trial e la data d'apertura si scrivono prima del
+verdetto.
+
+---
+
+## 2026-11-29 (2) — `volatilita` **ferma**: nessun nuovo ridisegno per ora; ai soci resta il pacchetto `volatilita_ewma` v1; 0 trial
+
+Decisione di Matteo dopo l'uscita dei due nodi (voce sotto): la famiglia resta **ferma** com'e' (stato APPROVATA della
+pre-registrazione del 13/11 invariato, holdout sigillato senza uso, 128 trial, round 0 del ridisegno, quote VIX 1,25%,
+GARCH 2,5% e GEX 1,25% riservate). Oggi non si possono confrontare gli strumenti: con la dispersione reale due anni di
+forward non vedono 0,05 di QLIKE. Si riapre solo con una voce nuova di Matteo, e ogni scelta che cambi effetto di
+riferimento, lunghezza o disegno e' presa **dopo** la dispersione (P6). Ai soci resta il pacchetto `volatilita_ewma` v1
+(20/11); la regola dei dati futuri per i soci non e' mai partita (pre-registrazione del ridisegno non approvata).
+
+---
+
+## 2026-11-29 — Ridisegno di `volatilita`, round 1: la dispersione fa **uscire i due nodi per potenza** (D12) prima del forward; catena fermata; 2 trial, famiglia 128
+
+Primo comando del codice congelato (`ridisegno.py dispersione`, commit `212836a`; esito
+`magazzino/registro/codice/volatilita/esiti/ridisegno_dispersione.json`, committato in `16f0bba`, misurato il 29/11
+sullo sviluppo SPX500, holdout chiuso). sd HAC massima del differenziale QLIKE contro l'EWMA: **VIX 1,000**
+(1.479 origini), **GARCH 0,880** (1.480 origini). MDE ex ante a una coda alla quota del nodo su 504 origini: **VIX 0,137**,
+**GARCH 0,110**, entrambi sopra l'effetto di riferimento **0,05**. Per la regola **D12** (DECISIONS 2026-11-28 (5),
+scritta prima della dispersione) **escono tutti e due i nodi** prima del forward: due anni non bastano a vedere un
+guadagno di 0,05 (ne servirebbero circa 3.800 origini per il VIX e 2.400 per il GARCH, 15 e 10 anni di borsa). Lettura:
+**non dimostrabile in due anni**, non "refutato"; nessuna perdita, media o segno dei differenziali e' uscita.
+
+Matteo sceglie di **fermare la catena**: dimensione, iniettata, processo, effetto e g9 non si lanciano (non possono
+cambiare l'esito: `nodi_attivi` toglie comunque i due nodi). Il round 1 non ha nodi attivi; la pre-registrazione del
+ridisegno non e' stata approvata, quindi `round_rifinitura` resta 0 e nessun forward parte. Contatore: i **2 trial**
+del VIX restano spesi (V1 e V2 calcolati), famiglia **128**; quote VIX 1,25% e GARCH 2,5% riservate, GEX 1,25% gia'
+riservata. Il futuro della famiglia (un altro ridisegno, un altro effetto di riferimento o un'altra lunghezza sono
+scelte nuove dopo la dispersione, P6) lo decide Matteo in una voce nuova.
+
+---
+
+## 2026-11-28 (9) — Ridisegno di `volatilita`: **commit di congelamento** di `ridisegno.py`; D16 e D17; diff ammesso dopo; 2 trial (VIX) registrati prima del primo calcolo
+
+Il codice del round 1 (VIX e GARCH su SPX500 a h = 1) e' congelato dopo la quarta revisione del gatekeeper (BLOCCA: due
+buchi nella verifica della catena, riparati) e la quinta (**PASSA CON RISERVE**, 0 bloccanti). Dettagli nel
+[referto del passo 2](../magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md), sezione
+"Congelamento". Contatore: `vix.trial_cumulati` 2, famiglia `volatilita` 128 (`--check` senza problemi), prima di ogni
+calcolo sul VIX. Nessun comando di `ridisegno.py` e' stato eseguito su dati reali.
+
+**Decisioni di Matteo** (raccomandazioni di Claude, regole di uscita chieste dal gatekeeper):
+- **D16**: se la potenza attesa del positivo forte (σ_V 0,1, 2520 origini) e' sotto **0,95**, il nodo VIX esce per
+  potenza prima del forward (come D14); sopra, un fallimento del forte resta un guasto da riparare.
+- **D17**: se il processo dei positivi (GJR dello sviluppo, D13) non si stima (non converge, partenze instabili o non
+  stazionario), **escono entrambi i nodi** prima del forward, quote riservate al round 2; nessun ripiego.
+
+**Ordine dei comandi**: dispersione → dimensione → iniettata → processo → effetto → g9 → verdetto. **Ogni esito si
+committa prima del comando successivo** (un esito si legge solo se committato e identico a HEAD).
+
+**Diff ammesso dopo il congelamento** (fuori da questo elenco ogni cambio ai file importati dal calcolo e' una
+deviazione P5 e un congelamento nuovo; anche un ri-congelamento e' una deviazione P5):
+- (a) commit successivo: solo la riga `COMMIT_CONGELAMENTO = "<hash>"`; l'hash si scrive anche qui sotto. Un hash nel
+  codice diverso da quello scritto qui = congelamento nuovo, P5;
+- (b) `FORWARD_INIZIO` scritto **una volta**, da None, nel commit d'approvazione della pre-registrazione, con data >=
+  quel giorno; data d'approvazione e FORWARD_INIZIO si scrivono in DECISIONS lo stesso giorno (la data del commit si puo'
+  falsificare: la guardia vale per chi agisce onestamente);
+- (c) esiti `esiti/ridisegno_*.json` aggiunti una volta e committati prima del comando dopo;
+- (d) i file **nuovi** del loader delle istantanee R5 (`istantanee.py`, `test_istantanee.py`, `istantanee.json`), da
+  rivedere col gatekeeper prima dell'approvazione; `giorni.py` non cambia;
+- (e) il contatore (`decisioni/trial_ledger.json`, `motore/core/trial_ledger.py`), con vix >= 2 e famiglia >= 128.
+
+**Dichiarati**: i CSV M5 della famiglia e `motore/data/cache/free/VIX_D1.csv` restano **invariati fino al verdetto**
+(le guardie ne controllano lo sha256 a ogni comando; `scarica_serie_libere.py` non si rilancia su `VIX_D1.csv`; i dati
+del forward arrivano come istantanee nuove). Al confine (MDE vicino a 0,05) l'esito dell'iniettata e' quasi casuale, come
+quello del positivo GARCH. Debito: la verifica della catena dei commit vive solo in `ridisegno.py`.
+
+**Commit di congelamento**: `39924ef7be7e418bd7e06140948e0ccd4b71fad7` (`39924ef`); la riga `COMMIT_CONGELAMENTO` e' scritta nel commit successivo, unica riga cambiata in `ridisegno.py`.
+
+---
+
+## 2026-11-28 (8) — I3: passi sui 15 eseguiti (struttura, generatore c1, N2 PASSA, potenza); MDE 0,55 / 0,50 su 450 origini; 0 trial
+
+Edizione `esiti/u15/` dopo la quindicesima passata del gatekeeper: il controllo di struttura riproduce la base e fissa
+l'universo di 15 (origini nel blocco h1 479, h5 450); verifica del generatore c1 PASSA; N2 unica sui 15 PASSA (mediane
+di δ −0,09 e −0,10, soglia −0,5); potenza: MDE alla prima soglia prudente 0,55 (h1) e 0,50 (h5) su 450 origini
+allineate. Numeri e commit nel [referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione
+"Edizione u15". Prossimo: codice del passo 3 e gatekeeper, poi G9; nessuna perdita dei candidati prima.
+
+---
+
+## 2026-11-28 (7) — Ridisegno di `volatilita`: radice mancante = **uscita per potenza** (D14) e positivo forte su una **serie lunga** (D15); congelamento rinviato; 0 trial
+
+Dopo la terza revisione del codice (commit `f3aa6f3`, BLOCCA: quattro bloccanti, tre errori di Claude nel codice; dettagli
+e lista del commit di congelamento nel [referto del passo 2](../magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md),
+sezione "Terza revisione del codice"). Nota: la "(5)" del ridisegno (D12, D13) e la "(5)" di I3 hanno lo stesso numero
+perche' scritte da due sessioni parallele; si distinguono dal titolo. Matteo sceglie le raccomandazioni di Claude:
+- **D14 = si'**: se la taratura di σ_V non trova la radice, cioe' nemmeno un oracolo quasi perfetto mostra un guadagno di
+  0,05 di QLIKE in 504 origini sul processo stimato (D13), il nodo VIX **esce per potenza** prima del forward, con la
+  stessa conseguenza di D12; non e' un guasto e non ferma la catena.
+- **D15 = si'**: il positivo forte gira su una serie di valutazione **piu' lunga** (5 × 504 = 2520 origini, proposta
+  del gatekeeper), dove la potenza dell'oracolo e' circa 1: solo li' un suo fallimento indica un guasto della pipeline.
+  Il positivo tarato a 0,05 resta su 504 origini e misura la potenza, non il funzionamento.
+
+Il congelamento e' rinviato a una sessione nuova: riparare i bloccanti 1-3 (catena legata a `COMMIT_CONGELAMENTO`,
+metadati fuori dal controllo delle chiavi, iniettata con un negativo a effetto 0), applicare D14, D15 e le 11 riserve,
+test che percorrano ogni comando fino alla scrittura, poi una nuova revisione del gatekeeper. Nessun comando di
+`ridisegno.py` su dati reali prima del congelamento.
+
+---
+
+## 2026-11-28 (6) — I3: holdout aperto una volta dopo il round 1; regimi solo su dati forward; quattordicesima passata applicata; 0 trial
+
+Scelta di Matteo (bloccante Bb1 della quattordicesima passata, fra i due disegni coerenti con H4 proposti dal
+gatekeeper): l'holdout 2024-11-11 / 2026-11-10 si apre **una volta, dopo il round 1**, coi 4 candidati (StepM a 8
+colonne). I regimi dei round 2-3 si testano solo su dati forward successivi all'apertura, con una quota fissata prima
+(P3); nessuna perdita dei candidati sullo sviluppo prima dell'apertura. Applicate anche le altre correzioni della
+passata: correzione (2) del generatore saltata senza BUND (catena u15 (1) → (1,3) → (1,3,4)), MDE sulle origini h5 del
+blocco, riproducibilita' del controllo di struttura contro la base, probabilita' predittiva nei regimi, contrazione
+contro costante, descrittivi per anno con HAC, caso "positivo sopra l'80% con effetto/MDE sotto 1". Dettagli nel
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione "Quattordicesima passata".
+
+---
+
+## 2026-11-28 (5) — Ridisegno di `volatilita`: processo dei positivi **tarato sull'SPX500** (D13) e uscita per **MDE reale > 0,05** (D12); 0 trial
+
+Dopo la revisione del codice (BLOCCA, correzioni applicate nel commit `56bdf41`, [referto del passo 2](../magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md)).
+Su dati solo simulati, col processo GJR (0,02; 0,03; 0,10; 0,90) dei controlli del 13/11 un oracolo che conosce la
+varianza vera batteva l'EWMA di appena 0,039 di QLIKE: il positivo tarato a 0,05 non era costruibile e il positivo
+forte avrebbe scambiato un processo poco prevedibile per un guasto, la trappola del 20/11. Matteo sceglie le
+raccomandazioni di Claude:
+- **D13 = (a)**: i positivi simulati (VIX e GARCH) usano un **GJR stimato una volta su tutto lo sviluppo SPX500**
+  (`ridisegno.py processo`, rendimenti gia' usati dalle 54 serie GARCH, 0 trial, nessun VIX), al posto dei parametri
+  del 13/11. Il negativo GARCH resta l'IGARCH. Prova su parametri simulati tipici di un indice: il positivo forte
+  rifiuta in 6 repliche su 6.
+- **D12 = si'**: un nodo esce prima del forward anche se il suo **MDE ex ante reale** (dalla dispersione, a una coda
+  alla quota del nodo su 504 origini) supera l'effetto di riferimento **0,05**: due anni non bastano a vedere l'effetto
+  che conta. Regola di uscita, scritta prima della dispersione (`nodi_attivi`).
+
+Prossimo: revisione del gatekeeper sul codice, poi il commit di congelamento con i 2 trial del VIX registrati prima del
+primo calcolo, poi i comandi nell'ordine fissato.
+
+---
+
+## 2026-11-28 (5) — I3: BUND fuori (regola del 10% estesa al blocco), StepM studentizzato; lettura di P6 punto 2; 0 trial
+
+Proposte del gatekeeper (tredicesima passata, B1 e B3), confermate da Matteo il 28/11. Con l'esclusione per unione il
+BUND toglieva 230 sedute su 496 al blocco (origini h1 195, h5 106; senza BUND 479 e 450:
+`magazzino/registro/codice/struttura/esiti/origini_blocco.json`). La regola del 10% vale ora nello sviluppo **o** nel
+blocco, sui soli conteggi: esce il BUND, universo di 15 senza obbligazioni. Deviazione P5 a 0 trial ("l'avrei fatta con
+qualunque esito": si', copertura). **Lettura di metodo di Matteo**: una deviazione causata da un conteggio, dopo una
+dispersione senza segno che non dice nulla sullo strumento toccato, ricade in P6 punto 2, non nel 3. Test: StepM
+studentizzato su 8 colonne modello × orizzonte (G4), 5.000 ripetizioni, blocco 21; positivo col DCC, soglia 80%;
+contatore con una sottofamiglia e 4 trial al congelamento. Si rifanno sui 15 struttura (unione e origini), generatore,
+N2 e potenza, con semi nuovi. Dettagli nel
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione "Decisioni B1 e B3".
+
+---
+
+## 2026-11-28 (4) — I3, passo 3: candidati, holdout di due anni, DCC R in avanti, universo unico; 0 trial
+
+Scelte prese insieme (Claude propone, Matteo sceglie), dopo la sola dispersione HAC come prevede lo statuto del
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md) (sezione "Passo 3"): round 1 con
+contrazione verso la costante, PCA a k fattori e correlazione a blocchi per classe, piu' la combinazione semplice; regimi
+ai round 2-3 (P4); holdout = l'intero blocco 2024-11-11 / 2026-11-10; previsione del DCC a piu' passi con
+l'approssimazione R in avanti di Engle-Sheppard; universo unico modello × orizzonte. Dettagli (pesi, regola per k,
+quote) proposti e da confermare nella bozza.
+
+---
+
+## 2026-11-28 (3) — I3: struttura, generatore, N2 e potenza eseguiti; universo 16, N2 PASSA; 0 trial
+
+Passi (3)-(4) del §10 sui dati, in ordine e ognuno committato prima del successivo (dettagli e numeri nel
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione "Dai dati alla potenza"; file in
+`magazzino/registro/codice/struttura/esiti/`). Inizio comune 2019-01-22; **USTBOND fuori** per la regola del 10%;
+universo di 16. Generatore: c0 GUASTO su una cella, **c1 PASSA**. **N2 unica (c1) PASSA**. Potenza: deviazioni HAC e
+MDE riportati senza media ne' segno. Da leggere al verdetto: il BUND nel blocco esclude il 46% delle sedute (regola del
+10% sul solo sviluppo, invariata). Bug di avvio di `potenza.py` (path) corretto dopo l'esito, nessun numero cambiato.
+Stop prima del passo 3.
+
+---
+
+## 2026-11-28 (2) — Ridisegno di `volatilita`: **VIX del giorno prima** (D9) e **GEX fuori** dal round 1; restano due nodi su SPX500 a h = 1; 0 trial
+
+Dopo la consultazione del gatekeeper su ORATS ([referto del passo 2](../magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md)),
+Matteo sceglie le due opzioni piu' sicure:
+- **D9 = (a)**: il nodo VIX usa il **VIX Cboe di chiusura del giorno prima** (s = t−1) per v_{t+1}. Il VIX delle 16:15
+  di t e' un look-ahead sul giorno XNYS che chiude alle 16:00. κ_t sulle coppie (VIX_{u−1}, v_{u+1}). Un mancato rifiuto
+  si legge come "VIX del giorno prima: non dimostrato, MDE = ...". ORATS non si compra per il VIX (regola d'acquisto del
+  backlog §G: esiste la versione gratuita dello stesso dato).
+- **GEX fuori dal round 1**: **supera la decisione 6 del 27/11** (GEX condizionato al permesso di SqueezeMetrics, su
+  invito, 720 $/mese) e rende superflua D11. La quota dell'**1,25%** resta **riservata** al round 2, non passa al VIX
+  (decisione 3). Il GEX torna candidato solo con una fonte del forward assicurata per iscritto (per esempio un GEX
+  calcolato da noi dalle catene ORATS, con licenza confermata, acquisto coi payout e le due voci che il gatekeeper chiede
+  di scrivere: ingresso e fonte). Restano la classificazione del 24/11 (sottofamiglia, parentela con H1 e ORB) e il
+  divieto di usarlo come evidenza per riaprirle. Nessuna lettera a SqueezeMetrics.
+
+**Il round 1 del ridisegno**: SPX500, h = 1, benchmark EWMA 0,94; nodi **VIX** (1,25%, V1 grezzo e V2 ricalibrato) e
+**GARCH** (2,5%, GARCH, GJR, EGARCH). Riservate: GEX 1,25%; HMM e premio hanno rinunciato (27/11). Trial attesi: VIX 2
+alla dispersione, GARCH 0. Prossimo: codice, test sintetici e guardie, gatekeeper sul codice, commit di congelamento.
+
+---
+
+## 2026-11-28 — Ridisegno di `volatilita`, passo 2: D8 (GARCH solo SPX500) e D10 (VIX grezzo senza c_t); D9 e GEX al gatekeeper con ORATS; 0 trial
+
+Seconda bozza del passo 2 ([referto](../magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md)),
+scelte prese insieme sulle raccomandazioni di Claude:
+- **D8 = (a)**: il nodo GARCH (2,5%) usa **solo SPX500**, h = 1: GARCH(1,1), GJR, EGARCH, 3 serie gia' fra le 54 (0
+  trial). Informata dallo sviluppo (S6, P1), dichiarata.
+- **D10 = (a)**: V1 resta **senza c_t** (decisione 4 del 27/11); svantaggio di costruzione dichiarato, c riportato con la
+  direzione dell'effetto.
+
+**D9 (orario del VIX) e D11 (dispersione del GEX) restano aperte.** Il catalogo delle risorse del 27/11 (sessione
+parallela, `magazzino/registro/referti/catalogo_risorse_2026-11-27.md`) riporta **ORATS**: istantanea delle opzioni USA 14
+minuti prima della chiusura, dal 2007, 599 $ una tantum, licenza non verificata; e SqueezeMetrics a 720 $/mese, forse
+su invito. Matteo chiede una valutazione del gatekeeper su ORATS per D9 e per la fonte del GEX prima di decidere.
+
+---
+
+## 2026-11-27 (5) — I3: fonti verificate sul testo; nessuna smentisce le scelte della potenza; 0 trial
+
+Passo (2) del §10, prima del download ([`esiti/verifica_fonti.md`](../magazzino/registro/codice/struttura/esiti/verifica_fonti.md)),
+sui testi di Laurent-Rombouts-Violante (CIRANO 2009s-45), Patton-Sheppard (OMI 02/07) ed Engle-Sheppard (NBER 8554).
+Stein e Frobenius conservano l'ordinamento con un proxy **condizionatamente** non distorto (verificato): per I3
+l'ordinamento vale rispetto all'attesa dello stimatore, col limite del §4 gia' misurato da N1. La maggiore potenza della
+QLIKE e' mostrata solo nel caso univariato: **non dimostrata** nel multivariato, quindi Stein resta per la consistenza,
+non per la potenza. Le fonti non trattano previsioni di correlazione: costruzione nostra, dichiarata. Per il DCC il §6
+usa la prima approssimazione di Engle-Sheppard, che consigliano la seconda: scelta da fare insieme al passo 3. Nessun
+cambio prima del download; stop qui fino al via di Matteo.
+
+---
+
+## 2026-11-27 (4) — I3: confermati l'orario di pausa e il taglio dei 9 file all'11/11; 0 trial
+
+Prese insieme (raccomandate da Claude), prima di ogni dato, sui due punti aperti della voce 2026-11-27:
+1. **orario di pausa** = barra M5 della seduta assente in **piu' della meta'** delle sedute presenti dello strumento
+   in quell'anno (`dati.orari_di_pausa`); il controllo di struttura riporta le assenze di tutte le 78 barre, cosi' si
+   vede quanto pesa la soglia. Cambiarla dopo il controllo di struttura e' una deviazione P5;
+2. i **9 M5 della volatilita'** (ultima barra dell'11/11) restano quelli registrati e si **tagliano alla lettura** a
+   2026-11-11 00:00 UTC; la regola "ultima data ≤ 2026-11-10" vale per gli 8 nuovi.
+Prossimo: verifica delle fonti sul testo (ordine del §10), poi stop prima del download.
+
+---
+
+## 2026-11-27 (3) — I3: undicesima passata sul codice **BLOCCA**, bloccanti e riserve applicati; 74 test; 0 trial
+
+Passata del gatekeeper sul codice del commit (1) (`f62267a`): **BLOCCA**, 2 bloccanti e 12 riserve. B1: le correzioni
+del generatore e il file di N2 si potevano scegliere dopo aver visto δ; B2: la correzione (1) del generatore non
+riproduceva i mancanti per orario. Applicati tutti, con i test chiesti
+([referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), "Undicesima passata"): catena delle
+correzioni solo dopo un GUASTO, un solo N2, catena dei mancanti non omogenea, intervalli interrotti condizionati,
+conteggi sull'universo, selezione per strumento e anno, ordine del §7, semi di N2 per configurazione, guardia contro i
+CSV in N2, scaricatore con guardie e tre tentativi, ordine del §10 (fonti prima del download). Restano da confermare
+con Matteo i due punti della voce sotto (orario di pausa, 9 file all'11/11). Prossimo: passata del gatekeeper sulle
+correzioni; poi verifica delle fonti e, con la conferma di Matteo, il download.
+
+**Dodicesima passata (commit `d4f978a`): PASSA CON RISERVE**, 0 bloccanti; le sei riserve sono applicate (limite della
+correzione (1) dichiarato, prudente; guardie sulla storia degli esiti e sul codice invariato fra verifica, N2 e
+potenza; fonti prima del download; anno vuoto che ferma lo scarico; etichetta di questa voce; R12 senza effetto). 77
+test. *Etichetta corretta il 27/11: era "(2)", gia' usata dalla voce della volatilita'.*
+
+---
+
+## 2026-11-27 (2) — Ridisegno di `volatilita`, passo 2: le sette decisioni (periodo sigillato come sola stima, quote, VIX in due forme, h = 1, GEX condizionato, due anni); 0 trial
+
+Consultazione di metodo del gatekeeper ([referto del passo 2](../magazzino/registro/referti/proprieta_volatilita_ridisegno_2026-11-27.md));
+Matteo conferma tutte le raccomandazioni di Claude. Le prime tre e la 6-7 sono **decisioni di Matteo** (protezione,
+budget, metodo); 4 e 5 sono **prese insieme** (P6 del §8ter: la 4 non e' gratis, e' informata dal descrittivo del premio).
+
+1. **Il blocco sigillato 2024-11-11 → 2026-11-10 si legge solo come ingresso di stima** delle finestre mobili del
+   forward (EWMA, c_t, ricalibrazione del VIX): nessuna perdita, nessun fattore o statistica stampati, guardia nel
+   codice. Non e' un'apertura dell'holdout della pre-registrazione del 13/11, che resta senza uso come verdetto.
+   Regola di protezione nuova, primo caso; precedente: I3 legge il blocco dichiarandolo.
+2. **La potenza si stima sul differenziale vero VIX contro EWMA** sui dati di sviluppo, **contando i trial** delle
+   varianti calcolate (C1; 2 serie con un orizzonte), dopo il commit di congelamento e con una guardia su media e
+   segno. Prima, il controllo di dimensione (bootstrap del differenziale riportato a media zero, lunghezza del forward,
+   criterio <= 2 × quota).
+3. **Quote: VIX 1,25% (dal nodo del premio), GEX 1,25% (dal nodo HMM), GARCH 2,5%.** HMM e premio **rinunciano** al
+   loro test forward. Famiglia al 5%. Se il GEX esce, la sua quota resta riservata e non passa al VIX.
+4. **VIX grezzo e ricalibrato insieme nello SPA studentizzato**; ricalibrazione a un parametro (ΣRV/ΣIV) su 1.000
+   giorni, come c_t; dichiarata come informata da asimmetria e curtosi del premio (13/11). a + b·IV escluso.
+5. **Un solo orizzonte, h = 1** giorno di borsa.
+6. **GEX condizionato**: disegno congelato nella pre-registrazione, attivazione con un'aggiunta datata prima di
+   raccogliere i dati, **scadenza 2027-01-31** per un permesso scritto del fornitore (lo chiede Matteo), senza il quale
+   esce.
+7. **Forward di due anni** dall'approvazione della pre-registrazione, MDE ex ante ed ex post, nessuna estensione.
+
+Anche: il descrittivo del premio (asimmetria e curtosi) si ricalcola con uno script versionato prima del 13/12 (stessi
+numeri gia' visti, 0 trial). Prossimo: referto del passo 2 con le scelte tecniche, commit di congelamento.
+
+---
+
+## 2026-11-27 — I3: codice del commit (1) sui dati scritto, **non eseguito**; due punti di misura nuovi da confermare; 0 trial
+
+Codice della parte sui dati di I3 coi requisiti del commit (1) del
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md) (sezione "Codice del commit (1) sui
+dati"): guardie, scaricatore con date fisse, loader, controllo di struttura a soli conteggi, parametri del generatore
+dai conteggi, verifica del generatore, N2 e potenza; 60 test sintetici verdi. Nessun download, nessun file di prezzi
+letto. Trovato da un test e corretto: senza origini la potenza dava una deviazione non definita invece di fermarsi.
+
+**Da confermare insieme** (gratis, prima di ogni dato): (1) **orario di pausa** = barra assente in piu' della meta' delle
+sedute presenti dell'anno (il §3 non definiva una pausa; proposta di Claude); (2) i 9 M5 della volatilita' arrivano
+all'11/11 e si tagliano alla lettura, mentre la regola "ultima data ≤ 2026-11-10" vale per gli 8 nuovi.
+
+Prossimo: passata del gatekeeper sul codice; poi, con la conferma di Matteo, il download degli 8 strumenti.
+
+---
+
+## 2026-11-24 (8) — I3: positivo a h = 5 **scatta** (h = 5 resta); decima passata **PASSA CON RISERVE**, riserve applicate; 0 trial
+
+**Prova del positivo a h = 5** (un solo tentativo, regola scritta prima; commit `b2c29c8`, 14.500 sedute, 500
+repliche, seme 20261130): **scatta**, mediana di δ per la costante −3,79 a h = 5, nessuna replica senza campione,
+guardia 0 su 500: **h = 5 resta in I3**, soggetto alla decadenza sullo sviluppo vero
+([referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), "Prova del controllo positivo a h = 5").
+
+**Decima passata del gatekeeper (commit `d97f47b`): PASSA CON RISERVE**, 0 bloccanti; B1, B2 e R1-R10 della nona
+chiusi; la scelta sulle chiusure anticipate (fuori dall'indice) e' coerente con la misura. Otto riserve di testo,
+applicate: regole delle correzioni (3) e (4) del generatore, probabilita' condizionate per non contare due volte le
+sedute mancanti, chiavi del requisito 5 per le correzioni (1) e (2), §3 allineato al §10, versioni dell'esito del
+24/11, "5 sedute" piene nel pacchetto, cella unita degli anni corti. **Scelta presa insieme sulla riserva 1**: in un
+orizzonte che resta, una replica senza campione conta come δ sotto −τ (lato prudente). 31 test.
+
+**Prossimo**: il codice del commit (1) sui dati, coi requisiti del referto, poi la passata del gatekeeper sul codice;
+nessun download prima della conferma di Matteo.
+
+---
+
+## 2026-11-24 (7) — Ridisegno di `volatilita`, passo 1: VIX e GEX **sottofamiglie di `volatilita`**, solo SPX500; la lettura del bersaglio prevale sulla teoria per il GEX; 0 trial
+
+Passo 1 del §8ter per il ridisegno ([referto](../magazzino/registro/referti/grandezze_volatilita_ridisegno_2026-11-24.md)).
+Prima passata del gatekeeper: **BLOCCA**, un bloccante e nove riserve applicate nel referto. Decisioni prese insieme
+(raccomandate da Claude), gratis per P6 (1): nessun dato gia' visto le riguarda, salvo D2 (sotto).
+
+- **D0 — il GEX in `volatilita`, non riapertura di H1** (bloccante B1). Per il GEX due regole del §3 divergevano:
+  "stessa grandezza" (bersaglio = varianza) lo porta in `volatilita`; "stessa teoria" (DECISIONS 2026-10-25 (8)) ne
+  farebbe un trial di `momentum_ultima_mezzora` (H1, CLOSED il 12/10), che poggia sulle stesse coperture di gamma.
+  **Prevale il bersaglio**: la teoria e' la stessa ma la proprieta' prevista e' diversa (H1 il segno del rendimento a
+  fine giornata, il GEX la varianza del giorno dopo), e un esito sull'una non dice niente sull'altra. La parentela
+  `parente` verso `momentum_ultima_mezzora` (e verso `opening_range`, per l'ipotesi di Siento in F1) si dichiara a mano
+  nella pre-registrazione e nel campo `parentela`: `--check` non lo impone. Precisazione della regola, solo per questo
+  caso: **stessa teoria, proprieta' prevista diversa = parentela, non stessa famiglia**; un caso nuovo si decide qui.
+  Puntatore nel LIFECYCLE §3 (riga della teoria), "primo caso", come per l'ADX. **Nell'altra direzione** (riserva R2
+  della seconda passata): un esito del GEX dentro `volatilita` **non** e' evidenza esterna (§7) per riaprire
+  `momentum_ultima_mezzora` o `opening_range`; H1 o l'ORB condizionati al segno del GEX sono un **filtro su una famiglia
+  CLOSED**, cioe' una riapertura di quella famiglia sul binario `strategie`, non un trial di `volatilita`.
+- **D1 — VIX e GEX sono sottofamiglie** del ridisegno di `volatilita` (S6: proposte dopo gli esiti delle altre, si
+  contano e si testano su dati futuri). **Il GEX e' ammesso ma non ancora testabile**: supera il "solo scaricamento
+  manuale" della voce (3) di oggi solo per il periodo forward, dove servono istantanee periodiche datate (sha256, data
+  di scarico, confronto sui giorni in comune) compatibili coi termini, o un permesso scritto del fornitore. Si decide al
+  passo 2, **prima** di assegnare al GEX una quota; senza, il GEX esce dal ridisegno.
+- **D2 — solo SPX500** per entrambi (il GEX esiste solo per l'S&P 500; per il VIX la potenza coppia per coppia,
+  lezione del 20/11). Proposta dopo aver visto le perdite di sviluppo della famiglia: si dichiara nella
+  pre-registrazione.
+
+Prossimo: seconda passata del gatekeeper sul referto, poi il passo 2 (proprieta' e potenza: VIX grezzo o ricalibrato,
+orizzonti, quote dai nodi riservati, istantanee e licenza del GEX, ordine della stima di potenza).
+
+---
+
+## 2026-11-24 (6) — I3: nona passata applicata nel referto; codice sintetico aggiornato (30 test); prova del positivo a h = 5 pronta; 0 trial
+
+Applicate nel [referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), prima del commit di
+congelamento (gratis per P6 del §8ter, punto 1), le scelte della voce (5) e le riserve della nona passata:
+- **B1**: verifica del generatore per celle strumento × anno **e per anno sull'esclusione per unione**, p bilaterale
+  binomiale sotto 0,05 / numero di celle, anni sotto 60 sedute uniti al vicino;
+- **B2**: positivo a h = 5 con un solo tentativo (14.500 sedute, seme 20261130); se non scatta, h = 5 esce da I3;
+- **R5**: correzioni del generatore (3) seduta mancante per tutti e (4) quota giornaliera di nulli dall'istogramma,
+  solo dai conteggi;
+- riserve: limite del positivo (R1), origine con 1 + h sedute (R3), **chiusure anticipate tolte dall'indice delle
+  sedute** (R4: proposta di Claude, rivedibile gratis finche' non c'e' il commit), rollover e pause su entrambe le
+  griglie (R6), decadenza sui dati veri (R7), regola dei semi (R8), 4 test nuovi (R9), pulizia e versioni negli esiti
+  (R10).
+Prossimo: commit, prova del positivo a h = 5, decima passata del gatekeeper; solo dopo la parte del commit (1) sui dati.
+
+---
+
+## 2026-11-24 (5) — I3: scelte prese insieme sulla nona passata (verifica corretta per le celle, prova del positivo a h = 5, difetti comuni nella verifica); 0 trial
+
+Prese insieme, gratis per P6 del §8ter (prima del commit di congelamento), sui bloccanti e su R5 della nona passata
+(voce sotto):
+1. **B1**: nella verifica del generatore una cella strumento × anno fallisce se il p bilaterale binomiale del conteggio
+   vero, sotto Bin(n_anno; q̂) con q̂ dai 200 anni simulati, scende sotto **0,05 / numero di celle**; le celle con meno di
+   circa 60 sedute (anni parziali) si **uniscono all'anno vicino**.
+2. **B2**: una **prova del controllo positivo a h = 5** con lo stesso difetto (5% su 17, L = 3), su una serie piu' lunga
+   fissata prima della corsa (per esempio 10 × 1.450 sedute), **un solo tentativo**, seme nuovo; se non scatta, **h = 5
+   esce da I3**.
+3. **R5**: nella verifica la **quota di esclusione per unione per anno**; due correzioni ammesse in piu': **seduta
+   mancante per tutti** e **quota giornaliera di nulli** dall'istogramma dei conteggi per strumento e anno (solo
+   conteggi, nuova chiave ammessa nel requisito 5).
+Da applicare al referto (§9 e requisiti) con le riserve R1, R3-R10, prima del codice del commit (1) e della prova a h = 5.
+
+---
+
+## 2026-11-24 (4) — I3: nona passata del gatekeeper **BLOCCA** la parte sui dati (tolleranza per cella, nessun positivo a h = 5); 0 trial
+
+Nona passata su testo e codice sintetico (commit `f916dcc`, 26 test verdi): testo e codice reggono, ma il commit (1) sui
+dati non si scrive prima di chiudere due bloccanti: **B1** la tolleranza della verifica del generatore, valutata su circa
+102 celle strumento × anno senza correzione, fa uscire una cella per caso nel 27-35% delle corse (errore della proposta
+del gatekeeper all'ottava passata); **B2** nella configurazione congelata il controllo positivo non e' mai stato visto
+scattare a h = 5 (campione insufficiente in 500 repliche su 500). Dieci riserve, fra cui: il positivo e' stato scelto
+fra righe di cui si sapeva che scattavano (R1); la frase della voce 2026-11-24 sulle prove sintetiche che "passavano"
+con la misura a 30 minuti e' **falsa** per la configurazione congelata, dove la validita' sta sui 15 minuti: la
+giustificazione della misura e' **non riverificata** (R2, questa voce la corregge); origine valida con 1 + h sedute non
+dichiarata (R3); chiusure anticipate (R4); difetti comuni fra strumenti nella verifica (R5). Dettaglio e proposte nel
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione "Nona passata". Le scelte per B1,
+B2 e R5 si prendono insieme (gratis per P6 del §8ter: prima del commit di congelamento).
+
+---
+
+## 2026-11-24 (3) — Opzioni come **lente** sui mercati che tradiamo: entrano in I1 come previsori di volatilita'; i livelli delle opzioni no; 0 trial
+
+**Origine.** Idea di Matteo dopo un'intervista (Words of Rizdom, ex market maker di opzioni; trascrizione nell'hub,
+`knowledge/raw/yt/words-of-rizdom/`, scheda in `knowledge/sources/yt/`): usare il materiale sulle opzioni, finora
+evitato perche' non le tradiamo, per **leggere** i mercati che tradiamo. Prese insieme (raccomandate da Claude),
+rivedibili gratis finche' i dati del ridisegno della volatilita' non sono visti.
+
+**La tesi, corretta.** Non "gli istituzionali muovono il mercato con le opzioni": i **dealer** coprono per obbligo
+le opzioni che vendono, e il loro posizionamento in gamma **amplifica o smorza** un movimento, senza dargli una
+direzione (lo dice la fonte stessa, 0:18:42). Stato: `quarantena`. La fonte vale **una** conferma, allineata con chi
+vende i livelli, senza numeri, con errori tecnici (0:13:47, "la gamma e' il decadimento").
+
+**Decisioni.**
+1. **Due lenti entrano in [backlog §I1](BACKLOG_RICERCA.md) come concorrenti dell'EWMA nel ridisegno**: la
+   volatilita' implicita (VIX, gia' in casa D1 1990 → 2026) e il **segno della gamma dei dealer** (proprieta': con
+   gamma positiva la varianza realizzata del giorno dopo e' piu' bassa). Sono predittori nuovi: si dichiarano nella
+   pre-registrazione del ridisegno, **prima** dei dati, e passano dal gatekeeper; l'holdout sigillato dal 2024-11-11
+   resta escluso (§7.7/§8).
+2. **I livelli delle opzioni (call wall, put wall, volatility trigger) come segnali di trade: no, oggi.** Storico a
+   pagamento; e' di nuovo "il prezzo reagisce a un livello" ([I5](BACKLOG_RICERCA.md), 384 trial, nessuna reazione
+   oltre il caso); il meccanismo delle coperture vicino alla chiusura e' gia' CLOSED in H1 (2026-10-12 (2)).
+   Meccanismo diverso dai livelli di prezzo, quindi formalmente una famiglia nuova: riapre solo con dati di
+   posizionamento e scheda scritta.
+3. **Fonte del segno della gamma, verificata il 24/11:** SqueezeMetrics pubblica un CSV giornaliero `date,price,dix,gex`
+   dal 2011-05-02 (letto fino al 2014-01-10; ultima data non confermata), raggiungibile senza login. I termini d'uso
+   **vietano il prelievo sistematico** e non danno licenza: un solo scaricamento manuale, fuori da git (repo
+   pubblico), e nessuna ridistribuzione nei pacchetti ai soci senza permesso scritto.
+
+**Il punto debole, da dire nella pre-registrazione.** La GEX non osserva il posizionamento dei dealer: lo
+**ipotizza**. Il white paper SqueezeMetrics (dicembre 2017) assume dealer **lunghi di call e corti di put**,
+giustificandolo "in modo circolare" con gli effetti della GEX stessa; la fonte dell'intervista assume dealer **corti**
+sulle call ai "call wall" (0:17:39). Due convenzioni opposte sullo stesso libro: misurano la nostra ignoranza
+([[feedback_convenzioni_implicite]]). Il test misura la **previsione** della serie pubblicata, non il meccanismo.
+
+---
+
+## 2026-11-24 (2) — I3: un **orizzonte senza campione decade** (non e' un guasto); 0 trial
+
+Seconda volta delle prove prima del commit (commit `bffefae`, due griglie, semi 20261128 e 20261129): verifica del
+processo **passata** (0 rifiuti su 500); controllo positivo: la regola su δ **scatta a 1 seduta** (mediana −2,44), ma a
+5 sedute il campione e' insufficiente in **500 repliche su 500**: con prezzi fermi diffusi l'esclusione per unione non
+lascia quasi nessuna finestra di cinque sedute intere. Per la regola scritta, GUASTO.
+
+**Decisione presa insieme** (raccomandata da Claude; gratis, P6 del §8ter punto 1; presa dopo aver visto il GUASTO del
+controllo positivo, sintetico, e dichiarata come tale): un orizzonte con campione insufficiente in piu' della meta'
+delle repliche **decade ed esce da I3**; N2 decide sugli orizzonti rimasti; se decadono tutti, GUASTO. Sui dati veri un
+orizzonte con meno di 50 origini comuni nello sviluppo esce dopo i conteggi, prima della potenza. Alternative scartate:
+ridefinire di nuovo il controllo positivo (sarebbe adattarlo al suo esito) e un bersaglio a 5 sedute sulle sole valide
+(definizione meno pulita, altra prova).
+
+---
+
+## 2026-11-24 — I3: **due griglie**, validita' e difetti sui 15 minuti, misura sui 30; semi nuovi per le prove; 0 trial
+
+Le due prove prima del commit di congelamento del 23/11 (commit `083db54`, 500 repliche, dati sintetici): **verifica
+del processo passata** (0 rifiuti su 500 nel gemello sincrono); **controllo positivo GUASTO**, campione svuotato in 500
+repliche su 500. Con tutto a 30 minuti (13 rendimenti) un solo prezzo mancante supera la soglia del 90% e 4 nulli quella
+del 25%, e l'esclusione per unione su 17 strumenti fa cadere quasi ogni seduta. Il difetto del controllo positivo
+l'aveva tarato Claude su prove con fermi generati sui quarti d'ora: errore di Claude
+([referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), "Prove prima del commit").
+
+**Decisione presa insieme** (raccomandata da Claude; gratis, P6 del §8ter punto 1): **validita' dello strumento-giorno,
+conteggi e generatore dei difetti restano sulla griglia a 15 minuti** (90% e 25% sui 26 rendimenti, regole del 21/11);
+**solo la misura** (RV, D, s, Σ) usa un prezzo su due, **30 minuti con Bartlett a 2 ritardi**. E' il disegno delle prove
+sintetiche in cui la misura a 30 minuti passava. Controllo positivo: 5% fisso su tutti i 17, catena di 3 quarti d'ora.
+**Semi nuovi** per le due prove (20261128 e 20261129): quelli del 23/11 sono gia' stati usati. Gli esiti del 23/11
+restano nel loro file.
+
+---
+
+## 2026-11-23 (4) — I3: misura a **30 minuti con Bartlett a 2 ritardi**, scelta prima di ogni dato dopo le prove sintetiche dei rimedi; ottava passata applicata; 0 trial
+
+**Ottava passata del gatekeeper (commit `dba01af`): BLOCCA**, 1 bloccante (la verifica del generatore usciva nella
+stessa corsa di δ, con tolleranza senza rumore di campionamento e correzioni senza limite) e 6 riserve. Fra queste, la
+R4: su numeri inventati i prezzi fermi favoriscono la costante anche a quota fissa, quindi con la misura a 15 minuti N2
+avrebbe probabilmente rifiutato.
+
+**Prove sintetiche dei rimedi** (codice nuovo in `magazzino/registro/codice/struttura/`, 60 repliche per riga, numeri
+inventati; tabella nel [referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), sezione "Prove
+sintetiche"). A 15 minuti nessun numero di ritardi porta δ sopra −0,5 gia' col 5% di prezzi fermi su 7 strumenti, e con
+quote piu' alte le esclusioni svuotano il campione. **30 minuti con Bartlett a 2 ritardi** passa col 5% su 7 (δ −0,36 /
+−0,46) e con la rampa al 10%, con la guardia pulita; rifiuta col 5% su tutti i 17. A 30 minuti con 3-4 ritardi la
+guardia si rompe. Errore di Claude trovato nella prova: la soglia della guardia era fissa a 35 anche con 60 repliche;
+corretta (dipende dalle repliche).
+
+**Decisione presa insieme** (raccomandata da Claude; gratis, P6 del §8ter punto 1): la misura di base diventa
+**rendimenti a 30 minuti** (13 per seduta) con **Bartlett a 2 ritardi**. Costo dichiarato: bersaglio piu' rumoroso, MDE
+piu' grande, Σ giornaliera singolare con 17 strumenti (il differenziale di Stein non ne ha bisogno). Rimedio rimasto
+dopo i conteggi: uscita dello strumento con piu' prezzi fermi, fino a tre; finiti i rimedi I3 si ferma al passo 2 e si
+torna a Matteo. Controllo positivo ridefinito: 5% fisso su tutti i 17.
+
+**Ottava passata applicata**: verifica del generatore in uno script a se' prima delle repliche, tolleranza col rumore
+di campionamento, due correzioni ammesse in ordine; δ in unita' di errore standard (non di MDE); MDE con δ > 0;
+intersezione delle origini; rimedi completi. Correzioni del generatore trovate dai test: la catena dei prezzi fermi
+parte dalla distribuzione stazionaria (prima la quota di nulli usciva 8,8% invece del 10%) e usa la durata che
+riproduce quella contata, troncata a inizio e fine seduta.
+
+---
+
+## 2026-11-23 (3) — I3: settima passata **BLOCCA**; N2 decide sullo **spostamento appaiato** (τ = 0,5), con controllo positivo; 0 trial
+
+Settima passata del gatekeeper sul referto (commit `f8654d0`): **BLOCCA**, 1 bloccante, 8 riserve. **B1**: con il
+processo scelto in (2) l'EWMA e' quasi il previsore ottimo, quindi un difetto di misura doveva ribaltare tutto il
+distacco perche' una replica rifiutasse: N2 passava per costruzione, anche con difetti che sposterebbero un confronto
+vero di quasi due volte il fattore MDE (prova del gatekeeper su numeri inventati). Il gatekeeper lo attribuisce anche
+alla propria sesta passata.
+
+**Decisioni prese insieme** (raccomandate da Claude, sulla proposta del gatekeeper; rivedibili col costo di P6 del
+§8ter, oggi gratis: punto 1):
+1. N2 decide su δ, lo spostamento del differenziale "costante meno EWMA" dovuto ai difetti, misurato contro il gemello
+   sincrono in unita' di un anno di holdout (n_h = 247 sedute dal calendario). **Rifiuta per misura se la mediana di δ
+   e' sotto −0,5** in un orizzonte (τ = 0,5 fra 0,25, 0,5 e 1). Uno spostamento a favore dell'EWMA si riporta e non
+   ferma. Prima del commit, un **controllo positivo** sintetico deve far scattare la regola.
+2. La **persistenza** si calcola e si riporta, ma **non decide**.
+Il gemello sincrono resta come guardia sul processo (GUASTO oltre 35 repliche su 500 per orizzonte). Riserve R1-R8
+applicate nel [referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md) (§9 e sezione della
+settima passata): numero corretto della soglia di prima, descrizione dello 0,112, catena dei prezzi fermi, mancanti
+sulle sole sedute presenti, universo fisso nelle repliche, semi e flussi, lettura appaiata nella ripetizione,
+verifica del generatore e rimedi ammessi elencati prima. Debito nuovo per Matteo: riga della Checklist 10 "un negativo
+deve poter rifiutare, con il suo controllo positivo".
+
+---
+
+## 2026-11-23 (2) — I3: riserve R1-R6 della sesta passata **applicate**; processo di N2 sulla correlazione con **gemello sincrono**; 0 trial
+
+⚠️ *Corretto da DECISIONS 2026-11-23 (3):* la soglia con Bonferroni (36 repliche) e' superata dalla regola su δ; il "~17%" era sbagliato (la soglia di prima dava ~11,6% sui quattro confronti). Testo originale:
+
+Testo del [referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md), prima del commit di
+congelamento e di ogni dato (P6 del §8ter, punto 1: gratis).
+
+**R1, presa insieme** (opzione A fra tre, raccomandata da Claude). Il processo di prima (ricorsione EWMA sulla matrice
+intera) muoveva la diagonale e degenerava: su numeri inventati costante e persistenza battevano l'EWMA in 180 e 150
+repliche su 200 **senza difetti di misura**, quindi il negativo non valeva. Ora: correlazione vera
+Q_t = 0,01·R̄ + 0,06·S_{t−1} + 0,93·Q_{t−1}, con S la correlazione dei 26 rendimenti veri del giorno prima; diagonale
+esattamente 1 e autovalore minimo ≥ 0,143 volte quello di R̄, per costruzione; R̄ a blocchi dalle correlazioni D1 di A1
+(azioni 0,791, energia 0,443, cambi 0,050, il resto 0,112). Ogni replica gira anche **senza difetti** (gemello
+sincrono, stessi rendimenti veri): un rifiuto col solo gemello difettoso si legge come distorsione della misura, uno del
+gemello sincrono come processo non valido (GUASTO). Il gemello sincrono deve stare sotto la soglia in una prova
+sintetica prima del commit. Le altre due opzioni: EWMA sulla correlazione rinormalizzata (nessuna garanzia di non
+degenerare, scivola via dai blocchi); stesso processo con regola appaiata (troppo sensibile per l'uso).
+**R2** generatore dei buchi in tre componenti dai conteggi dello sviluppo (sedute mancanti, prezzi mancanti per ora,
+prezzi fermi con durata). **R3** un solo elenco delle scelte rinviate. **R4** "sui dati reali" nello statuto. **R5**
+Bonferroni sui quattro confronti: rifiuta oltre **36 repliche su 500**; la soglia di prima lasciava un falso allarme
+fino al ~17% sui quattro. **R6** requisiti del commit (1) completati (N2, byte, `git=False` solo nei test, data limite
+anche per il controllo di selezione, test nuovi). Correzione di citazione: il +0,791 di A1 viene da cinque indici, non
+da venti. Debiti per Matteo invariati (primitiva comune in `motore/core`; riga della Checklist 10 sui negativi che
+degenerano).
+
+---
+
+## 2026-11-23 — Strategie dei soci in `esercizio/motore_profitto/`; un solo ingresso per il materiale; 0 trial
+
+**Decisioni di Matteo (23/11).**
+1. Le strategie che i soci hanno testato e tengono accese sulle prop entrano in `esercizio/`, nella cartella
+   [`motore_profitto/`](../esercizio/motore_profitto/README.md). Il pacchetto contiene l'EA MT5 `PortafoglioIntraday` e
+   i bot NinjaTrader sui futures. La regola 3 di [`esercizio/README.md`](../esercizio/README.md) ora ammette il
+   verdetto dei soci, scritto come tale: `trad` non l'ha verificato, coerente con la divisione dei ruoli del 09/11.
+2. Sul suo conto prop CFD (2-Step 15k, MT5) Matteo usa solo l'EA MT5, con il preset BIL riscalato a 15k
+   (`BIL_FN15K`). I bot NinjaTrader leggono il volume dei futures e il cuscinetto ha il drawdown del conto futures
+   scritto nel codice. EA acceso il 23/11, settimana di prova a PC acceso, poi VPS. La scelta di accendere e' di
+   Matteo, sull'EV dei payout.
+3. `entrata/`, cartella d'arrivo creata per necessita' e fuori da git, e' **cancellata**. Il materiale entra solo da
+   [`Da distillare/`](Da%20distillare/README.md). Il suo protocollo non copriva questo caso. Ora ha tre aggiunte: una
+   riga per i pacchetti operativi dei soci; il codice si confronta con un diff e i binari non si tengono; si può usare
+   un file prima di smistarlo.
+
+---
+
+## 2026-11-22 — I3 passo 2 **chiuso** (sesta passata: PASSA CON RISERVE); sessione registrata; 0 trial
+
+Sesta passata del gatekeeper sul passo 2 (commit `7259c62`): **PASSA CON RISERVE**. N2 gira dopo i soli conteggi; il
+passo 2 e' chiuso fino al commit (1) del §10. Il commit (1) non sara' approvato senza le riserve R1-R6, elencate nel
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md) (sezione della sesta passata): la piu'
+grossa e' R1, il processo simulato di N2 che con la ricorsione EWMA come processo vero degenera; serve una scelta
+presa insieme prima di scrivere il codice. Sessione chiusa qui (limite di contesto e di spesa), ripresa in una sessione
+nuova dalle riserve.
+
+---
+
+## 2026-11-21 (9) — I3: il controllo **N2 gira prima della potenza**, fissato per intero ora; requisiti del codice; 0 trial
+
+**Quinta passata del gatekeeper sul passo 2 (commit `980a839`): BLOCCA**, 1 bloccante: N2 (la misura e' distorta dalle
+quotazioni non sincrone?) era configurato al passo 3, quindi girava dopo la dispersione HAC, e il "ritorno gratuito al
+passo 2" dopo un suo rifiuto era in realta' un cambio dopo un'uscita (punto 3 di P6 del §8ter). Il gatekeeper lo
+attribuisce in parte alla sua riserva precedente.
+
+**Decisione presa insieme**: **N2 gira dopo il controllo di struttura e prima della potenza**, fissato ora per intero
+([referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md) §9): volatilita' costanti (l'EWMA e'
+esatta), attesa della matrice misurata con la ricorsione EWMA 0,94, prezzi fermi e mancanti per strumento e per anno dai
+conteggi dello sviluppo; EWMA contro costante e persistenza; Diebold-Mariano a una coda al 5% con HLN e HAC; 500
+repliche; rifiuto se la quota supera il limite alto dell'intervallo binomiale al 95% (circa 6,9%). Se rifiuta si torna
+al passo 2 a 0 trial; dopo il passo 3 N2 si ripete sui candidati, con conseguenze scritte prima. Riserve applicate: un
+solo elenco delle scelte rinviate; conseguenze del G9 prima di qualunque configurazione; guardia "nessun canale" (media,
+segno e perdite non escono da nessuna parte, nemmeno in cache); fine dei dati al 2026-11-10 nello scarico e nel loader.
+I **requisiti del commit (1)** elencati dal gatekeeper (guardie, versioni, sha256, uscite ammesse, test sintetici) sono
+nel referto.
+
+---
+
+## 2026-11-21 (8) — P6 del §8ter **precisato**: prime scelte dopo un'uscita e guardie fra le protezioni; I3 passo 2: zeri, ordine del G9; 0 trial
+
+**Quarta passata del gatekeeper sul passo 2 (commit `2885c53`): BLOCCA**, 1 bloccante, in parte dovuto al testo di P6 che
+il gatekeeper stesso aveva proposto: P6 non regolava le scelte fatte **per la prima volta** dopo un'uscita (le scelte del
+passo 3 dopo la dispersione HAC), e la guardia "non stampare media e segno" non era fra le protezioni. Via aperta:
+togliere la guardia come deviazione a 0 trial, leggere il segno, scegliere i candidati con verdetto confermativo.
+
+**Correzione** (chiude il buco, non aggiunge liberta'; tocca il testo di P6 confermato da Matteo in (7), che puo'
+rivederla): P6 punto 3 vale anche per le scelte fatte per la prima volta dopo un'uscita, salvo quelle rinviate in modo
+esplicito dal referto del passo 2 (per I3: il passo 3 dopo la sola dispersione HAC, e solo se nient'altro su perdite o
+differenziali e' stato visto); le **guardie che nascondono un risultato** sono regole di protezione. Nel
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md) le protezioni di I3 sono elencate (guardie
+del §10, diagonale non riportata, impegni del §8, la costante che non diventa lo strumento consegnato). Riserve: zeri
+contati sui soli rendimenti osservati; **N2 del G9 si calcola e si legge per primo e da solo** (tarato su soli
+conteggi); conseguenze delle altre uscite del G9, DCC sul bersaglio alternativo e mancanti per anno in N2 al passo 3,
+prima che N1 e il positivo girino. P6 si cita come "P6 del §8ter" (la sigla P6 e' anche un campo della scheda dall'hub).
+Debito (decide Matteo): la Checklist 10 a G2 cita P5 ma non P6.
+
+---
+
+## 2026-11-21 (7) — **P6 "costo di un cambio"** nel LIFECYCLE; statuto ristretto a misura e disegno; I3 passo 2: matrice, G9, riscaldamento, pause; 0 trial
+
+**Terza passata del gatekeeper sul passo 2 (commit `c84fa77`): BLOCCA**, 1 bloccante: lo statuto della voce (6), come
+scritto da Claude, rendeva rivedibili gratis anche regole di protezione (per esempio "ridisegno della volatilita' solo su
+dati futuri", bloccante del 20/11, perche' l'holdout non e' mai stato letto) e verdetti gia' dati (l'uscita dei nodi
+GARCH e HMM); non diceva che una variante nata dopo le perdite e' esplorativa (P1) ne' che dopo l'holdout non si sceglie
+(H5). Errore di Claude.
+
+**Decisioni** (prese insieme, sotto lo statuto corretto):
+1. **P6 nel LIFECYCLE §8ter** (Matteo conferma il testo del gatekeeper): scelte di misura e di disegno rivedibili; gratis
+   prima del commit di congelamento se nessun dato gia' visto le riguarda; deviazione P5 dopo il commit o dopo soli
+   conteggi; dopo perdite o differenziali solo i cambi previsti prima, gli altri sono varianti contate ed esplorative;
+   nessuna scelta dopo l'holdout. **Regole di protezione e verdetti non sono scelte**: cambiano solo col §7 o con una
+   decisione di metodo di Matteo che dichiari cosa ha visto. Lo statuto della voce (6) e' ristretto di conseguenza.
+2. **Rendimento mancante = zero** nei prodotti della matrice giornaliera: la matrice di Bartlett resta semidefinita
+   positiva per costruzione; l'attenuazione della diagonale la assorbe il fattore di scala.
+3. **Parametri GJR del controllo negativo stimati sullo sviluppo**, solo dopo il commit di candidati e quote, e non
+   riportati (come il DCC del positivo).
+4. **Pausa di quotazione dentro la seduta USA**: si toglie ogni giorno il rendimento che la attraversa (conta come
+   mancante); lo strumento resta se rispetta le soglie.
+Le altre riserve (due configurazioni del negativo, bersaglio alternativo definito ora, riscaldamento con finestre una
+dentro l'altra, inizializzazioni, campione del positivo) sono scritte nel
+[referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md). Mappa (01) e `_modifiche.md` aggiornati.
+
+---
+
+## 2026-11-21 (6) — Statuto: le decisioni della sessione sono **prese insieme e rivedibili**, col costo del cambio dichiarato; I3 passo 2 dopo la seconda passata; 0 trial
+
+⚠️ *Corretto da DECISIONS 2026-11-21 (7):* lo statuto sotto vale **solo per le scelte di misura e di disegno**, con i costi della regola **P6** (LIFECYCLE §8ter); regole di protezione e verdetti ne sono esclusi. Testo originale:
+
+**Statuto (Matteo, 21/11).** Le decisioni tecniche di questa sessione (20-21/11, voci 2026-11-20 e 2026-11-21 (1)-(6))
+sono **prese insieme da Matteo e Claude**, con un margine d'errore dichiarato: Matteo non ha ancora una comprensione
+profonda di questi strumenti. Sono **falsificabili e rivedibili**, non fissate per sempre. Il protocollo resta e dice
+quanto costa cambiarle: **gratis** prima di leggere i dati che la scelta tocca (voce nuova qui); **deviazione**
+dichiarata (P5) dopo aver letto i dati ma prima di vedere perdite o esiti; **variante contata** (C3) dopo averli visti.
+Un commit "prima di ogni dato" segna da dove un cambio smette di essere gratis, non rende la scelta immutabile.
+
+**I3 passo 2, seconda passata del gatekeeper (commit `0721a6a`): BLOCCA**, 1 bloccante (fattore di scala e correzione di
+Bartlett stimavano due diagonali diverse: corretto mettendo nel fattore la diagonale del bersaglio, come c_t), 9 riserve
+applicate nel [referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md). Decisioni prese insieme:
+1. il fattore di scala porta la diagonale a 1 **in media**, non giorno per giorno: il limite **si misura nel G9** con
+   volatilita' marginali che l'EWMA sbaglia; se il controllo negativo rifiuta oltre la sua quota, prima di ogni trial il
+   bersaglio passa alla correlazione realizzata;
+2. finestre fisse (fattore di scala, costante, DCC) di **500 sedute**: la storia comune parte intorno al 2019, e con 1.000
+   lo sviluppo sarebbe di circa 470 sedute;
+3. rollover dei CFD su futures senza calendario del fornitore: si assume il cambio **alla riapertura serale**, fuori dalla
+   seduta USA, come verificato per il WTI;
+4. le regole di misura proposte da Claude (Bartlett su tutta la matrice, 90% dei rendimenti per giorno, chiusure
+   anticipate escluse, 25% di rendimenti nulli, strumento fuori oltre il 10% di sedute mancanti, DAX, convenzione dei
+   prezzi) adottate insieme, sotto lo statuto sopra.
+
+---
+
+## 2026-11-21 (5) — I3 passo 2: misura intraday, perdita di **Stein**, benchmark **EWMA 0,94**, fattore di scala; gli 8 strumenti nuovi **si spendono per I3**; 0 trial
+
+Passo 2 di I3 ([referto](../magazzino/registro/referti/proprieta_I3_struttura_2026-11-21.md)). Classe: nessuna (misura
+di rischio). Prima bozza (commit `5ad5b98`) bloccata dal gatekeeper: **4 bloccanti** (scala del bersaglio: con la
+diagonale ≠ 1 la Stein premia correlazioni sbagliate; dati letti per la potenza prima di congelare le scelte; controllo
+G9 mancante; dichiarazione falsa "I3 non calcola statistiche di volatilita'") e 8 riserve, applicati nel referto.
+
+**Decisioni di Matteo** (fra opzioni proposte da Claude, tutte le raccomandate):
+1. **Bersaglio**: matrice di correlazione dei rendimenti a 15 minuti nella **seduta USA** (9:30-16:00 New York), orizzonte
+   **1 e 5 giorni**, sugli M5 Dukascopy.
+2. **Perdita di Stein** (QLIKE multivariata), Frobenius solo come lettura; fonti in quarantena, da verificare sul testo
+   prima della corsa della potenza.
+3. **Benchmark del verdetto: EWMA 0,94** delle matrici realizzate; riferimenti costante (1.000 sedute) e persistenza;
+   DCC(1,1) come benchmark forte.
+4. **Blocco 2024-11-11 → 2026-11-10 degli M5 letto da I3, dichiarandolo**: una fonte comprata in futuro che lo copra non
+   conta piu' come mai toccata (impegno che va oltre la nota N3 del 2026-11-20 (2), preso da Matteo).
+5. **Fattore di scala** per strumento come c_t della volatilita' (1.000 sedute, solo passato), dentro l'ingresso fisso.
+6. **Ingresso fisso**: EWMA 0,94 della varianza realizzata **nella stessa seduta** del bersaglio; marginale **gaussiana**.
+7. **Gli 8 strumenti gratuiti** (BUND, USTBOND, USDJPY, GBPUSD, AUDUSD, COPPER, NATGAS, BTCUSD) **si spendono per I3**:
+   perdono in modo irreversibile lo stato di "mai visti" per la calibrazione dell'EWMA del ridisegno della volatilita'.
+   Universo: 17 strumenti in 8 classi (16 se il DAX non passa il controllo di struttura). Nella domanda Claude aveva
+   scritto per errore "13 classi in piu'": il conto giusto, corretto subito dopo, e' da 5 a 8 classi.
+8. **Potenza: solo la dispersione** (deviazione HAC del differenziale EWMA − costante, senza media ne' segno), dopo il
+   commit di tutte le scelte e la verifica delle fonti; 0 trial.
+9. **Controllo G9**: negativo con la ricorsione EWMA esatta, positivo **DCC con parametri stimati sullo sviluppo**; il
+   rapporto effetto/MDE si scrive prima di contare qualunque trial.
+
+Debito emerso (dal gatekeeper): il §8ter non dice che tutto cio' che usa l'MDE si congela prima di calcolarlo, non ha
+una regola sulla scala di un bersaglio standardizzato (c_t vive solo nella pre-registrazione della volatilita'), non
+definisce l'unita' di conto per una previsione di matrice, e non prevede che la perdita stessa contenga diagnostiche
+della famiglia d'origine dell'ingresso fisso.
+
+---
+
+## 2026-11-21 (4) — `trend_momentum`: i round **restano 2 di 3**; parte il passo 2 di I3; 0 trial
+
+Matteo chiude il punto aperto della voce 2026-11-21 (decisione 3): anche con `tsmom` famiglia distinta, i round di `trend_momentum` restano **2 di 3**, come nel contatore da agosto (la pre-registrazione del playground contava TSMOM come round 1; la scelta prudente resta). Annotati contatore e pre-registrazione. Il passo 2 di I3 parte (proprieta', bersaglio, perdita, benchmark, potenza).
+
+---
+
+## 2026-11-21 (3) — Contatore: **parentela obbligatoria**, `segnale_esterno` come etichetta, grandezze = **domanda primaria**; grandezze composte "contano e procedono"; 0 trial
+
+La revisione del gatekeeper sulle correzioni della voce sotto (commit `9161e86`) **BLOCCA**: 2 bloccanti, 11 riserve.
+Corretti: **B1** `livelli` dichiarava solo `livelli`, ma la v2 ha testato POC/VAH/VAL e VWAP (addendum v2 della
+pre-registrazione): ora anche `volume`, prima di I4; **B2** "G4-G9 valgono senza cambiamenti" era falso per un
+bersaglio diverso dalla varianza: §8ter dice ora come si leggono G6 (MDE sulla perdita decisa al passo 2), G7 (solo se
+lo strumento promette le code) e G9 (processo simulato noto per quel bersaglio), e la Checklist 10 punti 6-7 lo segue.
+Riserve di forma corrette: nome `dipendenza_rendimenti` con le esclusioni nel modulo 10 §2; regola dei dati futuri per
+`trad` con decorrenza e conseguenze, come per i soci; esito "riapertura" al passo 1; Checklist 10 punto 9; citazione di
+`tsmom` (audit A5); conteggi dei test; duplicati nelle grandezze.
+
+**Decisioni di Matteo sulle quattro riserve che chiedevano una regola.**
+1. **Parentela obbligatoria** (R1): una famiglia non CLOSED che condivide una grandezza con un'altra dichiara nel
+   contatore `parentela` (`riapertura`, §7a, o `parente`) con la fonte; senza, `--check` fallisce. Le famiglie CLOSED
+   storiche sono esenti. ⚠️ *Corretto dalla seconda passata (sotto):* ~~`riapertura` fra i tipi; "il §7a ora e' fatto
+   rispettare dal codice"~~ ➡️ verso un'altra voce esiste solo `parente`; una riapertura si fa sulla stessa voce.
+2. **`segnale_esterno` e' un'etichetta** (R3), non una grandezza: segnali copiati da terzi (mentore, Forex Gump); non
+   conta fra le grandezze condivise ed e' vietata ai binari `strumenti` e `hub`.
+3. **`grandezze` = domanda primaria** (R4): le grandezze lette dalle regole primarie e dal bersaglio; filtri e ingressi
+   fissi nelle note. Aggiunte: `volatilita` a `trend_momentum` (il gradiente di volatilita' era la domanda primaria
+   della Q2) e `livelli` a `opening_range` (retest del livello rotto). Di conseguenza `volatilita` dichiara la parentela
+   con `trend_momentum` (tipo `parente`: la pre-registrazione della volatilita' §1 l'aveva gia' giudicata un altro
+   bersaglio).
+4. **Grandezze composte** (R6): un confronto che cambia entrambe le parti (per esempio correlazione e volatilita')
+   **conta in tutte e due le famiglie e procede** nella famiglia che lo pre-registra, anche se l'altra e' CLOSED o in
+   ridisegno (scelta di Matteo, contro la raccomandazione di Claude di farlo passare solo per le vie dell'altra
+   famiglia). Restano i vincoli sui dati dell'altra famiglia: il suo holdout, i dati futuri di un ridisegno, il §7a sulla
+   storia gia' vista. **Tensione aperta, da rivedere al rituale**: un confronto composto aggiunge trial a una famiglia
+   CLOSED senza passare dal §7 (evidenza esterna, quota, round).
+
+Test del contatore: 33 nei quattro file, passano; `--check`: nessun problema. `decisioni/mappa/` (01) e `_modifiche.md`
+aggiornati, `da_rivedere`.
+
+**Seconda passata del gatekeeper (commit `ba9bc96`): BLOCCA**, 1 bloccante, 7 riserve; B1, B2 e le riserve R2-R5,
+R7-R11 della prima passata risultano chiusi. Il bloccante: il codice accettava una famiglia **nuova** dichiarata
+`riapertura` di una famiglia chiusa (un test lo dava per giusto), cioe' la porta laterale vietata dal §7a: trial non
+sommati, nessuna quota, binario cambiato. Errore di Claude. Corretto applicando il §7a, senza regole nuove:
+- `parentela` verso un'altra voce ammette solo `parente`; `riapertura` verso un altro id e' un errore (una riapertura si
+  fa sulla stessa voce); il test ora si aspetta l'errore;
+- esenti solo le 14 famiglie CLOSED al 21/11 (`ESENTI_PARENTELA`): una famiglia nuova che si chiude conserva l'obbligo;
+- errore per parentela verso se stessa, verso una famiglia senza grandezze comuni, con fonte che non nomina DECISIONS o
+  una pre-registrazione, o malformata (prima andava in crash);
+- **cosa il codice controlla davvero**: che la relazione sia dichiarata e coerente. **Non** vede la storia: che una
+  riapertura resti sulla stessa voce e non cambi binario lo controlla il gatekeeper (debito sotto);
+- LIFECYCLE §7: rimando all'eccezione delle grandezze composte (R6), da rivedere al rituale.
+
+**Punti aperti della scelta R6** (si applicano a mano finche' Matteo non decide): dove si registra il trial che conta
+anche nella famiglia CLOSED (nessun tipo di parentela lo rappresenta), se consuma un round di quella famiglia
+(`trend_momentum` e' a 2 di 3), quale conteggio di trial usa il DSR della famiglia che pre-registra.
+
+**Debito di protocollo**: il contatore non registra le riaperture (data, fonte del §7, binario d'origine) e non verifica
+che il binario non cambi; il "conta in tutte e due" di R6 non ha rappresentazione nel contatore. Correzioni di forma:
+la voce (2) riportava "40 test", che erano 26 del contatore piu' 14 di prop-lab (corretta lo stesso giorno); la riga di
+`_modifiche.md` del primo commit riporta il nome del valore di allora. Test dopo la correzione: 37 nei quattro file del
+contatore e 14 di prop-lab, passano; `--check`: nessun problema.
+
+**Terza passata del gatekeeper (commit `89377b3`): PASSA CON RISERVE**, 0 bloccanti; il bloccante della seconda e' chiuso.
+Riserve chiuse lo stesso giorno: le 14 famiglie esenti hanno **trial e binario congelati al 21/11**
+(`CONGELATE_21_11`): `--check` fallisce se una cambia binario o scende sotto i trial di allora, quindi riaprirle
+spostandole fra gli strumenti o ripartendo da zero non passa piu' (prima passava); **id ripetuti** = errore (l'esenzione
+si decide per id); la **fonte** di una parentela deve esistere (una data citata e' una voce di DECISIONS, una
+pre-registrazione e' un file del repo); `famiglia` non stringa da' un messaggio invece di un crash; LIFECYCLE §7a dice
+cosa controlla il codice; la riga di `_modifiche.md` corretta e' barrata, non riscritta. Resta al gatekeeper solo il
+binario invariato delle famiglie nate dopo il 21/11. Test: 41 nei quattro file del contatore e 14 di prop-lab, passano.
+
+---
+
+## 2026-11-21 (2) — I3 Struttura fra asset: **si apre** sulla dipendenza fra rendimenti; **debiti di protocollo corretti** prima del passo 2; 0 trial
+
+Passo 1 di I3 ([controllo delle grandezze](../magazzino/registro/referti/grandezze_I3_struttura_2026-11-21.md), commit
+`0f04f70`; gatekeeper **PASSA CON RISERVE**, 0 bloccanti, 11 riserve applicate). Nessun dato letto.
+
+**Decisioni di Matteo su I3.**
+1. **I3 si apre** come famiglia del binario strumenti sulla grandezza **dipendenza fra i rendimenti** (correlazioni e
+   fattori): PCA, auto-encoder, beta dinamico, regimi di correlazione, beta su fattori, raggruppamenti, dipendenza nelle
+   code e dispersione standardizzata sono candidati o varianti della stessa famiglia. Fuori: anticipo e momentum fra
+   asset (rendimenti), reversione dei residui e cointegrazione (spread), ricadute di volatilita' (`volatilita`). Nel
+   contatore entra con la pre-registrazione (passo 3), quando errore, sottofamiglie e benchmark sono fissati.
+2. **Ingresso fisso**: volatilita' EWMA con λ = 0,94 (la formula), scelta perche' standard dichiarato prima e senza
+   parametri stimati, non per gli esiti di `volatilita`; definizione del giorno e distribuzione marginale si fissano con
+   essa, prima di ogni dato.
+3. **Passo 2 senza "chi paga" alla lettera**: per una misura di rischio la classe si dichiara "nessuna"; classe, chi paga
+   e limite all'arbitraggio si cercano solo per un'eventuale sottofamiglia di premio.
+
+**Debiti corretti prima di procedere** (Matteo: "li correggerei prima di procedere"), dai controlli di I2 e I3:
+- **contatore**: campo `grandezze` per ogni famiglia, verificato da `--check`, con le grandezze coperte da piu' famiglie
+  in tabella (`motore/core/trial_ledger.py`, test nuovi; passano i 26 test dei quattro file del contatore e i 14 di `motore/prop-lab/tests/test_core.py`);
+- **LIFECYCLE §3**: "stessa grandezza" letta per ingresso e per bersaglio (se divergono decide Matteo) e regola delle
+  **grandezze composte** (ingresso fisso);
+- **LIFECYCLE §7a** (scelta di Matteo): una famiglia CLOSED fra le strategie riproposta come **strumento** resta una
+  riapertura, con la **quota del binario d'origine** e un round;
+- **LIFECYCLE §8ter**: procedura in tre passi; per un bersaglio diverso dalla varianza misura, perdita e benchmark li
+  decide Matteo al passo 2; **ingresso fisso da un'altra famiglia** (scelta di Matteo): la regola dei dati futuri del
+  2026-11-20 (2) vale **anche per `trad`**, non solo per i soci;
+- **gatekeeper**, Checklist 10 punti 1, 2, 8 e 9 nuovo; modulo 10 §2 (riga della tendenza aggiornata, dipendenza fra
+  asset fuori dalle sei) e §9 (l'ADX non e' coperto da Levine-Pedersen); modulo 04 §7 (persistenza da sovrapposizione
+  meccanica ma testabile); blueprint Markov (HMM con Viterbi non usabile come strumento, S5);
+- `decisioni/mappa/` (01) e `_modifiche.md` aggiornati, stato `da_rivedere`.
+
+**Prossimo**: passo 2 di I3, cominciando dalle decisioni che mancano al gate (misura della correlazione realizzata,
+perdita primaria, benchmark), poi la potenza coi dati in casa e con quelli acquistabili.
+
+---
+
+## 2026-11-21 — I2 Regimi: **chiusa senza famiglia**; cointegrazione solo con un meccanismo; `tsmom` e `trend_momentum` **due famiglie**; 0 trial
+
+Passo 1 di I2 ([backlog §I](BACKLOG_RICERCA.md)): il controllo "stessa grandezza = stessa famiglia"
+([referto](../magazzino/registro/referti/grandezze_I2_regimi_2026-11-20.md), commit `e51ad05`), rivisto dal gatekeeper
+(Checklist 10 punto 8: **PASSA CON RISERVE**, 0 bloccanti, 13 riserve applicate nel testo). Nessun dato letto.
+
+**Criterio.** Conta il bersaglio che lo strumento prevede. Per la direzione, "il regime Bull persiste" e "il segno del
+rendimento passato guadagna" sono due perdite sullo stesso bersaglio (il rendimento futuro): una variante, non una
+famiglia. Ogni etichetta su finestra mobile persiste a un passo per costruzione, quindi "il regime di oggi prevede
+quello di domani" a un passo e' soddisfatta anche senza contenuto.
+
+**Decisioni di Matteo.**
+1. **La forza dell'ADX resta tendenza** (opzione A): la regola dell'08/10 resta com'e'. **In I2 non resta nessuna
+   grandezza nuova** fra i regimi letti dal prezzo: nessuna famiglia si apre. Asse ATR di `regime.py` → `volatilita`
+   (solo come serie contata nel ridisegno, voce 2026-11-20 (2)); asse direzionale, catene di Markov, Kalman come
+   livello, canale di regressione, Hurst e simili → tendenza e spostamento dalla media, CLOSED (riaprono solo col §7;
+   usati come filtro si imputano alla famiglia filtrata); regimi di correlazione e beta dinamico → I3; volume e
+   liquidita' → I4; regimi macro fuori da I2 (famiglia nuova con la sua pre-registrazione, da `_INTAKE.md` o dalla
+   scheda d'ingresso dall'hub). `regime.py` resta in uso **senza misura**.
+2. **Cointegrazione fra due asset** (Kalman sui livelli, opzione 3): diventa una famiglia nuova **solo** con un
+   meccanismo economico indipendente scritto qui (LIFECYCLE §3, ultima riga), parentela dichiarata con le famiglie
+   della grandezza 2 (`meanrev_vol`, `meanrev_kichev`, `mr_indici_rsi2`) e nessun holdout sui loro dati. Oggi il
+   meccanismo non c'e': non si apre nulla.
+3. **`tsmom` e `trend_momentum` sono due famiglie**, come nel contatore, anche se la
+   [pre-registrazione del playground](../magazzino/registro/documenti/TREND_EXIT_PLAYGROUND_PREREGISTRATION.md)
+   contava TSMOM come round 1 della "famiglia trend" (annotata). Conseguenze: un trial futuro sulla tendenza dichiara a
+   quale delle due appartiene; i dati visti da una restano visti anche per l'altra (stessa grandezza, precedente del
+   2026-10-09: niente holdout sui dati della famiglia simile), cioe' D1 multi-asset fino al 2026-07-08 (`tsmom`) e al
+   2026-08-14 (`trend_momentum`). **Aperto**: i round di `trend_momentum` restano 2 di 3 nel contatore (scelta prudente)
+   finche' Matteo non decide se scendono a 1.
+
+**Debito di protocollo emerso** (nel referto, non corretto): il contatore non ha un campo grandezza; il §7a non regola
+una famiglia CLOSED fra le strategie riaperta come strumento (binario senza quota); modulo 10 §2 e §9, 04 §7 e il
+blueprint Markov (HMM con Viterbi, cioe' lisciamento) hanno frasi superate o imprecise. **Prossimo**: I3 (PCA),
+proposto, attende la conferma di Matteo.
 
 ---
 
