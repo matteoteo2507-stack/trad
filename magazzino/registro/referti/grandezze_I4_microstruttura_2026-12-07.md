@@ -108,17 +108,27 @@ firmato**: la tabella non ha righe con il lato dell'aggressore.
 
 **Ma i soci il flusso firmato l'hanno gia' guardato**, con verdetto loro, non verificato da `trad` (DECISIONS
 2026-11-23; un solo contatore, DECISIONS 2026-11-09). In
-[`esercizio/motore_profitto/ninjatrader/`](../../../esercizio/motore_profitto/ninjatrader/LEGGIMI_ninjatrader.md),
-letti il 07/12:
+[`esercizio/motore_profitto/ninjatrader/`](../../../esercizio/motore_profitto/ninjatrader/), letti il 07/12 insieme a
+`LEGGIMI_ninjatrader.md` dei soci (versione del 20/11). Quel LEGGIMI e' stato cancellato l'08/12 da `e3401dd`, che ha
+portato il pacchetto del 07/12: le istruzioni attuali dei soci sono in
+[`LEGGIMI_pacchetto_2026-12-07.txt`](../../../esercizio/motore_profitto/LEGGIMI_pacchetto_2026-12-07.txt); le righe del
+LEGGIMI vecchio citate sotto si leggono con `git show b4d2872:esercizio/motore_profitto/ninjatrader/LEGGIMI_ninjatrader.md`
+(rimando corretto il 13/12):
 
 | uso | cosa legge | righe di I4 | dove |
 |---|---|---|---|
 | **GROSSI** (GC 5 minuti, ordini su MGC) | grandi ordini netti (≥ 15 contratti per scambio) oltre z 2,5 nel verso della candela, filtro POC dal 18/11 | 5, 9, 11 (POC: `livelli`) | `Strategies/OroOrderFlowNT.cs` righe 3-4, 10-11, 77 (`SogliaContratti = 15`: valore predefinito, non per forza quello del test), 209-239 |
 | **FADE** | rientro dopo la rottura del range 09:30-09:35, solo se il delta cumulato dalle 09:30 e' nel verso del trade; filtro di volatilita' dal 20/11 ("16/16 varianti") | 11 (`opening_range`) | stesso file, righe 6-7, 12-13 |
 | **SPINTA** | grandi ordini (≥ 20 contratti) netti oltre 2,75 deviazioni | 5, 9 | `Strategies/OroSpintaNT.cs` righe 3-5 |
-| **ZoneReazioneOF** | POC, VAH, VAL di ieri e livelli classici sull'oro: "test 1 anno = i livelli classici sull'oro reagiscono come livelli a caso" | 2 (`livelli`) | `LEGGIMI_ninjatrader.md` righe 20-21 |
+| **ZoneReazioneOF** | POC, VAH, VAL di ieri e livelli classici sull'oro: "test 1 anno = i livelli classici sull'oro reagiscono come livelli a caso" | 2 (`livelli`) | `LEGGIMI_ninjatrader.md` righe 20-21, al commit `b4d2872` (la frase non e' in nessun file attuale; `Indicators/ZoneReazioneOF.cs` righe 1-9 descrive l'indicatore, non il test) |
 
-Il LEGGIMI parla di "Test 1 anno" e di "stime su 1 anno di dati futures" (righe 9 e 118-119). Che sia **lo stesso anno**
+Dopo la lettura del 07/12 (nota del 13/12, dal pacchetto del 07/12 entrato l'08/12): SPINTA ora usa z **2,5** (era 2,75)
+e target 5R ([`LEGGIMI_pacchetto_2026-12-07.txt`](../../../esercizio/motore_profitto/LEGGIMI_pacchetto_2026-12-07.txt)
+riga 11; il commento in testa a `OroSpintaNT.cs`, righe 3-5, dice ancora 2,75); e c'e' un bot nuovo sui livelli,
+`OroLivelliStopRunNT` ("stop run sui livelli, +0,40R in test", stesso file riga 12), che questa tabella non elenca e
+che tocca la grandezza `livelli` (riga 2). Verdetto dei soci, non verificato da `trad`.
+
+Il LEGGIMI parla di "Test 1 anno" e di "stime su 1 anno di dati futures" (righe 9 e 118-119, al commit `b4d2872`). Che sia **lo stesso anno**
 di `motore/data/prezzi/futures_1m/` e' **dedotto, non verificato**: i file sono arrivati dai soci l'11/11, il bot porta
 la data 11/11/2026 e il test dura un anno. Il codice classifica l'aggressore col prezzo contro bid e ask, con la regola
 del tick come riserva (`OroOrderFlowNT.cs` righe 209-211). **Finche' i soci non dicono su quali dati, anni e contratti
