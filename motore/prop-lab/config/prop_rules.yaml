@@ -3,6 +3,8 @@
 #      NON sono il regolamento di una firm;
 #   2. piu' in basso, "REGOLAMENTI VERI DELLE FIRM" (ftmo_*, fundednext_*, the5ers_*), dal 07/10, con
 #      stato `citato_senza_url`: frasi citate senza URL, buone per orientarsi, non per decidere con soldi.
+#      Dal 13/12 anche `dichiarato_da_matteo`: valori che Matteo legge sul SUO conto (Comet non arriva
+#      alle pagine riservate); senza frase ne' URL, valgono per quel conto e si correggono sul posto.
 # ⚠️ Prima di usare un risultato, verifica i valori sul regolamento attuale della firm.
 #
 # daily_basis:     day_start = limite calcolato dal saldo di inizio giornata
@@ -125,7 +127,28 @@ fundednext_stellar_2step:
     - {name: fase2, target_pct: 5, min_days: 5, max_days: null}
   max_days_default: 250             # "no time limit": orizzonte nostro di un anno di trading
   funded: {days: 120, split_pct: 80, payout_every: 21, refund_fee: null}   # primo ciclo 21 giorni; la frequenza dopo dipende dall'opzione scelta
-  note_non_simulate: "EA: sotto 50k consentiti con costo aggiuntivo, da 50k in su SOLO MANUALE; vietati gli EA fatti per passare le challenge. News funded: ±5 min, conta solo il 40% del profitto, perdite piene. Italia ammessa."
+  note_non_simulate: "EA: sotto 50k consentiti con costo aggiuntivo, da 50k in su SOLO MANUALE; vietati gli EA fatti per passare le challenge. News funded: ±5 min, conta solo il 40% del profitto, perdite piene. Italia ammessa. Per il 15k di Matteo valgono i valori della voce sotto (13/12)."
+
+fundednext_stellar_2step_15k:
+  description: "FundedNext Stellar 2-Step CFD 15k, il conto di Matteo (regole lette da lui il 13/12)"
+  fonte: "Matteo, 13/12/2026, dal suo conto; nessuna frase ne' URL (Comet non vede le pagine del conto)"
+  stato: dichiarato_da_matteo
+  account: 15000
+  fee: null                         # non dichiarato
+  daily_loss_pct: 5                 # 750 $
+  daily_basis: null                 # NON dichiarato: saldo o equity di inizio giornata, ora di reset
+  max_loss_pct: 10                  # 1.500 $
+  max_loss_type: static             # dal 100k (Comet 06/10); statico o trailing non dichiarato da Matteo
+  consistency_pct: null             # non dichiarata
+  phases:
+    - {name: fase1, target_pct: 8, min_days: 5, max_days: null}      # 1.200 $
+    - {name: fase2, target_pct: null, min_days: 5, max_days: null}   # DA CHIARIRE: Matteo "fase 1-2 1200" (= 8%), Comet 06/10 5% (= 750)
+  max_days_default: 250
+  inattivita_giorni: 30             # almeno un trade ogni 30 giorni
+  max_risk_trade_pct: 3             # 450 $ per trade
+  quick_strike_max_pct: 30          # trade chiusi entro 30 secondi: al massimo il 30% dei trade
+  funded: {days: 120, split_pct: null, payout_every: 16, refund_fee: null}   # "dovrebbero essere ogni 16 giorni" (Matteo, da confermare)
+  note_non_simulate: "News: nessun impatto. EA consentiti, nessuna restrizione. Hedging fra piu' conti uguali consentito; copy trading: 'niente da segnalare'. Leva, overnight/weekend, prezzo: non dichiarati."
 
 fundednext_stellar_1step:
   description: "FundedNext Stellar 1-Step CFD, 100k"

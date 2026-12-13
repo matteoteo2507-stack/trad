@@ -4,6 +4,13 @@
 allineati come se fossero uno solo, ma separati per protezione dagli errori (decisione di Matteo, 06/10/2026).
 Ogni modifica fatta da una parte si scrive qui, cosi' l'altra parte la riporta.
 
+## 2026-12-13 — fatte in trad (da riportare nel repo del socio)
+
+**Regole del 15k di Matteo:** nuova voce `fundednext_stellar_2step_15k` in `config/prop_rules.yaml`, con il nuovo
+stato `dichiarato_da_matteo` (valori letti da Matteo sul suo conto, senza frase ne' URL; spiegato nell'intestazione).
+Campi nuovi, solo informativi e ignorati dal simulatore: `inattivita_giorni`, `max_risk_trade_pct`,
+`quick_strike_max_pct`. Non e' simulabile: mancano `daily_basis`, il target della fase 2 e lo split del funded.
+
 ## 2026-11-09 — fatte in trad (solo lato trad)
 
 **Percorso del contatore:** in trad il contatore e' passato da `docs/trial_ledger.json` a `decisioni/trial_ledger.json`

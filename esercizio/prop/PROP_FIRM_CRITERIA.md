@@ -240,6 +240,31 @@ e spostava l'ottimo di rischio verso l'alto (STRATEGY_LIFECYCLE §4quater, tabel
 - **News:** FundedNext nel funded conta solo il 40% del profitto fatto ±5 minuti dalle news, e le perdite intere.
 - **Weekend:** su FTMO serve lo Swing (leva 1:30) per tenere posizioni nel weekend da funded.
 
+### 3ter. Il 15k di Matteo: FundedNext Stellar 2-Step, regole lette da lui (13/12)
+
+Comet non vede le pagine del conto, quindi le regole le ha lette Matteo sul suo conto il 13/12. Non hanno né una frase
+né un URL: stato `dichiarato_da_matteo`, voce `fundednext_stellar_2step_15k` di `prop_rules.yaml`. Per questo conto
+**sostituiscono** le celle FundedNext della griglia del §3, che vengono dal 100k e dal 06/10.
+
+**Confronto con il ponte** (`esercizio/motore_profitto/mt5/Experts/PonteMT5.mq5`, preset `PonteMT5_FN15K`):
+
+| Regola (Matteo, 13/12) | Il preset | Esito |
+|---|---|---|
+| Perdita giornaliera massima 750 $ (5%) | `LimitePerditaGiorno=400`: perso oggi + rischio aperto agli stop + nuovo trade ≤ 400; a −400 chiude tutto il conto | ✅ margine di 350 $. Base e ora di reset **non dichiarate**: il ponte usa il giorno del server |
+| Perdita massima totale 1.500 $ (10%) | **nessun controllo** | ❌ tre giorni a −400 (−1.200) più un quarto giorno a −400 fanno −1.600: il conto salta senza che nessun giorno sfori |
+| Obiettivo 1.200 $ (8%) fase 1 | `ObiettivoPct=8`, `SaldoPartenza=15000` | ✅ fase 1. Fase 2: Matteo dice 1.200, Comet (06/10) diceva 5% = 750. **Da chiarire**; con 750 l'obiettivo all'8% tiene il conto esposto più del necessario |
+| Minimo 5 giorni di trading | all'obiettivo il ponte **si ferma per sempre** (`obiettivoFatto`) | ⚠️ se l'8% arriva prima del 5° giorno, i giorni mancanti vanno fatti a mano |
+| Almeno un trade ogni 30 giorni | nessun controllo | ✅ finché i bot lavorano. ⚠️ dopo l'obiettivo il ponte è fermo: quel conto va passato a mano |
+| Rischio massimo per trade 3% (450 $) | rischio dei bot 0,5-0,75% (75-112 $), mai oltre lo spazio della giornata (≤ 400 $) | ✅ allo stop. Uno slittamento oltre lo stop non è coperto |
+| Quick strike (chiusi entro 30 s) ≤ 30% dei trade | nessun controllo | ❓ **da misurare** sullo storico del conto: uno stop colpito subito o una chiusura al limite giornaliero contano |
+| News: nessun impatto | `LottiNFP=0` | ✅ |
+| EA consentiti, nessuna restrizione; hedging fra più conti uguali consentito; copy trading "niente da segnalare" | il ponte copia su MT5 i trade di NinjaTrader (Sim101) | ✅ come dichiarato |
+| Payout ogni 16 giorni ("dovrebbero") | — | da confermare al primo payout |
+
+**Non dichiarati:** base e reset del limite giornaliero, perdita massima statica o trailing (il 100k era statico), leva
+per categoria, posizioni tenute la notte e nel fine settimana, consistency, prezzo, split. Il simulatore li rifiuta
+(`regole_mancanti`): pass rate ed EV del 15k non si calcolano.
+
 ## 4. Esclusione permanente: la traccia segnali-mentore
 
 **Chiuso il 2026-08-07 dopo cinque verifiche indipendenti** (FTMO, FundedNext, The5ers, Alpha

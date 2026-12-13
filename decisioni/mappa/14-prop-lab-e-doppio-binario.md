@@ -104,7 +104,7 @@ Esempio completo su dati veri: `magazzino/registro/codice/opening_range/doppio_b
 | Vantaggio zero, barriere ±10%, niente timeout | pass ≈ 0,5 | `test_vantaggio_zero_due_barriere_come_la_rovina_del_giocatore` | Claude |
 | Libreria degli overlay | identica alla dichiarazione del §4quater | `test_libreria_dichiarata_non_cambia_di_nascosto` | Claude |
 | Repo del socio allineato | ogni voce di `motore/prop-lab/CHANGELOG.md` riportata anche lì | chiedere al socio | Matteo |
-| Regole prop | due sezioni dichiarate nell'intestazione: modelli parametrici + regolamenti veri `citato_senza_url` (25/10); nessuna decisione con soldi finche' gli URL non sono verificati e il §3 di PROP_FIRM_CRITERIA non e' compilato | leggere l'intestazione di `prop_rules.yaml` (corretta il 25/10) | Matteo |
+| Regole prop | due sezioni dichiarate nell'intestazione: modelli parametrici + regolamenti veri `citato_senza_url` (25/10); dal 13/12 il 15k di Matteo ha la voce `dichiarato_da_matteo` (regole lette da lui sul conto) e il confronto col ponte in PROP_FIRM_CRITERIA §3ter; per le altre firm nessuna decisione con soldi finche' gli URL non sono verificati | leggere l'intestazione di `prop_rules.yaml` (corretta il 25/10) | Matteo |
 
 ## Come si rompe
 
