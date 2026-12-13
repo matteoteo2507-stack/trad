@@ -17,6 +17,11 @@
 //|    rischio non calcolabile -> nessuna nuova entrata.              |
 //|  - ObiettivoPct + SaldoPartenza: a equity >= saldo x (1 + x%)     |
 //|    chiude e si ferma (fase della prova passata).                  |
+//| 13/12 (conto 2-Step 15k), spenta se a 0:                          |
+//|  - PerditaMaxTotale ($, statica da SaldoPartenza): un trade entra |
+//|    solo se saldo - rischio aperto - il suo rischio resta sopra    |
+//|    SaldoPartenza - PerditaMaxTotale + MargineMaxTotale; se        |
+//|    l'equity scende a quella soglia chiude e si ferma per sempre.  |
 //+------------------------------------------------------------------+
 #property copyright "Motore Profitto"
 #property version   "1.00"
@@ -37,6 +42,8 @@ input double LimitePerditaGiorno = 0;      // $: perdita di oggi + rischio apert
 input bool   ChiudeTuttoIlConto  = true;   // al limite o all'obiettivo chiude TUTTE le posizioni del conto (false = solo quelle del ponte)
 input double ObiettivoPct        = 0;      // chiude e si ferma quando l'equity arriva a SaldoPartenza x (1 + x%) (0 = spento)
 input double SaldoPartenza       = 0;      // saldo iniziale del conto, base dell'obiettivo
+input double PerditaMaxTotale    = 0;      // $ sotto SaldoPartenza (statica): non si scende sotto; a soglia chiude e si ferma (0 = spento)
+input double MargineMaxTotale    = 100;    // $ di margine sopra la soglia della perdita massima (slittamenti)
 
 struct Op
   {
@@ -141,6 +148,10 @@ bool GuardianoScattato()
 //+------------------------------------------------------------------+
 datetime fermoGiorno = 0;        // giorno del server in cui il limite e' scattato (fermo fino al giorno dopo)
 bool     obiettivoFatto = false;
+bool     totaleFatto = false;    // 13/12: perdita massima totale raggiunta (fermo fino al riavvio, che la ricontrolla)
+
+bool TotaleAttivo() { return PerditaMaxTotale > 0 && SaldoPartenza > 0; }
+double SogliaTotale() { return SaldoPartenza - PerditaMaxTotale + MargineMaxTotale; }
 
 datetime GiornoServer()
   {
@@ -193,9 +204,21 @@ double SpazioRischio(string &perche)
    perche = "";
    double aperto = 0.0;
    if(!RischioAperto(aperto)) { perche = "una posizione del conto non ha stop: rischio non calcolabile"; return -1.0; }
-   double perso = MathMax(0.0, -ChiusoOggi());
-   double spazio = LimitePerditaGiorno - perso - aperto;
-   perche = StringFormat("limite %.0f - perso oggi %.0f - rischio aperto %.0f = spazio %.0f $", LimitePerditaGiorno, perso, aperto, spazio);
+   double spazio = DBL_MAX;
+   if(LimitePerditaGiorno > 0)
+     {
+      double perso = MathMax(0.0, -ChiusoOggi());
+      spazio = LimitePerditaGiorno - perso - aperto;
+      perche = StringFormat("limite %.0f - perso oggi %.0f - rischio aperto %.0f = spazio %.0f $", LimitePerditaGiorno, perso, aperto, spazio);
+     }
+   if(TotaleAttivo())
+     {
+      double saldo = AccountInfoDouble(ACCOUNT_BALANCE);
+      double spazioTot = saldo - aperto - SogliaTotale();
+      string pt = StringFormat("saldo %.0f - rischio aperto %.0f - soglia totale %.0f = spazio %.0f $", saldo, aperto, SogliaTotale(), spazioTot);
+      perche = perche == "" ? pt : perche + "; " + pt;
+      spazio = MathMin(spazio, spazioTot);
+     }
    return spazio;
   }
 
@@ -217,7 +240,14 @@ void ChiudiPosizioni(string motivo)
 // true = si puo' aprire. Chiamata a ogni giro del timer: fa scattare limite e obiettivo.
 bool LimitiOk()
   {
-   if(obiettivoFatto) return false;
+   if(obiettivoFatto || totaleFatto) return false;
+   if(TotaleAttivo() && AccountInfoDouble(ACCOUNT_EQUITY) <= SogliaTotale())
+     {
+      totaleFatto = true;
+      Scrivi(StringFormat("PERDITA MASSIMA: equity %.2f <= soglia %.0f (%.0f - %.0f + margine %.0f): chiudo e mi fermo", AccountInfoDouble(ACCOUNT_EQUITY), SogliaTotale(), SaldoPartenza, PerditaMaxTotale, MargineMaxTotale));
+      ChiudiPosizioni("perdita massima");
+      return false;
+     }
    if(ObiettivoPct > 0 && SaldoPartenza > 0 && AccountInfoDouble(ACCOUNT_EQUITY) >= SaldoPartenza * (1.0 + ObiettivoPct / 100.0))
      {
       obiettivoFatto = true;
@@ -266,8 +296,8 @@ void Apri(int i)
    if(lotti < vmin) { if(grezzo >= 0.5 * vmin) lotti = vmin; else { Scrivi(ops[i].id + StringFormat(" lotti %.3f sotto il minimo: saltato", grezzo)); Togli(i); return; } }
    lotti = MathMin(lotti, MathMin(MaxLottiTrade, vmax));
    // 08/12: limite in dollari sul conto (perdita di oggi + rischio aperto + questo trade <= LimitePerditaGiorno)
-   if(!LimitiOk()) { Scrivi(ops[i].id + " limite del giorno o obiettivo: fermo, saltato"); Togli(i); return; }
-   if(LimitePerditaGiorno > 0)
+   if(!LimitiOk()) { Scrivi(ops[i].id + " limite del giorno, perdita massima o obiettivo: fermo, saltato"); Togli(i); return; }
+   if(LimitePerditaGiorno > 0 || TotaleAttivo())
      {
       string perche;
       double spazio = SpazioRischio(perche);
@@ -345,7 +375,7 @@ void NewsNetta(string sim, int lato)
    if(lato == 0) return;
    if(GuardianoGiornoPct > 0 && GuardianoScattato()) { Scrivi("news: guardiano scattato, non apro"); return; }
    if(!LimitiOk()) { Scrivi("news: limite del giorno o obiettivo, non apro"); return; }
-   if(LimitePerditaGiorno > 0) { Scrivi("news: posizione senza stop, incompatibile con LimitePerditaGiorno: non apro (LottiNFP = 0 su questo conto)"); return; }
+   if(LimitePerditaGiorno > 0 || TotaleAttivo()) { Scrivi("news: posizione senza stop, incompatibile con LimitePerditaGiorno / PerditaMaxTotale: non apro (LottiNFP = 0 su questo conto)"); return; }
    bool ok = lato > 0 ? trade.Buy(LottiNFP, sym, 0.0, 0.0, 0.0, "SR") : trade.Sell(LottiNFP, sym, 0.0, 0.0, 0.0, "SR");
    Scrivi(StringFormat("news: %s %.2f lotti %s %s", lato > 0 ? "BUY" : "SELL", LottiNFP, sym, ok ? "ok" : "RIFIUTATO " + trade.ResultRetcodeDescription()));
   }
@@ -406,7 +436,7 @@ void Controlli()
   {
    MqlDateTime d; TimeCurrent(d); datetime oggi = StringToTime(StringFormat("%04d.%02d.%02d", d.year, d.mon, d.day));
    if(oggi != giornoCorrente) { giornoCorrente = oggi; saldoInizioGiorno = AccountInfoDouble(ACCOUNT_BALANCE); Scrivi(StringFormat("nuovo giorno, saldo %.2f", saldoInizioGiorno)); }
-   LimitiOk();   // 08/12: fa scattare limite del giorno e obiettivo anche senza segnali nuovi
+   LimitiOk();   // 08/12: fa scattare limite del giorno e obiettivo anche senza segnali nuovi (13/12: e perdita massima)
    for(int i = ArraySize(ops) - 1; i >= 0; i--)
      {
       if(i >= ArraySize(ops)) continue;   // 08/12: ChiudiPosizioni (limite scattato dentro Apri) puo' svuotare ops durante il giro
@@ -434,12 +464,13 @@ int OnInit()
    Scrivi(StringFormat("avviato su conto %I64d (%s), rischi %s, NFP %.2f lotti, guardiano %.1f%%",
                        AccountInfoInteger(ACCOUNT_LOGIN), AccountInfoString(ACCOUNT_SERVER), RischiBot, LottiNFP, GuardianoGiornoPct));
    string perche = "";
-   if(LimitePerditaGiorno > 0) SpazioRischio(perche);
-   Scrivi(StringFormat("limite giorno %s, obiettivo %s, alla chiusura %s",
-                       LimitePerditaGiorno > 0 ? StringFormat("%.0f $ (%s)", LimitePerditaGiorno, perche) : "spento",
+   if(LimitePerditaGiorno > 0 || TotaleAttivo()) SpazioRischio(perche);
+   Scrivi(StringFormat("limite giorno %s, perdita massima %s, obiettivo %s, alla chiusura %s",
+                       LimitePerditaGiorno > 0 ? StringFormat("%.0f $", LimitePerditaGiorno) : "spento",
+                       TotaleAttivo() ? StringFormat("%.0f $ statica, soglia equity %.0f (%s)", PerditaMaxTotale, SogliaTotale(), perche) : "spento",
                        ObiettivoPct > 0 && SaldoPartenza > 0 ? StringFormat("+%.1f%% su %.0f = %.0f", ObiettivoPct, SaldoPartenza, SaldoPartenza * (1.0 + ObiettivoPct / 100.0)) : "spento",
                        ChiudeTuttoIlConto ? "tutto il conto" : "solo il ponte"));
-   if(LimitePerditaGiorno > 0 && LottiNFP > 0) Scrivi("ATTENZIONE: LottiNFP > 0 con LimitePerditaGiorno: le news (senza stop) non apriranno");
+   if((LimitePerditaGiorno > 0 || TotaleAttivo()) && LottiNFP > 0) Scrivi("ATTENZIONE: LottiNFP > 0 con LimitePerditaGiorno / PerditaMaxTotale: le news (senza stop) non apriranno");
    return INIT_SUCCEEDED;
   }
 

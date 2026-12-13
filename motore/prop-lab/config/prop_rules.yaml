@@ -136,13 +136,13 @@ fundednext_stellar_2step_15k:
   account: 15000
   fee: null                         # non dichiarato
   daily_loss_pct: 5                 # 750 $
-  daily_basis: null                 # NON dichiarato: saldo o equity di inizio giornata, ora di reset
+  daily_basis: day_start            # 750 $ fissi sul risultato netto del giorno: i guadagni di oggi si sommano (Matteo 13/12); ora di reset non dichiarata
   max_loss_pct: 10                  # 1.500 $
-  max_loss_type: static             # dal 100k (Comet 06/10); statico o trailing non dichiarato da Matteo
+  max_loss_type: static             # confermato da Matteo il 13/12
   consistency_pct: null             # non dichiarata
   phases:
     - {name: fase1, target_pct: 8, min_days: 5, max_days: null}      # 1.200 $
-    - {name: fase2, target_pct: null, min_days: 5, max_days: null}   # DA CHIARIRE: Matteo "fase 1-2 1200" (= 8%), Comet 06/10 5% (= 750)
+    - {name: fase2, target_pct: 8, min_days: 5, max_days: null}      # 1.200 $ anche in fase 2 (Matteo 13/12; Comet 06/10 sul 100k diceva 5%)
   max_days_default: 250
   inattivita_giorni: 30             # almeno un trade ogni 30 giorni
   max_risk_trade_pct: 3             # 450 $ per trade

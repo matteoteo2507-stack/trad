@@ -62,7 +62,8 @@ Il preset `PonteMT5_FN15K` è il CHALLENGE dei soci con queste differenze:
 | `ChiudeTuttoIlConto` | — | true | il limite vale per tutto il conto |
 | `GuardianoGiornoPct` | 2,5 | 0 | sostituito dal limite in dollari: una regola sola |
 | `LottiNFP` | 0,10 | 0 | la news non ha stop, quindi non sta nel limite; la NFP oggi è comunque spenta |
-| `ObiettivoPct`, `SaldoPartenza` | — | 8, 15000 | chiude e si ferma a fase 1 passata (16.200 $); **5 sul conto di fase 2**, 0 sul finanziato |
+| `ObiettivoPct`, `SaldoPartenza` | — | 8, 15000 | chiude e si ferma a fase passata (16.200 $); **8 anche sul conto di fase 2** (1.200 $, Matteo 13/12), 0 sul finanziato |
+| `PerditaMaxTotale`, `MargineMaxTotale` | — (0, spento) | 1500, 100 | perdita massima statica della firm, 13.500 $; il ponte si ferma a 13.600 (sotto) |
 | `MappaSimboli` petrolio | `USOIL` | `USOUSD` | nome del server FundedNext; il petrolio oggi non opera |
 
 **Regola dei 400 $** (Matteo, 08/12): perdita chiusa di oggi + rischio aperto ≤ 400 $, su tutto il conto, giorno del
@@ -74,6 +75,17 @@ server (dalla mezzanotte di Atene).
 - Se il risultato di oggi (chiuso + aperto) arriva a −400 $, l'EA **chiude tutte le posizioni** e non apre fino al
   giorno dopo. Con gli stop rispettati succede solo per slittamento o salto di prezzo: è la rete di sicurezza.
 - Una posizione senza stop sul conto (per esempio aperta a mano) blocca le entrate nuove: il suo rischio non si calcola.
+
+**Perdita massima totale** (13/12; regole del conto lette da Matteo, `esercizio/prop/PROP_FIRM_CRITERIA.md` §3ter):
+la firm chiude il conto sotto 13.500 $ (15.000 − 1.500, statica). Il limite dei 400 $ al giorno non basta: quattro
+giorni a −400 fanno −1.600.
+- Un trade nuovo entra solo se *saldo − rischio aperto − il suo rischio ≥ 13.600 $* (soglia + 100 $ di margine); se
+  sfora, i lotti si riducono come per il limite del giorno. Vale il più stretto dei due spazi.
+- Se l'equity scende a 13.600 $, l'EA chiude tutte le posizioni e **non apre più**. Al riavvio rifà il controllo:
+  sotto la soglia resta fermo.
+- I preset dei soci non hanno i due parametri: restano a 0, cioè spenti.
+- Dopo l'aggiornamento: ricompilare `PonteMT5.mq5` in MetaEditor, ricaricare il preset `PonteMT5_FN15K` e controllare
+  nel log la riga `perdita massima 1500 $ statica, soglia equity 13600`.
 
 ## Installazione sul PC di Matteo
 

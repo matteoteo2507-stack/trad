@@ -250,9 +250,9 @@ né un URL: stato `dichiarato_da_matteo`, voce `fundednext_stellar_2step_15k` di
 
 | Regola (Matteo, 13/12) | Il preset | Esito |
 |---|---|---|
-| Perdita giornaliera massima 750 $ (5%) | `LimitePerditaGiorno=400`: perso oggi + rischio aperto agli stop + nuovo trade ≤ 400; a −400 chiude tutto il conto | ✅ margine di 350 $. Base e ora di reset **non dichiarate**: il ponte usa il giorno del server |
-| Perdita massima totale 1.500 $ (10%) | **nessun controllo** | ❌ tre giorni a −400 (−1.200) più un quarto giorno a −400 fanno −1.600: il conto salta senza che nessun giorno sfori |
-| Obiettivo 1.200 $ (8%) fase 1 | `ObiettivoPct=8`, `SaldoPartenza=15000` | ✅ fase 1. Fase 2: Matteo dice 1.200, Comet (06/10) diceva 5% = 750. **Da chiarire**; con 750 l'obiettivo all'8% tiene il conto esposto più del necessario |
+| Perdita giornaliera massima 750 $, sul risultato netto del giorno (i guadagni di oggi si sommano) | `LimitePerditaGiorno=400`: perso oggi + rischio aperto agli stop + nuovo trade ≤ 400 (i guadagni non creano spazio); a −400 netti chiude tutto il conto | ✅ margine di 350 $, più prudente della regola. Ora di reset **non dichiarata**: il ponte usa il giorno del server |
+| Perdita massima totale 1.500 $ (10%), statica | dal 13/12 `PerditaMaxTotale=1500`, `MargineMaxTotale=100`: un trade entra solo se saldo − rischio aperto − il suo rischio resta sopra 13.600 $; a equity ≤ 13.600 chiude tutto e si ferma | ✅ (prima del 13/12 ❌: quattro giorni a −400 facevano −1.600 senza che nessun giorno sforasse) |
+| Obiettivo 1.200 $ (8%) in fase 1 e in fase 2 | `ObiettivoPct=8`, `SaldoPartenza=15000` | ✅ in tutte e due le fasi (Comet il 06/10, sul 100k, diceva 5% in fase 2) |
 | Minimo 5 giorni di trading | all'obiettivo il ponte **si ferma per sempre** (`obiettivoFatto`) | ⚠️ se l'8% arriva prima del 5° giorno, i giorni mancanti vanno fatti a mano |
 | Almeno un trade ogni 30 giorni | nessun controllo | ✅ finché i bot lavorano. ⚠️ dopo l'obiettivo il ponte è fermo: quel conto va passato a mano |
 | Rischio massimo per trade 3% (450 $) | rischio dei bot 0,5-0,75% (75-112 $), mai oltre lo spazio della giornata (≤ 400 $) | ✅ allo stop. Uno slittamento oltre lo stop non è coperto |
@@ -261,9 +261,9 @@ né un URL: stato `dichiarato_da_matteo`, voce `fundednext_stellar_2step_15k` di
 | EA consentiti, nessuna restrizione; hedging fra più conti uguali consentito; copy trading "niente da segnalare" | il ponte copia su MT5 i trade di NinjaTrader (Sim101) | ✅ come dichiarato |
 | Payout ogni 16 giorni ("dovrebbero") | — | da confermare al primo payout |
 
-**Non dichiarati:** base e reset del limite giornaliero, perdita massima statica o trailing (il 100k era statico), leva
-per categoria, posizioni tenute la notte e nel fine settimana, consistency, prezzo, split. Il simulatore li rifiuta
-(`regole_mancanti`): pass rate ed EV del 15k non si calcolano.
+**Non dichiarati:** ora di reset del limite giornaliero, leva per categoria, posizioni tenute la notte e nel fine
+settimana, consistency, prezzo, split del finanziato. Il simulatore rifiuta la voce finché manca lo split
+(`regole_mancanti`); le regole della challenge, invece, ci sono tutte.
 
 ## 4. Esclusione permanente: la traccia segnali-mentore
 
